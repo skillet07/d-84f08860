@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="demo-screens" content="9">
+<title>Имплантация без звонка – демо для «Три Дантиста Плюс»</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Newsreader:ital,opsz,wght@1,6..72,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --terra:#AE4A25; --terra-deep:#8E3A1B; --terra-soft:#F6E6DE;
+  --ink:#33363F; --ink-2:#5A5D66; --ink-3:#7A7C84;
+  --linen:#F4F1EC; --paper:#FFFFFF; --line:#E4DED5;
+  --mint:#D7EEE0; --mint-ink:#1F5E43;
+  --tg-bg:#DCE6EE; --tg-in:#FFFFFF; --tg-blue:#2A86C9; --tg-head:#517DA2;
+  --r-sm:6px; --r:10px; --r-lg:16px;
+  --shadow:0 1px 2px rgba(51,54,63,.06),0 6px 18px rgba(51,54,63,.07);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--linen);color:var(--ink);font:400 16px/1.5 Montserrat,system-ui,sans-serif;font-feature-settings:"tnum" 0}
+::selection{background:var(--terra-soft);color:var(--terra-deep)}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--terra);outline-offset:2px;border-radius:4px}
+.app{max-width:440px;margin:0 auto;min-height:100vh;background:var(--linen);position:relative;padding-bottom:84px}
+.banner{background:var(--ink);color:#EDEBE7;font-size:11.5px;line-height:1.35;padding:7px 16px;text-align:center}
+.top{position:sticky;top:0;z-index:5;background:rgba(244,241,236,.94);backdrop-filter:saturate(1.2) blur(8px);-webkit-backdrop-filter:saturate(1.2) blur(8px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;justify-content:space-between;padding:12px 16px 8px}
+.wm{font-weight:600;letter-spacing:.02em;font-size:15px;display:flex;align-items:center;gap:4px}
+.wm b{color:var(--terra);font-weight:700;font-size:18px;line-height:1}
+.hours{font-size:12px;color:var(--ink-3);text-align:right;line-height:1.3}
+.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:0 12px 10px;background:#E9E4DC;border-radius:var(--r);padding:4px}
+.roles button{border:0;background:transparent;border-radius:7px;padding:8px 4px;font-size:13px;font-weight:500;color:var(--ink-2);cursor:pointer;transition:background .2s,color .2s}
+.roles button[aria-selected=true]{background:var(--paper);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.screen{display:none;padding:20px 16px 8px;animation:in .35s cubic-bezier(.16,1,.3,1)}
+.screen.on{display:block}
+@keyframes in{from{opacity:.4;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.screen{animation:none}}
+h1{font-weight:300;font-size:31px;line-height:1.12;margin:4px 0 12px;letter-spacing:-.01em;text-wrap:balance}
+h1 em,h2 em{font-family:Newsreader,Georgia,serif;font-style:italic;font-weight:400;color:var(--terra)}
+h2{font-weight:400;font-size:22px;line-height:1.2;margin:26px 0 10px;letter-spacing:-.005em;text-wrap:balance}
+h3{font-size:15px;font-weight:600;margin:0 0 4px}
+p{margin:0 0 12px}
+.lead{color:var(--ink-2);font-size:15.5px}
+.muted{color:var(--ink-3);font-size:13px}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500;background:var(--mint);color:var(--mint-ink);border-radius:999px;padding:4px 10px}
+.tag.ex{background:#ECE7DF;color:var(--ink-2)}
+.ex-mark{font-size:11px;font-weight:600;letter-spacing:.02em;color:var(--ink-3);border:1px solid var(--line);border-radius:4px;padding:1px 5px;margin-left:6px;vertical-align:2px;text-transform:lowercase}
+.night{display:flex;gap:10px;align-items:flex-start;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;margin:14px 0 6px;font-size:14px}
+.night svg{flex:none;color:var(--terra);margin-top:2px}
+.list{background:var(--paper);border-radius:var(--r-lg);box-shadow:var(--shadow);overflow:hidden;margin-top:14px}
+.row{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:0;border-top:1px solid #EFEAE3;padding:15px 16px;cursor:pointer}
+.row:first-child{border-top:0}
+.row:hover{background:#FBF9F6}
+.row .t{flex:1}
+.row .t small{display:block;color:var(--ink-3);font-size:12.5px;margin-top:2px}
+.row .ic{width:36px;height:36px;border-radius:9px;background:var(--terra-soft);color:var(--terra);display:grid;place-items:center;flex:none}
+.row.main{background:#FFFBF8}
+.row.main .t{font-weight:600}
+.chev{color:#B9B3AA;flex:none}
+.q{margin:22px 0 0}
+.q h3{font-weight:500;font-size:15.5px;margin-bottom:10px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:9px 15px;font-size:14px;cursor:pointer;transition:border-color .15s,background .15s}
+.opt:hover{border-color:#CFC6BA}
+.opt[aria-pressed=true]{border-color:var(--terra);background:var(--terra-soft);color:var(--terra-deep);font-weight:500}
+.steps{list-style:none;margin:14px 0 0;padding:0;position:relative}
+.steps li{position:relative;padding:0 0 18px 34px}
+.steps li:before{content:"";position:absolute;left:10px;top:24px;bottom:0;width:1px;background:#D8D0C5}
+.steps li:last-child:before{display:none}
+.steps .dot{position:absolute;left:0;top:1px;width:21px;height:21px;border-radius:50%;background:var(--paper);border:1px solid #CFC6BA;font-size:11px;font-weight:600;display:grid;place-items:center;color:var(--ink-2)}
+.steps li.now .dot{background:var(--terra);border-color:var(--terra);color:#fff}
+.steps h3{font-size:14.5px;margin:0}
+.steps p{font-size:13.5px;color:var(--ink-2);margin:2px 0 0}
+.steps .pr{font-weight:600;color:var(--ink);white-space:nowrap}
+.price{background:var(--paper);border-radius:var(--r-lg);box-shadow:var(--shadow);padding:18px 16px;margin-top:8px}
+.price .big{font-size:28px;font-weight:300;letter-spacing:-.01em;line-height:1.1;margin:2px 0 4px}
+.price .big b{font-weight:600}
+.ptable{width:100%;border-collapse:collapse;margin-top:12px;font-size:13.5px}
+.ptable td{padding:7px 0;border-top:1px solid #F0EBE4;vertical-align:top}
+.ptable td:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;padding-left:10px}
+.ptable tr.sub td{color:var(--ink-3)}
+.note{font-size:12.5px;color:var(--ink-3);margin-top:12px;line-height:1.45}
+.docs{display:grid;gap:10px;margin-top:12px}
+.doc{display:flex;gap:12px;align-items:center;text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:12px;cursor:pointer}
+.doc[aria-pressed=true]{border-color:var(--terra);box-shadow:0 0 0 1px var(--terra) inset}
+.ava{width:42px;height:42px;border-radius:50%;background:#EADFD3;color:var(--terra-deep);display:grid;place-items:center;font-weight:600;font-size:14px;flex:none}
+.doc small{display:block;color:var(--ink-3);font-size:12.5px;line-height:1.35;margin-top:2px}
+.days{display:flex;gap:8px;overflow-x:auto;padding:2px 0 6px;margin-top:10px;scrollbar-width:none}
+.days::-webkit-scrollbar{display:none}
+.day{flex:none;width:58px;border:1px solid var(--line);background:var(--paper);border-radius:var(--r);padding:8px 0;text-align:center;cursor:pointer}
+.day small{display:block;font-size:11.5px;color:var(--ink-3)}
+.day b{font-size:17px;font-weight:600}
+.day[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.day[aria-pressed=true] small{color:#C9C7C2}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
+.slot{border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:9px 0;font-size:14px;cursor:pointer;font-variant-numeric:tabular-nums}
+.slot[aria-pressed=true]{background:var(--terra);border-color:var(--terra);color:#fff;font-weight:600}
+.field{display:block;margin-top:12px}
+.field span{display:block;font-size:12.5px;color:var(--ink-3);margin-bottom:5px}
+.field input{width:100%;border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:12px;font-size:15px}
+.check{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:14px}
+.check input{accent-color:var(--terra);width:18px;height:18px;margin-top:2px}
+.cta{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:440px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(to top,var(--linen) 70%,rgba(244,241,236,0));z-index:6;display:flex;gap:8px}
+.btn{flex:1;border:0;border-radius:var(--r-sm);background:var(--terra);color:#fff;font-weight:500;font-size:15px;letter-spacing:.01em;padding:15px 16px;cursor:pointer;transition:background .15s}
+.btn:hover{background:var(--terra-deep)}
+.btn.ghost{flex:0 0 auto;background:var(--paper);color:var(--ink);border:1px solid var(--line)}
+.done-ic{width:52px;height:52px;border-radius:50%;background:var(--mint);color:var(--mint-ink);display:grid;place-items:center;margin:8px 0 14px}
+.card{background:var(--paper);border-radius:var(--r-lg);box-shadow:var(--shadow);padding:16px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14px}
+.kv dt{color:var(--ink-3)}
+.kv dd{margin:0;font-weight:500}
+/* Telegram */
+.tg{margin:0 -16px;background:var(--tg-bg);padding:0 0 16px}
+.tg-head{display:flex;align-items:center;gap:10px;background:var(--tg-head);color:#fff;padding:10px 14px}
+.tg-head .ava{width:38px;height:38px;background:#fff;color:var(--terra);font-size:13px}
+.tg-head small{display:block;opacity:.8;font-size:12px}
+.tg-day{text-align:center;margin:14px 0 8px}
+.tg-day span{background:rgba(0,0,0,.18);color:#fff;font-size:12px;border-radius:999px;padding:3px 10px}
+.bub{background:var(--tg-in);border-radius:12px 12px 12px 4px;margin:8px 12px 0 12px;max-width:88%;padding:9px 12px 6px;font-size:14px;line-height:1.42;box-shadow:0 1px 1px rgba(0,0,0,.08)}
+.bub .who{color:var(--tg-blue);font-weight:600;font-size:13px;margin-bottom:3px}
+.bub .tm{display:block;text-align:right;color:#9AA5AF;font-size:11px;margin-top:2px}
+.bub hr{border:0;border-top:1px solid #EEF1F4;margin:8px 0}
+.bub .kv{font-size:13.5px;gap:3px 10px}
+.kb{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:4px 12px 0;max-width:88%}
+.kb button{border:0;background:rgba(83,110,135,.42);color:#fff;border-radius:8px;padding:9px 4px;font-size:13px;font-weight:500;cursor:pointer}
+.kb button.wide{grid-column:1/-1}
+.kb button.ok{background:#4FAE6A}
+.pill{display:inline-block;background:#FDECEC;color:#B3261E;font-size:11.5px;font-weight:600;border-radius:4px;padding:1px 6px}
+.pill.g{background:#E6F4EA;color:#1E6B34}
+.pill.o{background:#FFF1E0;color:#9A4D00}
+.bars{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;align-items:end;height:92px;margin:10px 0 4px}
+.bars div{display:flex;flex-direction:column;justify-content:flex-end;height:100%}
+.bars i{display:block;border-radius:3px 3px 0 0;background:#C8D3DD}
+.bars i.e{background:var(--terra);border-radius:0}
+.bars i.e:first-child{border-radius:3px 3px 0 0}
+.bars-l{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;font-size:11px;color:#8A949D;text-align:center}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--ink-2);margin-top:6px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.case{background:var(--paper);border-radius:var(--r-lg);box-shadow:var(--shadow);padding:18px 16px;margin-top:12px}
+.case .co{font-size:13px;color:var(--ink-3);margin-bottom:6px}
+.case blockquote{margin:8px 0 10px;font-size:15px;line-height:1.45;font-weight:500}
+.case a{color:var(--terra);font-size:13px;text-underline-offset:3px;word-break:break-word}
+.contact{background:var(--ink);color:#F1EEE9;border-radius:var(--r-lg);padding:22px 18px;margin-top:14px}
+.contact h2{color:#fff;margin-top:0}
+.contact a{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;border-top:1px solid rgba(255,255,255,.14);padding:13px 0;font-weight:500}
+.contact a:first-of-type{border-top:0}
+.pilot{list-style:none;padding:0;margin:12px 0 0}
+.pilot li{display:flex;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:14.5px}
+.pilot li:first-child{border-top:0}
+.pilot svg{flex:none;color:var(--terra);margin-top:2px}
+.src{font-size:11.5px;color:var(--ink-3);margin-top:22px;line-height:1.45}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-tooth" viewBox="0 0 24 24"><path d="M7 3c-2.5 0-4 2-4 4.5 0 2 .8 3.4 1.5 5 .8 2 .9 4.5 1.6 6.6.4 1.2 1.9 1.3 2.3.1L9.6 15c.4-1.3 1.6-2 2.4-2s2 .7 2.4 2l1.2 4.2c.4 1.2 1.9 1.1 2.3-.1.7-2.1.8-4.6 1.6-6.6.7-1.6 1.5-3 1.5-5C21 5 19.5 3 17 3c-2 0-3 1-5 1S9 3 7 3Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+    <symbol id="i-crown" viewBox="0 0 24 24"><path d="M4 9h16l-1.5 9.5a1 1 0 0 1-1 .8h-11a1 1 0 0 1-1-.8L4 9Zm3 0V6.5A1.5 1.5 0 0 1 8.5 5h7A1.5 1.5 0 0 1 17 6.5V9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+    <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3s6 6.4 6 11a6 6 0 0 1-12 0c0-4.6 6-11 6-11Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-child" viewBox="0 0 24 24"><circle cx="12" cy="7" r="3.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M5.5 20c.6-3.6 3.2-6 6.5-6s5.9 2.4 6.5 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4V5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h3.5l1.7 4.3-2.2 1.4a11 11 0 0 0 6.3 6.3l1.4-2.2L20 15.5V19a1.5 1.5 0 0 1-1.6 1.5C10.6 20 4 13.4 3.5 5.6A1.5 1.5 0 0 1 5 4Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3 3 10.5l7 2.5 2.5 7L21 3ZM10 13l5-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+    <symbol id="i-dot" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="currentColor"/></symbol>
+  </defs>
+</svg>
+
+<div class="app">
+  <div class="banner">Демо-концепт. Не официальный сайт клиники «Три Дантиста Плюс». Данные – из открытых источников на 27.11.2026</div>
+  <header class="top">
+    <div class="brand">
+      <div class="wm">ТРИ ДАНТИСТА <b>+</b></div>
+      <div class="hours">пн–пт 9:00–21:00<br>сб 9:00–15:00, вс выходной</div>
+    </div>
+    <nav class="roles" role="tablist" aria-label="Кто смотрит">
+      <button role="tab" data-role="p" aria-selected="true">Пациент</button>
+      <button role="tab" data-role="a" aria-selected="false">Администратор</button>
+      <button role="tab" data-role="o" aria-selected="false">Владелец</button>
+    </nav>
+  </header>
+
+  <!-- 1. Пациент: что нужно -->
+  <section class="screen" data-s="1" data-role="p">
+    <span class="tag ex"><svg width="14" height="14"><use href="#i-moon"/></svg>Воскресенье, 21:40 <span class="ex-mark">пример</span></span>
+    <h1>Запись на имплантацию, даже когда регистратура <em>закрыта</em></h1>
+    <p class="lead">Ответьте на четыре вопроса: увидите этапы лечения, ориентир цены из прайса клиники и выберете время консультации. Администратор перезвонит в рабочее время и подтвердит запись.</p>
+    <div class="list" role="list">
+      <button class="row main" data-go="2" data-svc="implant"><span class="ic"><svg width="20" height="20"><use href="#i-tooth"/></svg></span><span class="t">Имплантация<small>Восстановить один или несколько зубов</small></span><svg class="chev" width="18" height="18"><use href="#i-chev"/></svg></button>
+      <button class="row" data-go="4" data-svc="ortho"><span class="ic"><svg width="20" height="20"><use href="#i-crown"/></svg></span><span class="t">Коронки и протезирование<small>Ортопед</small></span><svg class="chev" width="18" height="18"><use href="#i-chev"/></svg></button>
+      <button class="row" data-go="4" data-svc="thera"><span class="ic"><svg width="20" height="20"><use href="#i-drop"/></svg></span><span class="t">Лечение зубов<small>Кариес, каналы, лечение под микроскопом</small></span><svg class="chev" width="18" height="18"><use href="#i-chev"/></svg></button>
+      <button class="row" data-go="4" data-svc="hyg"><span class="ic"><svg width="20" height="20"><use href="#i-sparkle"/></svg></span><span class="t">Профессиональная гигиена<small>Удаление зубных отложений · 200 BYN</small></span><svg class="chev" width="18" height="18"><use href="#i-chev"/></svg></button>
+      <button class="row" data-go="4" data-svc="kids"><span class="ic"><svg width="20" height="20"><use href="#i-child"/></svg></span><span class="t">Детский стоматолог</span><svg class="chev" width="18" height="18"><use href="#i-chev"/></svg></button>
+      <button class="row" data-go="4" data-svc="cons"><span class="ic"><svg width="20" height="20"><use href="#i-chat"/></svg></span><span class="t">Не знаю, что нужно<small>Консультация · 10 BYN</small></span><svg class="chev" width="18" height="18"><use href="#i-chev"/></svg></button>
+    </div>
+    <p class="muted" style="margin-top:14px">Открывается из Telegram, Instagram и с сайта, без регистрации и звонка.</p>
+  </section>
+
+  <!-- 2. Пациент: 4 вопроса -->
+  <section class="screen" data-s="2" data-role="p">
+    <span class="tag"><svg width="14" height="14"><use href="#i-tooth"/></svg>Имплантация</span>
+    <h1>Четыре вопроса, чтобы врач <em>сразу</em> понимал вашу задачу</h1>
+    <div class="q" data-q="n"><h3>Сколько зубов нужно восстановить?</h3>
+      <div class="opts"><button class="opt" data-v="1">Один</button><button class="opt" data-v="2">Два</button><button class="opt" data-v="3">Три</button><button class="opt" data-v="all">Всю челюсть</button></div></div>
+    <div class="q" data-q="kt"><h3>Есть 3D-снимок (КЛКТ) за последние полгода?</h3>
+      <div class="opts"><button class="opt" data-v="yes">Есть</button><button class="opt" data-v="no">Нет</button><button class="opt" data-v="?">Не знаю</button></div></div>
+    <div class="q" data-q="st"><h3>Что сейчас на месте зуба?</h3>
+      <div class="opts"><button class="opt" data-v="gone">Зуба уже нет</button><button class="opt" data-v="rm">Зуб есть, сказали удалять</button><button class="opt" data-v="pr">Мешает съёмный протез</button></div></div>
+    <div class="q" data-q="when"><h3>Когда хотите начать?</h3>
+      <div class="opts"><button class="opt" data-v="m">В ближайший месяц</button><button class="opt" data-v="y">В этом году</button><button class="opt" data-v="l">Пока узнаю</button></div></div>
+  </section>
+
+  <!-- 3. Пациент: этапы и ориентир цены -->
+  <section class="screen" data-s="3" data-role="p">
+    <span class="tag"><svg width="14" height="14"><use href="#i-tooth"/></svg><span id="sumTag">Имплантация · 2 зуба</span></span>
+    <h1>Ваш путь и <em>ориентир</em> цены</h1>
+    <div class="price">
+      <div class="muted" id="priceFor">Ориентир на 2 импланта с коронками</div>
+      <div class="big" id="priceBig"><b>5 000 – 7 000</b> BYN</div>
+      <table class="ptable" id="ptable"></table>
+      <p class="note">Цены с сайта клиники (3dantista.by, раздел «Цены», 27.11.2026). Клиника пишет, что цены ориентировочные: точную стоимость врач назовёт после консультации и КЛКТ.</p>
+    </div>
+    <h2>Этапы</h2>
+    <ol class="steps">
+      <li class="now"><span class="dot">1</span><h3>Консультация и 3D-снимок</h3><p>Осмотр и КЛКТ: врач видит объём кости. <span class="pr" id="consPrice">70 BYN</span></p></li>
+      <li><span class="dot">2</span><h3>План лечения и смета</h3><p>Система импланта, сроки, полная стоимость – до начала лечения.</p></li>
+      <li><span class="dot">3</span><h3>Подготовка</h3><p>Лечение соседних зубов и дёсен, если нужно.</p></li>
+      <li><span class="dot">4</span><h3>Установка импланта</h3><p>Под местной анестезией. Если кости мало – наращивание или синус-лифтинг.</p></li>
+      <li><span class="dot">5</span><h3>Приживление</h3><p>От нескольких недель до нескольких месяцев.</p></li>
+      <li><span class="dot">6</span><h3>Коронка на имплант</h3><p>Металлокерамика или безметалловая (E-max, цирконий).</p></li>
+    </ol>
+  </section>
+
+  <!-- 4. Пациент: врач и время -->
+  <section class="screen" data-s="4" data-role="p">
+    <span class="tag" id="visitTag">Консультация с КЛКТ · 70 BYN</span>
+    <h1>Врач и <em>удобное</em> время</h1>
+    <div class="docs" id="docs"></div>
+    <h2 style="margin-top:22px">Свободное время <span class="ex-mark">пример</span></h2>
+    <div class="days" id="days"></div>
+    <div class="slots" id="slots"></div>
+    <p class="note">В пилоте свободное время берём из расписания клиники. В демо окна условные.</p>
+    <label class="field"><span>Имя</span><input value="Ольга (пример)" aria-label="Имя"></label>
+    <label class="field"><span>Телефон</span><input value="+375 29 000-00-00" inputmode="tel" aria-label="Телефон"></label>
+    <label class="check"><input type="checkbox" checked> <span>Напомнить накануне в Telegram: подтвердить или перенести одной кнопкой</span></label>
+  </section>
+
+  <!-- 5. Пациент: готово -->
+  <section class="screen" data-s="5" data-role="p">
+    <div class="done-ic"><svg width="26" height="26"><use href="#i-check"/></svg></div>
+    <h1>Заявка у <em>администратора</em></h1>
+    <p class="lead" id="doneLead">Администратор позвонит в понедельник после 9:00 и подтвердит время. Звонить в клинику не нужно.</p>
+    <div class="card"><dl class="kv" id="doneKv"></dl></div>
+    <h2>Накануне придёт сообщение</h2>
+    <div class="tg" style="min-height:auto;margin:0 -16px;padding:4px 0 14px;border-radius:0">
+      <div class="bub"><div class="who">Три Дантиста Плюс</div><span id="remText">Завтра в 10:30 консультация у Балыко Инны Георгиевны. Ул. 50 лет Победы, 8. Возьмите паспорт.</span><span class="tm">18:00</span></div>
+      <div class="kb"><button class="ok" type="button">Подтверждаю</button><button type="button">Перенести</button></div>
+    </div>
+  </section>
+
+  <!-- 6. Администратор -->
+  <section class="screen" data-s="6" data-role="a">
+    <div class="tg">
+      <div class="tg-head"><span class="ava">3Д+</span><div><b>Заявки · Три Дантиста</b><small>бот клиники · видят администраторы</small></div></div>
+      <div class="tg-day"><span>Воскресенье</span></div>
+      <div class="bub"><div class="who">Новая заявка · Имплантация <span class="pill">вне часов</span></div>
+        <dl class="kv" id="adminKv"></dl>
+        <hr><span class="muted" style="font-size:12.5px">Пациент видел ориентир: <b id="adminPrice">5 000 – 7 000 BYN</b> (импланты и коронки, по прайсу сайта)</span>
+        <span class="tm">21:41</span></div>
+      <div class="kb"><button class="ok" type="button" data-toast="Запись подтверждена. Пациенту уйдёт напоминание накануне.">Подтвердил звонком</button><button type="button" data-toast="Пациент получит выбор другого времени.">Перенести</button><button class="wide" type="button" data-toast="Заявка вернётся в утренний список.">Не дозвонился</button></div>
+      <div class="tg-day"><span>Понедельник</span></div>
+      <div class="bub"><div class="who">Утро · кому перезвонить <span class="ex-mark">пример</span></div>
+        За выходные 4 заявки, все вне часов работы:<br>
+        <b>1.</b> Ольга – 2 импланта, без КЛКТ → консультация с КЛКТ, пн 10:30 <span class="pill o">новая</span><br>
+        <b>2.</b> Дмитрий – «все на 4», есть КЛКТ → Кузьменко М. А., пн 14:00 <span class="pill o">новая</span><br>
+        <b>3.</b> Анна – гигиена, сб 11:00 <span class="pill g">подтвердила кнопкой</span><br>
+        <b>4.</b> Игорь – лечение зуба, вт 18:30 <span class="pill o">новая</span>
+        <span class="tm">08:55</span></div>
+      <div class="bub"><div class="who">Напоминания на завтра <span class="ex-mark">пример</span></div>
+        6 пациентов получили напоминание: 4 подтвердили, 1 перенёс на четверг, 1 пока молчит – стоит набрать.
+        <span class="tm">18:05</span></div>
+    </div>
+    <p class="note">Администратор работает как сейчас: звонит и подтверждает. Бот собирает заявку, пока клиника закрыта, и утром складывает список.</p>
+  </section>
+
+  <!-- 7. Владелец -->
+  <section class="screen" data-s="7" data-role="o">
+    <div class="tg">
+      <div class="tg-head"><span class="ava">3Д+</span><div><b>Сводка владельцу</b><small>каждый понедельник в 9:00</small></div></div>
+      <div class="tg-day"><span>Понедельник</span></div>
+      <div class="bub" style="max-width:92%"><div class="who">Неделя 23–29 ноября <span class="ex-mark">пример</span></div>
+        Заявок без звонка: <b>17</b><br>
+        Из них пришли, когда клиника закрыта: <b>7</b> (будни после 21:00, суббота после 15:00, воскресенье)<br>
+        На имплантацию и протезирование: <b>8</b><br>
+        Подтверждены звонком: <b>14</b> · не дозвонились: <b>1</b>
+        <div class="bars" aria-hidden="true">
+          <div><i style="height:30%"></i><i class="e" style="height:8%"></i></div>
+          <div><i style="height:26%"></i></div>
+          <div><i style="height:20%"></i><i class="e" style="height:10%"></i></div>
+          <div><i style="height:34%"></i></div>
+          <div><i style="height:24%"></i><i class="e" style="height:10%"></i></div>
+          <div><i style="height:18%"></i><i class="e" style="height:8%"></i></div>
+          <div><i class="e" style="height:40%"></i></div>
+        </div>
+        <div class="bars-l"><span>пн</span><span>вт</span><span>ср</span><span>чт</span><span>пт</span><span>сб</span><span>вс</span></div>
+        <div class="legend"><span><i style="background:#C8D3DD"></i>в часы работы</span><span><i style="background:var(--terra)"></i>клиника закрыта</span></div>
+        <hr>
+        Что спрашивали до записи чаще всего: цена импланта Straumann и MegaGen, нужен ли КЛКТ, сколько длится приживление.
+        <span class="tm">09:00</span></div>
+    </div>
+    <p class="note">Цифры сводки условные. В пилоте – ваши настоящие, с первой недели.</p>
+  </section>
+
+  <!-- 8. Так уже сделали -->
+  <section class="screen" data-s="8" data-role="o">
+    <h1>Так уже <em>сделали</em></h1>
+    <p class="lead">Две частные стоматологии в России. Цифры – их, на вашу клинику не переносим.</p>
+    <article class="case">
+      <div class="co">Стоматология «Атмосфера», Рязань · запись в чатах на сайте, в Telegram и ВКонтакте</div>
+      <blockquote>«22% диалогов начались в нерабочее время (204 диалога, в них 34 записи и 59 контактов)»</blockquote>
+      <div class="muted">За 1 июля – 29 сентября 2026. По данным поставщика решения.</div>
+      <a href="https://mediium.ru/cases/atmosfera" target="_blank" rel="noopener">mediium.ru/cases/atmosfera</a>
+    </article>
+    <article class="case">
+      <div class="co">«Кремлёвская стоматология» · помощник на сайте объясняет системы имплантов и сроки</div>
+      <blockquote>«Администраторы говорят в основном с теми, кто уже знает цену и хочет дату»</blockquote>
+      <div class="muted">По данным публикации на vc.ru, 12.05.2026.</div>
+      <a href="https://vc.ru/id705136/2921865-kak-kremlevskaya-stomatologiya-uvelichila-konversiyu-sayta-za-schet-ai" target="_blank" rel="noopener">vc.ru – кейс Кремлёвской стоматологии</a>
+    </article>
+  </section>
+
+  <!-- 9. Контакт -->
+  <section class="screen" data-s="9" data-role="o">
+    <h1>Так может работать <em>у вас</em></h1>
+    <ul class="pilot">
+      <li><svg width="18" height="18"><use href="#i-check"/></svg><span>Внедрение – 2–4 недели, дальше сопровождение.</span></li>
+      <li><svg width="18" height="18"><use href="#i-check"/></svg><span>Начинаем с одного процесса: запись на имплантацию вечером и в воскресенье.</span></li>
+      <li><svg width="18" height="18"><use href="#i-check"/></svg><span>Ваши услуги, врачи и цены. Администратор подтверждает звонком, как сейчас.</span></li>
+      <li><svg width="18" height="18"><use href="#i-check"/></svg><span>Через месяц – цифра «до» и «после»: сколько заявок пришло, когда клиника закрыта.</span></li>
+    </ul>
+    <div class="contact">
+      <h2>Роман Благов</h2>
+      <a href="https://t.me/blagov369" target="_blank" rel="noopener"><svg width="20" height="20"><use href="#i-send"/></svg>Telegram @blagov369</a>
+      <a href="tel:+375298611029"><svg width="20" height="20"><use href="#i-phone"/></svg>+375 29 861-10-29</a>
+    </div>
+    <p class="src">Источники: сайт 3dantista.by (услуги, врачи, цены, часы работы), карточки клиники в 2ГИС и Яндекс Картах. Имена пациентов, время и цифры сводок – примеры.</p>
+  </section>
+
+  <div class="cta">
+    <button class="btn ghost" id="back" type="button" aria-label="Назад">Назад</button>
+    <button class="btn" id="next" type="button">Дальше</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  var N=9, cur=1;
+  var st={svc:'implant', n:'2', kt:'no', st:'gone', when:'y', doc:'balyko', day:0, slot:'10:30'};
+  var IMPL={min:1300,max:2000}, CROWN={min:1200,max:1500};
+  var DOCS={
+    implant:[
+      {id:'balyko',i:'БИ',n:'Балыко Инна Георгиевна',d:'Хирург, имплантолог · стаж 31 год · первая категория'},
+      {id:'kuzm',i:'КМ',n:'Кузьменко Михаил Александрович',d:'Хирург, имплантолог · стаж 31 год · высшая категория · All-on-4'},
+      {id:'any',i:'+',n:'Любой врач',d:'Ближайшее свободное время'}],
+    ortho:[
+      {id:'kutsko',i:'КВ',n:'Куцко Виктор Георгиевич',d:'Ортопед · протезирование на зубах и имплантах · стаж 25 лет'},
+      {id:'belous',i:'БТ',n:'Белоусова Татьяна Николаевна',d:'Ортопед · коронки и виниры, CAD/CAM · стаж 8 лет'},
+      {id:'viktor',i:'ВС',n:'Викторов Сергей Вадимович',d:'Ортопед · съёмное и постоянное протезирование · стаж 34 года'}],
+    other:[
+      {id:'tsarik',i:'ЦА',n:'Царик Антон Анатольевич',d:'Стоматолог-терапевт'},
+      {id:'any',i:'+',n:'Любой врач',d:'Ближайшее свободное время'}]
+  };
+  var SVC={implant:'Имплантация',ortho:'Коронки и протезирование',thera:'Лечение зубов',hyg:'Профессиональная гигиена',kids:'Детский стоматолог',cons:'Консультация'};
+  var DAYS=[{w:'пн',d:30,m:'ноября',sat:false},{w:'вт',d:1,m:'декабря'},{w:'ср',d:2,m:'декабря'},{w:'чт',d:3,m:'декабря'},{w:'пт',d:4,m:'декабря'},{w:'сб',d:5,m:'декабря',sat:true}];
+  var WEEK={пн:'понедельник',вт:'вторник',ср:'среда',чт:'четверг',пт:'пятница',сб:'суббота'};
+  var SL={wd:['9:30','10:30','12:00','14:00','15:30','17:00','18:30','19:30'],sat:['9:30','11:00','12:30','13:30']};
+  function fmt(x){return x.toLocaleString('ru-RU').replace(/ /g,' ')}
+  function $(s,r){return (r||document).querySelector(s)}
+  function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+  function docList(){return DOCS[st.svc]||DOCS[st.svc==='implant'?'implant':(st.svc==='ortho'?'ortho':'other')]||DOCS.other}
+  function docName(){var l=docList();for(var i=0;i<l.length;i++)if(l[i].id===st.doc)return l[i].n;return l[0].n}
+  function visit(){
+    if(st.svc==='implant') return st.kt==='yes'?{t:'Консультация',p:10}:{t:'Консультация с КЛКТ',p:70};
+    if(st.svc==='hyg') return {t:'Профессиональная гигиена',p:200};
+    return {t:'Консультация',p:10};
+  }
+  function price(){
+    var rows=[], big, label;
+    if(st.n==='all'){
+      label='Ориентир на всю челюсть («все на 4» / «все на 6»)';
+      big='<b>11 000 – 18 000</b> BYN';
+      rows=[['Металлокерамика, все на 4 / все на 6','11 000 / 13 000'],['Оксид циркония, все на 4 / все на 6','16 000 / 18 000'],['Хирургический шаблон, от 4 имплантатов','800']];
+    } else {
+      var k=+st.n;
+      label='Ориентир на '+(k===1?'1 имплант':k+' импланта')+' с коронками';
+      big='<b>'+fmt(k*(IMPL.min+CROWN.min))+' – '+fmt(k*(IMPL.max+CROWN.max))+'</b> BYN';
+      rows=[['Имплант MegaGen AnyOne','1 300'],['Имплант MegaGen AnyRidge','1 500'],['Имплант Straumann','2 000'],['Коронка на имплант: металлокерамика','1 200'],['Коронка на имплант: E-max, цирконий','1 500']];
+    }
+    rows.push(['Может понадобиться: наращивание кости','1 300','sub']);
+    rows.push(['Может понадобиться: синус-лифтинг','800 – 1 500','sub']);
+    var v=visit(); rows.unshift([v.t,String(v.p)]);
+    return {rows:rows,big:big,label:label};
+  }
+  function renderPrice(){
+    var p=price();
+    $('#priceFor').textContent=p.label; $('#priceBig').innerHTML=p.big;
+    $('#ptable').innerHTML=p.rows.map(function(r){return '<tr'+(r[2]?' class="sub"':'')+'><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>'}).join('');
+    var nTxt=st.n==='all'?'вся челюсть':(st.n==='1'?'1 зуб':st.n+' зуба');
+    $('#sumTag').textContent='Имплантация · '+nTxt;
+    var v=visit(); $('#consPrice').textContent=v.p+' BYN';
+    $('#adminPrice').innerHTML=p.big.replace(/<\/?b>/g,'');
+  }
+  function renderDocs(){
+    var l=docList(); if(!l.some(function(d){return d.id===st.doc})) st.doc=l[0].id;
+    $('#docs').innerHTML=l.map(function(d){return '<button class="doc" type="button" data-doc="'+d.id+'" aria-pressed="'+(d.id===st.doc)+'"><span class="ava">'+d.i+'</span><span><b>'+d.n+'</b><small>'+d.d+'</small></span></button>'}).join('');
+    var v=visit(); $('#visitTag').textContent=v.t+' · '+v.p+' BYN';
+  }
+  function renderDays(){
+    $('#days').innerHTML=DAYS.map(function(d,i){return '<button class="day" type="button" data-day="'+i+'" aria-pressed="'+(i===st.day)+'"><small>'+d.w+'</small><b>'+d.d+'</b></button>'}).join('');
+    var s=DAYS[st.day].sat?SL.sat:SL.wd; if(s.indexOf(st.slot)<0) st.slot=s[1];
+    $('#slots').innerHTML=s.map(function(t){return '<button class="slot" type="button" data-slot="'+t+'" aria-pressed="'+(t===st.slot)+'">'+t+'</button>'}).join('');
+  }
+  function renderDone(){
+    var d=DAYS[st.day], v=visit();
+    var what=st.svc==='implant'?('Имплантация, '+(st.n==='all'?'вся челюсть':(st.n==='1'?'1 зуб':st.n+' зуба'))):SVC[st.svc];
+    var kv=[['Услуга',what],['Визит',v.t+' · '+v.p+' BYN'],['Врач',docName()],['Когда',WEEK[d.w]+', '+d.d+' '+d.m+', '+st.slot]];
+    $('#doneKv').innerHTML=kv.map(function(r){return '<dt>'+r[0]+'</dt><dd>'+r[1]+'</dd>'}).join('');
+    var ktT={yes:'есть',no:'нет',"?":'не знает'}[st.kt], stT={gone:'зуба уже нет',rm:'зуб есть, сказали удалять',pr:'мешает съёмный протез'}[st.st], whT={m:'в ближайший месяц',y:'в этом году',l:'пока узнаёт'}[st.when];
+    var akv=[['Пациент','Ольга <span class="ex-mark">пример</span>'],['Телефон','+375 29 000-00-00'],['Что нужно',what]];
+    if(st.svc==='implant'){akv.push(['КЛКТ',ktT]);akv.push(['Сейчас',stT]);akv.push(['Начать',whT]);}
+    akv.push(['Записана',v.t+', '+d.w+' '+d.d+'.'+(d.m==='ноября'?'11':'12')+', '+st.slot]);akv.push(['Врач',docName()]);
+    $('#adminKv').innerHTML=akv.map(function(r){return '<dt>'+r[0]+'</dt><dd>'+r[1]+'</dd>'}).join('');
+    var g=docName().split(' '); var gen=(g[0]==='Балыко')?'Балыко Инны Георгиевны':(g[0]==='Любой'?'врача':docName());
+    $('#remText').textContent='Завтра в '+st.slot+' '+v.t.charAt(0).toLowerCase()+v.t.slice(1)+' у '+(g[0]==='Кузьменко'?'Кузьменко Михаила Александровича':gen)+'. Ул. 50 лет Победы, 8.';
+  }
+  function syncOpts(){
+    $$('.q').forEach(function(q){var k=q.getAttribute('data-q');$$('.opt',q).forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-v')===st[k]))})});
+  }
+  function renderAll(){syncOpts();renderPrice();renderDocs();renderDays();renderDone();}
+  var NEXT={1:'Записаться на имплантацию',2:'Показать этапы и цены',3:'Выбрать врача и время',4:'Отправить заявку',5:'Что видит администратор',6:'Что видит владелец',7:'Так уже сделали',8:'Как это внедрить',9:'Написать Роману в Telegram'};
+  function show(n,push){
+    n=Math.max(1,Math.min(N,n)); cur=n;
+    $$('.screen').forEach(function(s){s.classList.toggle('on',+s.getAttribute('data-s')===n)});
+    var role=$('.screen.on').getAttribute('data-role');
+    $$('.roles button').forEach(function(b){b.setAttribute('aria-selected',String(b.getAttribute('data-role')===role))});
+    $('#next').textContent=NEXT[n]; $('#back').classList.toggle('hidden',n===1);
+    if(push!==false){try{var u=new URL(location.href);u.searchParams.set('screen',n);history.replaceState(null,'',u)}catch(e){}}
+    window.scrollTo(0,0);
+  }
+  document.addEventListener('click',function(e){
+    var t=e.target.closest('button'); if(!t) return;
+    if(t.hasAttribute('data-go')){st.svc=t.getAttribute('data-svc'); renderAll(); show(+t.getAttribute('data-go'));return}
+    if(t.classList.contains('opt')){var q=t.closest('.q').getAttribute('data-q');st[q]=t.getAttribute('data-v');renderAll();return}
+    if(t.hasAttribute('data-doc')){st.doc=t.getAttribute('data-doc');renderAll();return}
+    if(t.hasAttribute('data-day')){st.day=+t.getAttribute('data-day');renderAll();return}
+    if(t.hasAttribute('data-slot')){st.slot=t.getAttribute('data-slot');renderAll();return}
+    if(t.hasAttribute('data-toast')){var o=t.textContent;t.textContent=o+' · отмечено';t.disabled=true;var n=document.createElement('div');n.className='bub';n.innerHTML='<div class="who">Бот</div>'+t.getAttribute('data-toast')+'<span class="tm">сейчас</span>';t.parentNode.insertAdjacentElement('afterend',n);return}
+    if(t.hasAttribute('data-role')&&t.getAttribute('role')==='tab'){var r=t.getAttribute('data-role');show(r==='p'?1:r==='a'?6:7);return}
+    if(t.id==='next'){ if(cur===9){window.open('https://t.me/blagov369','_blank');return} if(cur===1&&st.svc!=='implant'){st.svc='implant';renderAll()} show(cur===1?2:(cur===2&&st.svc!=='implant'?4:cur+1));return}
+    if(t.id==='back'){show(cur===4&&st.svc!=='implant'?1:cur-1);return}
+  });
+  renderAll();
+  var q=parseInt(new URLSearchParams(location.search).get('screen'),10);
+  show(q>=1&&q<=N?q:1,false);
+})();
+</script>
+</body>
+</html>
