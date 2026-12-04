@@ -972,6 +972,9 @@
         <p class="lead">Клиент уже выбрал планировку, длину и фасады Nolte — менеджер звонит с готовым расчётом, а не с вопросом «что вам подсказать?».</p>
 
         <div id="staff-leads"></div>
+        <button type="button" class="btn-outline" id="goto-owner-btn" style="margin-top:16px;">
+          Открыть сводку «Владелец» →
+        </button>
       </div>
     </section>
 
@@ -1035,48 +1038,46 @@
           </div>
         </div>
       </div>
-    </section>
 
-    <!-- ==================== CASES (SHARED BELOW) ==================== -->
-    <section class="section shared-below shared-cases" id="section-cases">
-      <div class="step-label">Так уже сделали</div>
-      <h2>Примеры из мебельной сферы</h2>
+      <!-- ==================== CASES (END OF FUNNEL) ==================== -->
+      <div class="section" id="section-cases">
+        <div class="step-label">Так уже сделали</div>
+        <h2>Примеры из мебельной сферы</h2>
 
-      <div class="case-card">
-        <div class="case-company">La-Z-Boy Furniture Galleries · Канада</div>
-        <div class="case-quote">
-          Интерактивный подбор на сайте и персональные письма: «За 9 месяцев 69% записей на дизайн-консультации пришли из писем; лидов в 30 раз больше; конверсия лида в продажу 8,84%; открываемость писем 42,75%».
+        <div class="case-card">
+          <div class="case-company">La-Z-Boy Furniture Galleries · Канада</div>
+          <div class="case-quote">
+            Интерактивный подбор на сайте и персональные письма: «За 9 месяцев 69% записей на дизайн-консультации пришли из писем; лидов в 30 раз больше; конверсия лида в продажу 8,84%; открываемость писем 42,75%».
+          </div>
         </div>
-        <div class="case-trust">По данным компании, из открытых источников (база OperStack), первоисточник не проверен.</div>
-      </div>
 
-      <div class="case-card">
-        <div class="case-company">Z Gallerie · США</div>
-        <div class="case-quote">
-          Автоматические ответы на типовые обращения в чате и почте: «Ответы на 80% быстрее; повторных обращений на 30% меньше; удовлетворённость +20% за первые 90 дней».
+        <div class="case-card">
+          <div class="case-company">Z Gallerie · США</div>
+          <div class="case-quote">
+            Автоматические ответы на типовые обращения в чате и почте: «Ответы на 80% быстрее; повторных обращений на 30% меньше; удовлетворённость +20% за первые 90 дней».
+          </div>
         </div>
-        <div class="case-trust">По данным компании, из открытых источников (база OperStack), первоисточник не проверен.</div>
       </div>
+
+      <!-- ==================== CONTACT (END OF FUNNEL) ==================== -->
+      <footer class="contact-section" id="section-contact">
+        <div class="step-label">Запуск в вашем салоне</div>
+        <h2>Так может работать у вас</h2>
+        <p class="lead">
+          Подключаем расчёт к сайту nolte-kuechen.by и в Telegram: на ваших коллекциях, правилах расчёта и графике салона. Внедрение — 2–4 недели, дальше сопровождение.
+        </p>
+
+        <div class="contact-links">
+          <a class="contact-btn primary" href="https://t.me/blagov369" target="_blank" rel="noopener">Telegram @blagov369</a>
+          <a class="contact-btn" href="tel:+375298611029">+375 29 861-10-29</a>
+        </div>
+
+        <div class="meta-footer">
+          Роман Благов · Брест.<br>
+          Данные салона взяты с nolte-kuechen.by и карт (ООО «Старфокс», УНП 191871018). Демо не отправляет данные в сеть.
+        </div>
+      </footer>
     </section>
-
-    <!-- ==================== CONTACT (SHARED BELOW) ==================== -->
-    <footer class="contact-section shared-below shared-contact" id="section-contact">
-      <div class="step-label">Запуск в вашем салоне</div>
-      <h2>Так может работать у вас</h2>
-      <p class="lead">
-        Подключаем расчёт к сайту nolte-kuechen.by и в Telegram: на ваших коллекциях, правилах расчёта и графике салона. Внедрение — 2–4 недели, дальше сопровождение.
-      </p>
-
-      <div class="contact-links">
-        <a class="contact-btn primary" href="https://t.me/blagov369" target="_blank" rel="noopener">Telegram @blagov369</a>
-        <a class="contact-btn" href="tel:+375298611029">+375 29 861-10-29</a>
-      </div>
-
-      <div class="meta-footer">
-        Роман Благов · Брест.<br>
-        Данные салона взяты с nolte-kuechen.by и карт (ООО «Старфокс», УНП 191871018). Демо не отправляет данные в сеть.
-      </div>
-    </footer>
   </div>
 
   <script>
@@ -1326,20 +1327,15 @@
       });
 
       document.getElementById('goto-staff-btn').addEventListener('click', () => switchTab('staff'));
+      document.getElementById('goto-owner-btn').addEventListener('click', () => switchTab('owner'));
 
-      // Support ?screen=client|staff|owner|cases|contact for clean screenshots
+      // Support ?screen=client|staff|owner for clean screenshots
       const params = new URLSearchParams(window.location.search);
       const screen = params.get('screen');
       if (screen === 'staff') {
         switchTab('staff');
       } else if (screen === 'owner') {
         switchTab('owner');
-      } else if (screen === 'cases') {
-        document.getElementById('app').classList.add('screen-focus', 'show-cases');
-        document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
-      } else if (screen === 'contact') {
-        document.getElementById('app').classList.add('screen-focus', 'show-contact');
-        document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
       }
 
       updateUI();
