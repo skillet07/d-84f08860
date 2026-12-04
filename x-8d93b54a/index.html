@@ -1,0 +1,1350 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Nolte Минск — Расчёт кухни за минуту (демо-концепт)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f6f5f2;
+      --surface-warm: #efece6;
+      --ink: #0f0f0f;
+      --muted: #5e5e5e;
+      --subtle: #8c8c8c;
+      --line: #141414;
+      --line-soft: #d9d5ce;
+      --walnut: #5b3d27;
+      --walnut-dark: #402917;
+      --green: #1e5b3a;
+      --green-bg: #edf5f0;
+      --amber: #8a5612;
+      --amber-bg: #faf3e8;
+      --font-sans: 'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #e9e6e0;
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app {
+      max-width: 430px;
+      min-height: 100vh;
+      margin: 0 auto;
+      background: var(--bg);
+      border-left: 1px solid var(--line-soft);
+      border-right: 1px solid var(--line-soft);
+      display: flex;
+      flex-direction: column;
+    }
+
+    @media (max-width: 430px) {
+      .app { border-left: none; border-right: none; }
+    }
+
+    /* Top disclaimer strip */
+    .disclaimer {
+      background: var(--ink);
+      color: #ffffff;
+      font-size: 11px;
+      line-height: 1.35;
+      letter-spacing: -0.01em;
+      padding: 8px 16px;
+      text-align: center;
+    }
+
+    /* Brand header */
+    .header {
+      padding: 16px 16px 14px;
+      border-bottom: 1px solid var(--line);
+      background: var(--bg);
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    .brand {
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .brand-sub {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+    }
+
+    .header-addr {
+      margin-top: 4px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Role tabs */
+    .tabs {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: var(--bg);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .tab-btn {
+      appearance: none;
+      border: none;
+      border-right: 1px solid var(--line-soft);
+      background: var(--bg);
+      color: var(--muted);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 13px 6px;
+      cursor: pointer;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.12s ease, color 0.12s ease;
+    }
+
+    .tab-btn:last-child { border-right: none; }
+
+    .tab-btn[aria-selected="true"] {
+      background: var(--ink);
+      color: #ffffff;
+    }
+
+    .tab-badge {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      padding: 1px 5px;
+      border: 1px solid currentColor;
+      line-height: 1.3;
+    }
+
+    /* Sections */
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    .section {
+      padding: 20px 16px;
+      border-bottom: 1px solid var(--line-soft);
+    }
+
+    .section-dark {
+      background: var(--surface);
+    }
+
+    .step-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--walnut);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: 24px;
+      font-weight: 500;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: 17px;
+      font-weight: 500;
+      line-height: 1.25;
+      letter-spacing: -0.015em;
+    }
+
+    .lead {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* Shape selector grid */
+    .shape-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .option-card {
+      appearance: none;
+      width: 100%;
+      text-align: left;
+      background: var(--bg);
+      border: 1px solid var(--line-soft);
+      padding: 12px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      color: var(--ink);
+      font-family: var(--font-sans);
+      transition: border-color 0.12s ease, background 0.12s ease;
+    }
+
+    .option-card:hover { border-color: var(--ink); }
+
+    .option-card.selected {
+      border-color: var(--ink);
+      background: var(--surface);
+      box-shadow: inset 0 0 0 1px var(--ink);
+    }
+
+    .option-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .option-title {
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1.2;
+    }
+
+    .option-meta {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.3;
+    }
+
+    .shape-svg {
+      width: 36px;
+      height: 24px;
+      stroke: var(--ink);
+      fill: none;
+      stroke-width: 1.6;
+      flex-shrink: 0;
+    }
+
+    .option-card.selected .shape-svg {
+      stroke: var(--walnut-dark);
+    }
+
+    /* Length slider */
+    .length-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 10px;
+    }
+
+    .length-value {
+      font-family: var(--font-mono);
+      font-size: 26px;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+    }
+
+    .length-note {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 2px;
+      background: var(--line);
+      outline: none;
+      margin: 10px 0 14px;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      background: var(--ink);
+      border: 2px solid var(--bg);
+      outline: 1px solid var(--ink);
+      cursor: pointer;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip {
+      appearance: none;
+      background: var(--bg);
+      border: 1px solid var(--line-soft);
+      padding: 7px 11px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .chip.selected {
+      background: var(--ink);
+      color: #ffffff;
+      border-color: var(--ink);
+    }
+
+    .chip-text {
+      font-family: var(--font-sans);
+      font-size: 13px;
+    }
+
+    /* Facade list */
+    .facade-group-title {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin: 14px 0 8px;
+    }
+
+    .facade-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .facade-card {
+      appearance: none;
+      width: 100%;
+      text-align: left;
+      background: var(--bg);
+      border: 1px solid var(--line-soft);
+      padding: 11px 12px;
+      cursor: pointer;
+      display: grid;
+      grid-template-columns: 28px 1fr auto;
+      align-items: center;
+      gap: 12px;
+      color: var(--ink);
+      font-family: var(--font-sans);
+    }
+
+    .facade-card.selected {
+      border-color: var(--ink);
+      background: var(--surface);
+      box-shadow: inset 0 0 0 1px var(--ink);
+    }
+
+    .swatch {
+      width: 28px;
+      height: 28px;
+      border: 1px solid rgba(0, 0, 0, 0.2);
+    }
+
+    .facade-tier {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--walnut);
+      white-space: nowrap;
+    }
+
+    /* Result price box */
+    .estimate-box {
+      background: var(--ink);
+      color: #ffffff;
+      padding: 18px 16px;
+      margin-top: 4px;
+    }
+
+    .estimate-kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: #c7c2ba;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .estimate-price {
+      margin-top: 6px;
+      font-family: var(--font-mono);
+      font-size: 26px;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .estimate-summary {
+      margin-top: 8px;
+      font-size: 13px;
+      color: #d9d5ce;
+      line-height: 1.4;
+    }
+
+    .estimate-specs {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid #333333;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      font-size: 12px;
+    }
+
+    .spec-label {
+      color: #a6a19a;
+      font-size: 11px;
+      display: block;
+    }
+
+    .estimate-footnote {
+      margin-top: 12px;
+      font-size: 11px;
+      color: #a6a19a;
+      line-height: 1.35;
+    }
+
+    /* Booking form */
+    .field {
+      margin-top: 12px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .input {
+      width: 100%;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      padding: 11px 12px;
+      border-radius: 0;
+      outline: none;
+    }
+
+    .input:focus {
+      background: var(--surface);
+    }
+
+    .btn-primary {
+      appearance: none;
+      width: 100%;
+      margin-top: 16px;
+      background: var(--walnut-dark);
+      color: #ffffff;
+      border: 1px solid var(--walnut-dark);
+      padding: 14px 16px;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover { background: var(--ink); border-color: var(--ink); }
+
+    .btn-outline {
+      appearance: none;
+      width: 100%;
+      margin-top: 10px;
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid var(--line);
+      padding: 12px 14px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .confirm-box {
+      display: none;
+      border: 1px solid var(--green);
+      background: var(--green-bg);
+      padding: 16px;
+      margin-top: 14px;
+    }
+
+    .confirm-box.show { display: block; }
+
+    .confirm-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--green);
+      margin: 0 0 6px;
+    }
+
+    /* Staff cards */
+    .lead-card {
+      border: 1px solid var(--line);
+      background: var(--bg);
+      padding: 14px;
+      margin-top: 12px;
+    }
+
+    .lead-card.highlight {
+      border-color: var(--walnut);
+      box-shadow: inset 3px 0 0 0 var(--walnut);
+    }
+
+    .lead-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .tag {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 3px 6px;
+      border: 1px solid var(--line-soft);
+      color: var(--muted);
+      background: var(--surface);
+    }
+
+    .tag-new {
+      border-color: var(--walnut);
+      color: var(--walnut-dark);
+      background: var(--amber-bg);
+    }
+
+    .tag-done {
+      border-color: var(--green);
+      color: var(--green);
+      background: var(--green-bg);
+    }
+
+    .kv-list {
+      display: grid;
+      grid-template-columns: 112px 1fr;
+      gap: 6px 10px;
+      font-size: 13px;
+      margin: 10px 0;
+    }
+
+    .kv-key { color: var(--muted); }
+    .kv-val { color: var(--ink); font-weight: 500; }
+
+    .status-actions {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line-soft);
+    }
+
+    .status-btn {
+      appearance: none;
+      background: var(--bg);
+      border: 1px solid var(--line-soft);
+      padding: 8px 4px;
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .status-btn.active {
+      background: var(--ink);
+      color: #ffffff;
+      border-color: var(--ink);
+    }
+
+    /* Owner KPIs */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .kpi-card {
+      border: 1px solid var(--line);
+      padding: 12px;
+      background: var(--bg);
+    }
+
+    .kpi-val {
+      font-family: var(--font-mono);
+      font-size: 24px;
+      font-weight: 500;
+      line-height: 1.1;
+    }
+
+    .kpi-label {
+      margin-top: 5px;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.3;
+    }
+
+    .bar-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .bar-row-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+
+    .bar-track {
+      height: 6px;
+      background: var(--surface-warm);
+      width: 100%;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: var(--ink);
+    }
+
+    /* Cases & Contact */
+    .case-card {
+      border: 1px solid var(--line-soft);
+      background: var(--bg);
+      padding: 14px;
+      margin-top: 10px;
+    }
+
+    .case-company {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .case-quote {
+      margin: 6px 0;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .case-trust {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .contact-section {
+      background: var(--surface);
+      padding: 22px 16px 28px;
+    }
+
+    .contact-links {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .contact-btn {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      padding: 12px 10px;
+      font-size: 13px;
+      font-weight: 500;
+      border: 1px solid var(--line);
+      color: var(--ink);
+      background: var(--bg);
+    }
+
+    .contact-btn.primary {
+      background: var(--ink);
+      color: #ffffff;
+    }
+
+    .meta-footer {
+      margin-top: 14px;
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    /* Single-screen focus mode for screenshots (?screen=...) */
+    .screen-focus .shared-below { display: none; }
+    .screen-focus.show-cases .shared-cases { display: block; }
+    .screen-focus.show-contact .shared-contact { display: block; }
+  </style>
+</head>
+<body>
+  <div class="app" id="app">
+    <div class="disclaimer">
+      Демо-концепт. Не официальный сайт компании. Данные – из открытых источников на 04.12.2026
+    </div>
+
+    <header class="header">
+      <div class="header-top">
+        <div class="brand">Nolte · Минск</div>
+        <div class="brand-sub">МИНИ-ПРИЛОЖЕНИЕ</div>
+      </div>
+      <div class="header-addr">
+        пр. Победителей, 65 · ТЦ «Замок Home», 423 · вт–пт 11:00–19:00, сб 11:00–18:00, вс 12:00–18:00
+      </div>
+    </header>
+
+    <nav class="tabs" role="tablist" aria-label="Роли в демо">
+      <button class="tab-btn" role="tab" id="tab-client" aria-selected="true" data-tab="client">
+        Клиент
+      </button>
+      <button class="tab-btn" role="tab" id="tab-staff" aria-selected="false" data-tab="staff">
+        Сотрудник <span class="tab-badge" id="staff-count">3</span>
+      </button>
+      <button class="tab-btn" role="tab" id="tab-owner" aria-selected="false" data-tab="owner">
+        Владелец
+      </button>
+    </nav>
+
+    <!-- ==================== CLIENT PANEL ==================== -->
+    <main id="panel-client" class="panel active">
+      <section class="section">
+        <div class="step-label">Расчёт кухни за минуту</div>
+        <h1>Сколько стоит ваша кухня Nolte?</h1>
+        <p class="lead">Выберите форму, длину и фасады из каталога салона — сразу покажем вилку цены и запишем на замер.</p>
+      </section>
+
+      <section class="section">
+        <div class="step-label">Шаг 1 · Форма гарнитура</div>
+        <div class="shape-grid" id="shape-grid">
+          <button type="button" class="option-card" data-shape="linear">
+            <div class="option-head">
+              <span class="option-title">Прямая</span>
+              <svg class="shape-svg" viewBox="0 0 36 24" aria-hidden="true">
+                <rect x="3" y="8" width="30" height="8"/>
+              </svg>
+            </div>
+            <span class="option-meta">Вдоль одной стены</span>
+          </button>
+
+          <button type="button" class="option-card selected" data-shape="lshape">
+            <div class="option-head">
+              <span class="option-title">Угловая (Г)</span>
+              <svg class="shape-svg" viewBox="0 0 36 24" aria-hidden="true">
+                <path d="M4 4 H32 V10 H11 V20 H4 Z"/>
+              </svg>
+            </div>
+            <span class="option-meta">Самый частый вариант</span>
+          </button>
+
+          <button type="button" class="option-card" data-shape="ushape">
+            <div class="option-head">
+              <span class="option-title">П-образная</span>
+              <svg class="shape-svg" viewBox="0 0 36 24" aria-hidden="true">
+                <path d="M4 4 H32 V20 H25 V10 H11 V20 H4 Z"/>
+              </svg>
+            </div>
+            <span class="option-meta">Максимум хранения</span>
+          </button>
+
+          <button type="button" class="option-card" data-shape="island">
+            <div class="option-head">
+              <span class="option-title">С островом</span>
+              <svg class="shape-svg" viewBox="0 0 36 24" aria-hidden="true">
+                <rect x="4" y="4" width="28" height="6"/>
+                <rect x="9" y="14" width="18" height="6"/>
+              </svg>
+            </div>
+            <span class="option-meta">Для просторной кухни</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="step-label">Шаг 2 · Общая длина кухни</div>
+        <div class="length-row">
+          <span class="length-value" id="length-display">3,5 м</span>
+          <span class="length-note" id="length-hint">средний размер</span>
+        </div>
+        <input type="range" id="length-slider" min="2.0" max="6.5" step="0.5" value="3.5" aria-label="Длина кухни в метрах">
+        <div class="chip-row" id="length-presets">
+          <button type="button" class="chip" data-len="2.5">2,5 м</button>
+          <button type="button" class="chip selected" data-len="3.5">3,5 м</button>
+          <button type="button" class="chip" data-len="4.5">4,5 м</button>
+          <button type="button" class="chip" data-len="5.5">5,5 м</button>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="step-label">Шаг 3 · Фасады и коллекция Nolte</div>
+
+        <div class="facade-group-title">Современные гладкие</div>
+        <div class="facade-list" id="facade-list-modern">
+          <button type="button" class="facade-card" data-facade="manhattan">
+            <span class="swatch" style="background:#d8d3c8;"></span>
+            <div>
+              <div class="option-title">Manhattan / Feel</div>
+              <div class="option-meta">Матовый ламинат и софт-мат, база каталога</div>
+            </div>
+            <span class="facade-tier">база</span>
+          </button>
+
+          <button type="button" class="facade-card selected" data-facade="alpha">
+            <span class="swatch" style="background:#f2f1ed;"></span>
+            <div>
+              <div class="option-title">Alpha Lack / Soft Lack</div>
+              <div class="option-meta">Глянцевый и матовый лак, хит салона</div>
+            </div>
+            <span class="facade-tier">+15%</span>
+          </button>
+
+          <button type="button" class="facade-card" data-facade="artwood">
+            <span class="swatch" style="background:#7a604b;"></span>
+            <div>
+              <div class="option-title">ArtWood / Portland / Stone</div>
+              <div class="option-meta">Фактура дерева, цемента и бетона</div>
+            </div>
+            <span class="facade-tier">+28%</span>
+          </button>
+
+          <button type="button" class="facade-card" data-facade="ferro">
+            <span class="swatch" style="background:#3e3c3a;"></span>
+            <div>
+              <div class="option-title">Ferro / Metal / Tavola</div>
+              <div class="option-meta">Металл, шпон и архитектурные фасады</div>
+            </div>
+            <span class="facade-tier">+40%</span>
+          </button>
+        </div>
+
+        <div class="facade-group-title">Классические рамочные</div>
+        <div class="facade-list" id="facade-list-classic">
+          <button type="button" class="facade-card" data-facade="frame">
+            <span class="swatch" style="background:#e7e2d9;"></span>
+            <div>
+              <div class="option-title">Frame Lack / Windsor Lack</div>
+              <div class="option-meta">Современная классика и стиль кантри</div>
+            </div>
+            <span class="facade-tier">+25%</span>
+          </button>
+
+          <button type="button" class="facade-card" data-facade="lugano">
+            <span class="swatch" style="background:#5b3d27;"></span>
+            <div>
+              <div class="option-title">Lugano Lack / Elegance</div>
+              <div class="option-meta">Рамочные фасады, массив и закалённое стекло</div>
+            </div>
+            <span class="facade-tier">+42%</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="step-label">Шаг 4 · Столешница и техника</div>
+        <div class="facade-group-title" style="margin-top:6px;">Столешница</div>
+        <div class="chip-row" id="countertop-row">
+          <button type="button" class="chip chip-text" data-top="postforming">Постформинг</button>
+          <button type="button" class="chip chip-text selected" data-top="quartz">Кварц / камень</button>
+          <button type="button" class="chip chip-text" data-top="wood">Массив</button>
+        </div>
+
+        <div class="facade-group-title">Встроенная техника</div>
+        <div class="chip-row" id="appliances-row">
+          <button type="button" class="chip chip-text" data-app="none">Только мебель</button>
+          <button type="button" class="chip chip-text selected" data-app="basic">Базовый комплект</button>
+          <button type="button" class="chip chip-text" data-app="full">Полный комплект</button>
+        </div>
+      </section>
+
+      <section class="section section-dark">
+        <div class="estimate-box">
+          <div class="estimate-kicker">Ориентир бюджета · Минск</div>
+          <div class="estimate-price" id="price-range">14 800 – 18 200 BYN</div>
+          <div class="estimate-summary" id="price-summary">
+            Угловая · 3,5 м · Alpha Lack / Soft Lack · Кварц / камень · Базовый комплект техники
+          </div>
+          <div class="estimate-specs">
+            <div>
+              <span class="spec-label">Срок с фабрики</span>
+              6–10 недель
+            </div>
+            <div>
+              <span class="spec-label">Гарантия и фурнитура</span>
+              5 лет · Blum / Hettich
+            </div>
+          </div>
+          <div class="estimate-footnote">
+            Расчёт опирается на ориентиры сайта nolte-kuechen.by (от 8 000 BYN за 2,5–3 м, от 18 000 BYN за 4–5 м с островом и техникой, от 30 000 BYN с массивом и камнем). Точная цена фиксируется в договоре после замера и 3D-проекта.
+          </div>
+        </div>
+
+        <div style="margin-top:20px;">
+          <div class="step-label">Запись на замер или в салон</div>
+          <h2>Зафиксировать расчёт и выбрать время</h2>
+
+          <div class="chip-row" id="visit-type-row">
+            <button type="button" class="chip chip-text selected" data-visit="Выезд дизайнера на замер">Выезд на замер</button>
+            <button type="button" class="chip chip-text" data-visit="Встреча в салоне (Замок Home, 423)">Встреча в салоне</button>
+          </div>
+
+          <div class="field">
+            <label>Удобный день (пн — выходной в салоне)</label>
+            <div class="chip-row" id="day-row">
+              <button type="button" class="chip chip-text selected" data-day="Завтра, сб">Завтра (сб)</button>
+              <button type="button" class="chip chip-text" data-day="Вс">Вс</button>
+              <button type="button" class="chip chip-text" data-day="Вт">Вт</button>
+              <button type="button" class="chip chip-text" data-day="Ср">Ср</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Время</label>
+            <div class="chip-row" id="time-row">
+              <button type="button" class="chip" data-time="11:30–13:00">11:30–13:00</button>
+              <button type="button" class="chip selected" data-time="14:00–16:00">14:00–16:00</button>
+              <button type="button" class="chip" data-time="16:00–18:00">16:00–18:00</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="client-name">Как к вам обращаться</label>
+            <input class="input" id="client-name" type="text" placeholder="Например, Анна (пример)">
+          </div>
+
+          <div class="field">
+            <label for="client-phone">Телефон для связи</label>
+            <input class="input" id="client-phone" type="tel" placeholder="+375 29 000-00-00">
+          </div>
+
+          <button type="button" class="btn-primary" id="submit-lead">
+            Отправить расчёт дизайнеру
+          </button>
+
+          <div class="confirm-box" id="confirm-box">
+            <div class="confirm-title">Заявка передана в салон (демо)</div>
+            <div style="font-size:13px;" id="confirm-text"></div>
+            <button type="button" class="btn-outline" id="goto-staff-btn">
+              Открыть вкладку «Сотрудник» →
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ==================== STAFF PANEL ==================== -->
+    <section id="panel-staff" class="panel">
+      <div class="section">
+        <div class="step-label">Что приходит менеджеру в Telegram</div>
+        <h1>Готовые заявки с размерами</h1>
+        <p class="lead">Клиент уже выбрал планировку, длину и фасады Nolte — менеджер звонит с готовым расчётом, а не с вопросом «что вам подсказать?».</p>
+
+        <div id="staff-leads"></div>
+      </div>
+    </section>
+
+    <!-- ==================== OWNER PANEL ==================== -->
+    <section id="panel-owner" class="panel">
+      <div class="section">
+        <div class="step-label">Ежедневная сводка владельцу · пример</div>
+        <h1>Сколько заявок пришло за неделю</h1>
+        <p class="lead">Приходит каждое утро в Telegram: расчёты, записи на замер, обращения в нерабочее время и спрос по коллекциям. Все цифры ниже — пример.</p>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-val">24</div>
+            <div class="kpi-label">Расчёта за 7 дней (пример)</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-val">9</div>
+            <div class="kpi-label">Записей на замер и в салон (пример)</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-val">38%</div>
+            <div class="kpi-label">Пришли вечером и в пн-выходной (пример)</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-val">0</div>
+            <div class="kpi-label">Заявок без ответа старше 2 ч (пример)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="step-label">Спрос по коллекциям Nolte · пример</div>
+        <h2>Какие фасады считают чаще</h2>
+        <div class="bar-list">
+          <div>
+            <div class="bar-row-head"><span>Alpha Lack / Soft Lack</span><span style="font-family:var(--font-mono);">9 расчётов</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:75%;"></div></div>
+          </div>
+          <div>
+            <div class="bar-row-head"><span>ArtWood / Portland / Stone</span><span style="font-family:var(--font-mono);">6 расчётов</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:50%;"></div></div>
+          </div>
+          <div>
+            <div class="bar-row-head"><span>Frame Lack / Windsor Lack</span><span style="font-family:var(--font-mono);">5 расчётов</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:42%;"></div></div>
+          </div>
+          <div>
+            <div class="bar-row-head"><span>Manhattan / Feel</span><span style="font-family:var(--font-mono);">4 расчёта</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:33%;"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section section-dark">
+        <div class="step-label">Контроль обработки · пример</div>
+        <h2>Утренний список «кому позвонить»</h2>
+        <div class="lead-card" style="margin-top:8px;">
+          <div style="font-size:13px;">
+            <strong>2 вечерние заявки</strong> ждут звонка до 11:30 — обе с выбранными размерами и ориентиром от 15 000 BYN.<br>
+            <span style="color:var(--muted);">Если менеджер не нажал «Взял в работу» за 30 минут в рабочее время — приходит напоминание руководителю.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CASES (SHARED BELOW) ==================== -->
+    <section class="section shared-below shared-cases" id="section-cases">
+      <div class="step-label">Так уже сделали</div>
+      <h2>Примеры из мебельной сферы</h2>
+
+      <div class="case-card">
+        <div class="case-company">La-Z-Boy Furniture Galleries · Канада</div>
+        <div class="case-quote">
+          Интерактивный подбор на сайте и персональные письма: «За 9 месяцев 69% записей на дизайн-консультации пришли из писем; лидов в 30 раз больше; конверсия лида в продажу 8,84%; открываемость писем 42,75%».
+        </div>
+        <div class="case-trust">По данным компании, из открытых источников (база OperStack), первоисточник не проверен.</div>
+      </div>
+
+      <div class="case-card">
+        <div class="case-company">Z Gallerie · США</div>
+        <div class="case-quote">
+          Автоматические ответы на типовые обращения в чате и почте: «Ответы на 80% быстрее; повторных обращений на 30% меньше; удовлетворённость +20% за первые 90 дней».
+        </div>
+        <div class="case-trust">По данным компании, из открытых источников (база OperStack), первоисточник не проверен.</div>
+      </div>
+    </section>
+
+    <!-- ==================== CONTACT (SHARED BELOW) ==================== -->
+    <footer class="contact-section shared-below shared-contact" id="section-contact">
+      <div class="step-label">Запуск в вашем салоне</div>
+      <h2>Так может работать у вас</h2>
+      <p class="lead">
+        Подключаем расчёт к сайту nolte-kuechen.by и в Telegram: на ваших коллекциях, правилах расчёта и графике салона. Внедрение — 2–4 недели, дальше сопровождение.
+      </p>
+
+      <div class="contact-links">
+        <a class="contact-btn primary" href="https://t.me/blagov369" target="_blank" rel="noopener">Telegram @blagov369</a>
+        <a class="contact-btn" href="tel:+375298611029">+375 29 861-10-29</a>
+      </div>
+
+      <div class="meta-footer">
+        Роман Благов · Брест.<br>
+        Данные салона взяты с nolte-kuechen.by и карт (ООО «Старфокс», УНП 191871018). Демо не отправляет данные в сеть.
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const SHAPES = {
+        linear: { name: 'Прямая', factor: 1.0 },
+        lshape: { name: 'Угловая (Г)', factor: 1.08 },
+        ushape: { name: 'П-образная', factor: 1.15 },
+        island: { name: 'С островом', factor: 1.28 }
+      };
+
+      const FACADES = {
+        manhattan: { name: 'Manhattan / Feel', factor: 1.0 },
+        alpha: { name: 'Alpha Lack / Soft Lack', factor: 1.15 },
+        artwood: { name: 'ArtWood / Portland / Stone', factor: 1.28 },
+        ferro: { name: 'Ferro / Metal / Tavola', factor: 1.40 },
+        frame: { name: 'Frame Lack / Windsor Lack', factor: 1.25 },
+        lugano: { name: 'Lugano Lack / Elegance', factor: 1.42 }
+      };
+
+      const TOPS = {
+        postforming: { name: 'Постформинг', add: 0 },
+        quartz: { name: 'Кварц / камень', add: 2600 },
+        wood: { name: 'Массив', add: 3400 }
+      };
+
+      const APPS = {
+        none: { name: 'Только мебель', add: 0 },
+        basic: { name: 'Базовый комплект техники', add: 3800 },
+        full: { name: 'Полный комплект техники', add: 7400 }
+      };
+
+      const state = {
+        shape: 'lshape',
+        length: 3.5,
+        facade: 'alpha',
+        top: 'quartz',
+        app: 'basic',
+        visit: 'Выезд дизайнера на замер',
+        day: 'Завтра, сб',
+        time: '14:00–16:00'
+      };
+
+      const leads = [
+        {
+          id: 'lead-1',
+          isUser: false,
+          badge: 'Вчера · 21:14',
+          name: 'Елена К. (пример)',
+          phone: '+375 29 •••-42-18',
+          config: 'Угловая (Г) · 4,0 м · Alpha Lack / Soft Lack',
+          extras: 'Кварц / камень · Базовый комплект техники',
+          price: '16 600 – 20 200 BYN',
+          visit: 'Выезд дизайнера на замер · Завтра, сб · 11:30–13:00',
+          source: 'Вне часов работы (вечер)',
+          status: 'Новая'
+        },
+        {
+          id: 'lead-2',
+          isUser: false,
+          badge: 'Пн · выходной',
+          name: 'Дмитрий П. (пример)',
+          phone: '+375 44 •••-19-05',
+          config: 'С островом · 5,0 м · ArtWood / Portland / Stone',
+          extras: 'Кварц / камень · Полный комплект техники',
+          price: '28 400 – 34 600 BYN',
+          visit: 'Встреча в салоне (Замок Home, 423) · Вт · 14:00–16:00',
+          source: 'Понедельник (салон закрыт)',
+          status: 'Взял в работу'
+        },
+        {
+          id: 'lead-3',
+          isUser: false,
+          badge: 'Вчера · 16:40',
+          name: 'Ольга С. (пример)',
+          phone: '+375 29 •••-88-31',
+          config: 'Прямая · 2,5 м · Manhattan / Feel',
+          extras: 'Постформинг · Только мебель',
+          price: '8 000 – 9 800 BYN',
+          visit: 'Встреча в салоне (Замок Home, 423) · Вс · 14:00–16:00',
+          source: 'Сайт nolte-kuechen.by',
+          status: 'Замер подтверждён'
+        }
+      ];
+
+      function formatByn(n) {
+        return Math.round(n / 100) * 100;
+      }
+
+      function numStr(n) {
+        return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+      }
+
+      function computePrice() {
+        // Anchored to nolte-kuechen.by/gladkie-fasady.html:
+        // 2.5–3m linear smooth -> from 8 000 BYN
+        // 4–5m island + built-in appliances -> from 18 000 BYN
+        // wood/stone/custom -> from 30 000 BYN
+        const basePerMeter = 3100;
+        const furniture = Math.max(8000, state.length * basePerMeter * SHAPES[state.shape].factor * FACADES[state.facade].factor);
+        const low = formatByn(furniture + TOPS[state.top].add + APPS[state.app].add);
+        const high = formatByn(low * 1.22);
+        return { low, high, text: `${numStr(low)} – ${numStr(high)} BYN` };
+      }
+
+      function updateUI() {
+        const lenStr = state.length.toFixed(1).replace('.', ',') + ' м';
+        document.getElementById('length-display').textContent = lenStr;
+        const hint = state.length <= 3.0 ? 'компактная кухня' : state.length <= 4.5 ? 'средний размер' : 'просторная кухня';
+        document.getElementById('length-hint').textContent = hint;
+
+        const price = computePrice();
+        document.getElementById('price-range').textContent = price.text;
+        document.getElementById('price-summary').textContent =
+          `${SHAPES[state.shape].name} · ${lenStr} · ${FACADES[state.facade].name} · ${TOPS[state.top].name} · ${APPS[state.app].name}`;
+      }
+
+      function renderStaff() {
+        const container = document.getElementById('staff-leads');
+        document.getElementById('staff-count').textContent = leads.length;
+        container.innerHTML = leads.map((l, idx) => `
+          <article class="lead-card ${l.isUser ? 'highlight' : ''}">
+            <div class="lead-top">
+              <span class="tag ${l.status === 'Новая' ? 'tag-new' : 'tag-done'}">${l.status}</span>
+              <span class="tag">${l.badge}</span>
+            </div>
+            <div style="font-size:15px;font-weight:600;">${l.name}</div>
+            <div style="font-family:var(--font-mono);font-size:13px;color:var(--muted);margin-top:2px;">${l.phone}</div>
+            <div class="kv-list">
+              <div class="kv-key">Кухня</div><div class="kv-val">${l.config}</div>
+              <div class="kv-key">Комплектация</div><div class="kv-val">${l.extras}</div>
+              <div class="kv-key">Ориентир</div><div class="kv-val" style="font-family:var(--font-mono);">${l.price}</div>
+              <div class="kv-key">Запись</div><div class="kv-val">${l.visit}</div>
+              <div class="kv-key">Источник</div><div class="kv-val">${l.source}</div>
+            </div>
+            <div class="status-actions">
+              ${['Взял в работу', 'Замер подтверждён', 'Проект в салоне'].map(st => `
+                <button type="button" class="status-btn ${l.status === st ? 'active' : ''}" data-lead="${idx}" data-status="${st}">${st}</button>
+              `).join('')}
+            </div>
+          </article>
+        `).join('');
+
+        container.querySelectorAll('.status-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.dataset.lead);
+            leads[idx].status = btn.dataset.status;
+            renderStaff();
+          });
+        });
+      }
+
+      function switchTab(tabName) {
+        document.querySelectorAll('.tab-btn').forEach(b => {
+          b.setAttribute('aria-selected', b.dataset.tab === tabName ? 'true' : 'false');
+        });
+        document.querySelectorAll('.panel').forEach(p => {
+          p.classList.toggle('active', p.id === 'panel-' + tabName);
+        });
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
+
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        b.addEventListener('click', () => switchTab(b.dataset.tab));
+      });
+
+      document.querySelectorAll('#shape-grid .option-card').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#shape-grid .option-card').forEach(x => x.classList.remove('selected'));
+          btn.classList.add('selected');
+          state.shape = btn.dataset.shape;
+          updateUI();
+        });
+      });
+
+      const slider = document.getElementById('length-slider');
+      slider.addEventListener('input', () => {
+        state.length = parseFloat(slider.value);
+        document.querySelectorAll('#length-presets .chip').forEach(c => {
+          c.classList.toggle('selected', parseFloat(c.dataset.len) === state.length);
+        });
+        updateUI();
+      });
+
+      document.querySelectorAll('#length-presets .chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.length = parseFloat(btn.dataset.len);
+          slider.value = state.length;
+          document.querySelectorAll('#length-presets .chip').forEach(c => c.classList.remove('selected'));
+          btn.classList.add('selected');
+          updateUI();
+        });
+      });
+
+      document.querySelectorAll('.facade-card').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.facade-card').forEach(x => x.classList.remove('selected'));
+          btn.classList.add('selected');
+          state.facade = btn.dataset.facade;
+          updateUI();
+        });
+      });
+
+      function bindChips(containerId, key, attr) {
+        document.querySelectorAll(`#${containerId} .chip`).forEach(btn => {
+          btn.addEventListener('click', () => {
+            document.querySelectorAll(`#${containerId} .chip`).forEach(c => c.classList.remove('selected'));
+            btn.classList.add('selected');
+            state[key] = btn.dataset[attr];
+            updateUI();
+          });
+        });
+      }
+
+      bindChips('countertop-row', 'top', 'top');
+      bindChips('appliances-row', 'app', 'app');
+      bindChips('visit-type-row', 'visit', 'visit');
+      bindChips('day-row', 'day', 'day');
+      bindChips('time-row', 'time', 'time');
+
+      document.getElementById('submit-lead').addEventListener('click', () => {
+        const nameRaw = document.getElementById('client-name').value.trim();
+        const phoneRaw = document.getElementById('client-phone').value.trim();
+        const name = nameRaw || 'Анна (пример)';
+        const phone = phoneRaw || '+375 29 •••-10-20';
+        const price = computePrice();
+        const lenStr = state.length.toFixed(1).replace('.', ',') + ' м';
+
+        leads.unshift({
+          id: 'lead-user-' + Date.now(),
+          isUser: true,
+          badge: 'Только что',
+          name,
+          phone,
+          config: `${SHAPES[state.shape].name} · ${lenStr} · ${FACADES[state.facade].name}`,
+          extras: `${TOPS[state.top].name} · ${APPS[state.app].name}`,
+          price: price.text,
+          visit: `${state.visit} · ${state.day} · ${state.time}`,
+          source: 'Мини-приложение (ваш тест)',
+          status: 'Новая'
+        });
+
+        renderStaff();
+        document.getElementById('confirm-text').textContent =
+          `${name}, ваш ориентир ${price.text} и запись (${state.visit}, ${state.day}, ${state.time}) уже появились у менеджера во вкладке «Сотрудник».`;
+        document.getElementById('confirm-box').classList.add('show');
+      });
+
+      document.getElementById('goto-staff-btn').addEventListener('click', () => switchTab('staff'));
+
+      // Support ?screen=client|staff|owner|cases|contact for clean screenshots
+      const params = new URLSearchParams(window.location.search);
+      const screen = params.get('screen');
+      if (screen === 'staff') {
+        switchTab('staff');
+      } else if (screen === 'owner') {
+        switchTab('owner');
+      } else if (screen === 'cases') {
+        document.getElementById('app').classList.add('screen-focus', 'show-cases');
+        document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      } else if (screen === 'contact') {
+        document.getElementById('app').classList.add('screen-focus', 'show-contact');
+        document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      }
+
+      updateUI();
+      renderStaff();
+    })();
+  </script>
+</body>
+</html>
