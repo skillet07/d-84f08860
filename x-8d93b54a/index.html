@@ -1068,13 +1068,13 @@
         </p>
 
         <div class="contact-links">
-          <a class="contact-btn primary" href="https://t.me/blagov369" target="_blank" rel="noopener">Telegram @blagov369</a>
-          <a class="contact-btn" href="tel:+375298611029">+375 29 861-10-29</a>
+          <a class="contact-btn primary" id="link-tg" href="https://t.me/blagov369" target="_blank" rel="noopener">Telegram @blagov369</a>
+          <a class="contact-btn" id="link-tel" href="tel:+375298611029">+375 29 861-10-29</a>
         </div>
 
         <div class="meta-footer">
           Роман Благов · Брест.<br>
-          Данные салона взяты с nolte-kuechen.by и карт (ООО «Старфокс», УНП 191871018). Демо не отправляет данные в сеть.
+          Данные салона взяты с nolte-kuechen.by и карт (ООО «Старфокс», УНП 191871018). Введённые в форму контакты никуда не отправляются.
         </div>
       </footer>
     </section>
@@ -1230,6 +1230,13 @@
         });
       }
 
+      function track(ev) {
+        if (location.protocol === 'file:' || new URLSearchParams(location.search).has('screen')) return;
+        try {
+          new Image().src = 'https://alfred.tailcfc6c9.ts.net/d/p.gif?d=nolte-x8d93b54a&e=' + encodeURIComponent(ev) + '&_=' + Date.now();
+        } catch (_) {}
+      }
+
       function switchTab(tabName) {
         document.querySelectorAll('.tab-btn').forEach(b => {
           b.setAttribute('aria-selected', b.dataset.tab === tabName ? 'true' : 'false');
@@ -1237,6 +1244,7 @@
         document.querySelectorAll('.panel').forEach(p => {
           p.classList.toggle('active', p.id === 'panel-' + tabName);
         });
+        if (tabName === 'staff' || tabName === 'owner') track('tab_' + tabName);
         window.scrollTo({ top: 0, behavior: 'instant' });
       }
 
@@ -1324,10 +1332,13 @@
         document.getElementById('confirm-text').textContent =
           `${name}, ваш ориентир ${price.text} и запись (${state.visit}, ${state.day}, ${state.time}) уже появились у менеджера во вкладке «Сотрудник».`;
         document.getElementById('confirm-box').classList.add('show');
+        track('calc_submit');
       });
 
       document.getElementById('goto-staff-btn').addEventListener('click', () => switchTab('staff'));
       document.getElementById('goto-owner-btn').addEventListener('click', () => switchTab('owner'));
+      document.getElementById('link-tg').addEventListener('click', () => track('contact_tg'));
+      document.getElementById('link-tel').addEventListener('click', () => track('contact_tel'));
 
       // Support ?screen=client|staff|owner for clean screenshots
       const params = new URLSearchParams(window.location.search);
@@ -1340,6 +1351,7 @@
 
       updateUI();
       renderStaff();
+      track('open');
     })();
   </script>
 </body>
