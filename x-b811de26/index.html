@@ -1,0 +1,1973 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="demo-screens" content="5">
+  <title>FURNIFUSION (ООО «Фурни фьюжн») – Расчёт кухни за минуту (демо-концепт)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-outer: #121617;
+      --bg-app: #1c2121;
+      --bg-card: #242a2b;
+      --bg-elevated: #2c3436;
+      --bg-black: #0d1010;
+      --blue: #4e99c9;
+      --blue-hover: #63acd9;
+      --blue-soft: rgba(78, 153, 201, 0.15);
+      --blue-border: rgba(173, 209, 226, 0.28);
+      --ice: #add1e2;
+      --silver: #dddfe0;
+      --white: #f5f7f8;
+      --text-sec: #a6b7c2;
+      --slate: #485963;
+      --border: rgba(221, 223, 224, 0.12);
+      --border-strong: rgba(173, 209, 226, 0.22);
+      --green: #36ac42;
+      --green-text: #7be086;
+      --green-bg: rgba(54, 172, 66, 0.14);
+      --green-border: rgba(54, 172, 66, 0.38);
+      --radius-card: 14px;
+      --radius-btn: 10px;
+      --radius-pill: 999px;
+      --shadow-card: 0 12px 28px rgba(0, 0, 0, 0.28);
+      --shadow-float: 0 16px 36px rgba(0, 0, 0, 0.38);
+      --font-display: 'Oswald', 'Arial Narrow', sans-serif;
+      --font-sans: 'Manrope', system-ui, -apple-system, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    ::selection {
+      background: var(--blue);
+      color: var(--bg-app);
+    }
+
+    html {
+      scrollbar-width: thin;
+      scrollbar-color: var(--blue) var(--bg-app);
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg-outer);
+      color: var(--silver);
+      font-family: var(--font-sans);
+      font-size: 14.5px;
+      line-height: 1.48;
+      caret-color: var(--ice);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--ice);
+      outline-offset: 2px;
+    }
+
+    a {
+      color: var(--ice);
+      text-underline-offset: 3px;
+    }
+
+    .num {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .app {
+      max-width: 430px;
+      min-height: 100vh;
+      margin: 0 auto;
+      background: var(--bg-app);
+      box-shadow: 0 0 48px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+    }
+
+    @media (max-width: 430px) {
+      .app {
+        box-shadow: none;
+      }
+    }
+
+    /* Top concept bar */
+    .disclaimer {
+      background: var(--bg-black);
+      color: var(--text-sec);
+      border-bottom: 1px solid var(--border);
+      font-size: 11px;
+      line-height: 1.35;
+      padding: 7px 14px;
+      text-align: center;
+    }
+
+    /* Native Furnifusion dark header with authentic vector mark & wordmark */
+    .header {
+      padding: 13px 16px 11px;
+      background: var(--bg-app);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-mark {
+      width: 28px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+
+    .brand-wordmark {
+      width: 112px;
+      height: 15px;
+      display: block;
+    }
+
+    .header-geo {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ice);
+      white-space: nowrap;
+    }
+
+    .header-meta {
+      margin-top: 8px;
+      font-size: 11.5px;
+      color: var(--text-sec);
+      line-height: 1.38;
+    }
+
+    .header-meta strong {
+      color: var(--silver);
+      font-weight: 600;
+    }
+
+    /* Role switcher tabs */
+    .tabs-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      padding: 10px 16px;
+      background: rgba(28, 33, 33, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      padding: 4px;
+      background: var(--bg-black);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+    }
+
+    .tab-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-sec);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 6px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: background 0.16s cubic-bezier(0.22, 1, 0.36, 1), color 0.16s ease;
+    }
+
+    .tab-btn[aria-selected="true"] {
+      background: var(--blue);
+      color: var(--bg-app);
+      font-weight: 700;
+    }
+
+    .tab-count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: var(--radius-pill);
+      font-size: 11px;
+      font-weight: 700;
+      background: rgba(173, 209, 226, 0.18);
+      color: var(--ice);
+    }
+
+    .tab-btn[aria-selected="true"] .tab-count {
+      background: var(--bg-app);
+      color: var(--white);
+    }
+
+    .panel {
+      display: none;
+      flex: 1;
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    .content-stack {
+      padding: 16px 16px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Hero section in native Furnifusion condensed display style */
+    .hero-block {
+      background: linear-gradient(165deg, #242c2f 0%, #1c2121 100%);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-card);
+      padding: 18px 16px 16px;
+      box-shadow: var(--shadow-card);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-block h1 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 27px;
+      font-weight: 600;
+      line-height: 1.08;
+      letter-spacing: 0.01em;
+      text-transform: uppercase;
+      color: var(--blue);
+      text-wrap: balance;
+    }
+
+    .hero-block h1 span {
+      display: block;
+      color: var(--white);
+      font-size: 21px;
+      margin-top: 3px;
+    }
+
+    .hero-sub {
+      margin: 10px 0 14px;
+      font-size: 13.5px;
+      color: var(--silver);
+      line-height: 1.45;
+    }
+
+    .hero-sub strong {
+      color: var(--ice);
+      font-weight: 600;
+    }
+
+    .hero-facts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .fact-tag {
+      font-size: 11.5px;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      color: var(--silver);
+    }
+
+    .fact-tag.highlight {
+      background: var(--silver);
+      color: var(--bg-app);
+      border-color: var(--silver);
+      font-weight: 700;
+    }
+
+    /* Section blocks */
+    .section-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 16px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .section-box h2 {
+      margin: 0 0 12px;
+      font-family: var(--font-display);
+      font-size: 19px;
+      font-weight: 600;
+      letter-spacing: 0.015em;
+      text-transform: uppercase;
+      color: var(--white);
+      line-height: 1.15;
+    }
+
+    .section-box h2 .accent {
+      color: var(--blue);
+    }
+
+    /* Lineup selector: БАЗОВАЯ vs КОМФОРТ+ */
+    .lineup-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .lineup-btn {
+      appearance: none;
+      width: 100%;
+      text-align: left;
+      background: var(--bg-app);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 14px;
+      color: var(--silver);
+      font-family: var(--font-sans);
+      cursor: pointer;
+      display: grid;
+      grid-template-columns: 88px 1fr;
+      gap: 12px;
+      align-items: center;
+      transition: border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .lineup-btn:hover {
+      border-color: var(--blue);
+    }
+
+    .lineup-btn.selected {
+      background: var(--bg-elevated);
+      border-color: var(--blue);
+      box-shadow: 0 6px 18px rgba(78, 153, 201, 0.16);
+    }
+
+    .lineup-badge-box {
+      height: 62px;
+      border-radius: 9px;
+      background: linear-gradient(145deg, #323c40 0%, #1d2325 100%);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+      text-align: center;
+    }
+
+    .lineup-btn.selected .lineup-badge-box {
+      background: linear-gradient(145deg, #2b4e66 0%, #1d313f 100%);
+      border-color: var(--blue-border);
+    }
+
+    .lineup-name {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: var(--white);
+      line-height: 1.1;
+    }
+
+    .lineup-from {
+      margin-top: 3px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ice);
+    }
+
+    .lineup-desc {
+      font-size: 12.5px;
+      color: var(--silver);
+      line-height: 1.38;
+    }
+
+    .lineup-meta {
+      margin-top: 4px;
+      font-size: 11.5px;
+      color: var(--text-sec);
+    }
+
+    /* Layout grid */
+    .config-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .config-tile {
+      appearance: none;
+      text-align: left;
+      background: var(--bg-app);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 11px 11px 10px;
+      color: var(--silver);
+      font-family: var(--font-sans);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .config-tile:hover {
+      border-color: var(--blue);
+    }
+
+    .config-tile.selected {
+      background: var(--bg-elevated);
+      border-color: var(--blue);
+    }
+
+    .config-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .config-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--white);
+    }
+
+    .config-note {
+      font-size: 11.5px;
+      color: var(--text-sec);
+      line-height: 1.32;
+    }
+
+    .plan-svg {
+      width: 34px;
+      height: 22px;
+      stroke: var(--text-sec);
+      fill: none;
+      stroke-width: 1.7;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+
+    .config-tile.selected .plan-svg {
+      stroke: var(--ice);
+    }
+
+    /* Slider & pills */
+    .dim-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 4px;
+    }
+
+    .dim-val {
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 600;
+      color: var(--ice);
+      letter-spacing: 0.01em;
+    }
+
+    .dim-hint {
+      font-size: 12px;
+      color: var(--text-sec);
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-app);
+      border: 1px solid var(--border);
+      outline: none;
+      margin: 10px 0 14px;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--blue);
+      border: 3px solid var(--white);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+      cursor: pointer;
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--blue);
+      border: 3px solid var(--white);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+      cursor: pointer;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .pill {
+      appearance: none;
+      background: var(--bg-app);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-btn);
+      padding: 7px 12px;
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--silver);
+      cursor: pointer;
+      transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    }
+
+    .pill:hover {
+      border-color: var(--blue);
+    }
+
+    .pill.selected {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: var(--bg-app);
+      font-weight: 700;
+    }
+
+    .sub-field {
+      margin-top: 14px;
+    }
+
+    .sub-label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-sec);
+      margin-bottom: 7px;
+    }
+
+    /* Facade swatch rows */
+    .facade-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .facade-item {
+      appearance: none;
+      width: 100%;
+      text-align: left;
+      background: var(--bg-app);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 11px 12px;
+      cursor: pointer;
+      display: grid;
+      grid-template-columns: 36px 1fr auto;
+      align-items: center;
+      gap: 11px;
+      color: var(--silver);
+      font-family: var(--font-sans);
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .facade-item:hover {
+      border-color: var(--blue);
+    }
+
+    .facade-item.selected {
+      background: var(--bg-elevated);
+      border-color: var(--blue);
+    }
+
+    .swatch-box {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      border: 1.5px solid rgba(255, 255, 255, 0.25);
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
+    }
+
+    .facade-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.3;
+    }
+
+    .facade-sub {
+      margin-top: 2px;
+      font-size: 11.5px;
+      color: var(--text-sec);
+      line-height: 1.34;
+    }
+
+    .facade-tier {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ice);
+      background: rgba(78, 153, 201, 0.16);
+      border: 1px solid var(--blue-border);
+      padding: 3px 8px;
+      border-radius: var(--radius-pill);
+      white-space: nowrap;
+    }
+
+    /* Live price estimate card */
+    .estimate-card {
+      background: linear-gradient(165deg, #213645 0%, #1a242b 100%);
+      border: 1px solid var(--blue);
+      border-radius: var(--radius-card);
+      padding: 18px 16px;
+      box-shadow: var(--shadow-float);
+    }
+
+    .estimate-card h2 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: var(--ice);
+    }
+
+    .estimate-price {
+      margin-top: 5px;
+      font-family: var(--font-display);
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: 0.01em;
+      line-height: 1.1;
+    }
+
+    .estimate-spec {
+      margin-top: 8px;
+      font-size: 13px;
+      color: var(--silver);
+      line-height: 1.42;
+    }
+
+    .perks-grid {
+      margin-top: 13px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .perk-box {
+      background: rgba(18, 22, 23, 0.55);
+      border: 1px solid var(--blue-border);
+      border-radius: 10px;
+      padding: 9px 11px;
+    }
+
+    .perk-k {
+      display: block;
+      font-size: 11px;
+      color: var(--text-sec);
+      margin-bottom: 2px;
+    }
+
+    .perk-v {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--white);
+    }
+
+    .guarantee-strip {
+      margin-top: 11px;
+      padding: 9px 11px;
+      border-radius: 10px;
+      background: var(--green-bg);
+      border: 1px solid var(--green-border);
+      color: var(--green-text);
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.38;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .guarantee-icon {
+      width: 16px;
+      height: 16px;
+      stroke: var(--green-text);
+      fill: none;
+      stroke-width: 2;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .estimate-note {
+      margin-top: 10px;
+      font-size: 11.5px;
+      color: var(--text-sec);
+      line-height: 1.38;
+    }
+
+    /* Booking form card with native #4e99c9 Furnifusion button */
+    .form-lead {
+      margin: -4px 0 13px;
+      font-size: 13px;
+      color: var(--text-sec);
+      line-height: 1.42;
+    }
+
+    .input-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .input-group {
+      margin-top: 10px;
+    }
+
+    .input-group label, .input-row label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-sec);
+      margin-bottom: 5px;
+    }
+
+    .ff-input {
+      width: 100%;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-btn);
+      background: var(--bg-app);
+      color: var(--white);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      padding: 11px 12px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .ff-input::placeholder {
+      color: var(--text-sec);
+      opacity: 0.75;
+    }
+
+    .ff-input:focus {
+      outline: none;
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(78, 153, 201, 0.22);
+    }
+
+    /* Native Furnifusion CTA button (#4e99c9 bg, #1c2121 condensed uppercase text, 10px radius) */
+    .ff-cta-btn {
+      appearance: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 50px;
+      margin-top: 15px;
+      padding: 12px 20px;
+      border: none;
+      border-radius: var(--radius-btn);
+      background: var(--blue);
+      color: var(--bg-app);
+      font-family: var(--font-display);
+      font-size: 19px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(78, 153, 201, 0.28);
+      transition: background 0.16s ease;
+    }
+
+    .ff-cta-btn:hover {
+      background: var(--blue-hover);
+    }
+
+    .ff-sec-btn {
+      appearance: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 44px;
+      margin-top: 10px;
+      padding: 10px 16px;
+      border: 1px solid var(--blue);
+      border-radius: var(--radius-btn);
+      background: var(--bg-app);
+      color: var(--ice);
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .ff-sec-btn:hover {
+      background: var(--bg-elevated);
+    }
+
+    .confirm-box {
+      display: none;
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 11px;
+      background: var(--green-bg);
+      border: 1px solid var(--green-border);
+    }
+
+    .confirm-box.show {
+      display: block;
+    }
+
+    .confirm-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--green-text);
+      margin-bottom: 4px;
+    }
+
+    /* Staff view: Telegram specification cards */
+    .lead-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 15px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .lead-card.fresh {
+      background: #21303a;
+      border-color: var(--blue);
+    }
+
+    .lead-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .lead-name {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--white);
+    }
+
+    .lead-sub {
+      font-size: 12px;
+      color: var(--text-sec);
+    }
+
+    .status-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-app);
+      color: var(--text-sec);
+      border: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    .status-badge.new {
+      background: var(--blue-soft);
+      color: var(--ice);
+      border-color: var(--blue-border);
+    }
+
+    .status-badge.ok {
+      background: var(--green-bg);
+      color: var(--green-text);
+      border-color: var(--green-border);
+    }
+
+    .lead-kv {
+      display: grid;
+      grid-template-columns: 98px 1fr;
+      gap: 6px 10px;
+      font-size: 12.5px;
+      margin: 11px 0;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .lead-k {
+      color: var(--text-sec);
+    }
+
+    .lead-v {
+      color: var(--white);
+      font-weight: 500;
+    }
+
+    .lead-actions {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-top: 11px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .act-btn {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      background: var(--bg-app);
+      color: var(--silver);
+      padding: 7px 4px;
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .act-btn.active {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: var(--bg-app);
+      font-weight: 700;
+    }
+
+    /* Owner view */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+      margin-top: 12px;
+    }
+
+    .kpi-tile {
+      background: var(--bg-app);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 13px 12px;
+    }
+
+    .kpi-num {
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 600;
+      color: var(--ice);
+      line-height: 1.05;
+    }
+
+    .kpi-caption {
+      margin-top: 5px;
+      font-size: 12px;
+      color: var(--silver);
+      line-height: 1.35;
+    }
+
+    .bars-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .bar-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--silver);
+      margin-bottom: 5px;
+    }
+
+    .bar-bg {
+      height: 8px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-app);
+      overflow: hidden;
+    }
+
+    .bar-fg {
+      height: 100%;
+      border-radius: var(--radius-pill);
+      background: var(--blue);
+    }
+
+    .case-row {
+      padding-top: 12px;
+      margin-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .case-row:first-of-type {
+      padding-top: 0;
+      margin-top: 4px;
+      border-top: none;
+    }
+
+    .case-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ice);
+    }
+
+    .case-body {
+      margin: 5px 0 0;
+      font-size: 12.8px;
+      color: var(--silver);
+      line-height: 1.45;
+    }
+
+    /* Native black Furnifusion footer (matching rec1237838596 #000000) */
+    .ff-footer {
+      margin-top: 4px;
+      background: var(--bg-black);
+      border-top: 1px solid var(--border-strong);
+      padding: 22px 16px 28px;
+    }
+
+    .ff-footer h2 {
+      margin: 0 0 8px;
+      font-family: var(--font-display);
+      font-size: 21px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: var(--white);
+    }
+
+    .ff-footer p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--silver);
+      line-height: 1.46;
+    }
+
+    .footer-btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+      margin-top: 15px;
+    }
+
+    .footer-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 45px;
+      text-decoration: none;
+      border-radius: var(--radius-btn);
+      padding: 10px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      background: var(--bg-card);
+      color: var(--white);
+      border: 1px solid var(--border-strong);
+    }
+
+    .footer-btn.primary {
+      background: var(--blue);
+      color: var(--bg-app);
+      border-color: var(--blue);
+    }
+
+    .footer-legal {
+      margin-top: 14px;
+      font-size: 11px;
+      color: var(--text-sec);
+      line-height: 1.44;
+    }
+  </style>
+</head>
+<body>
+  <div class="app" id="app">
+    <div class="disclaimer">
+      Демо-концепт. Не официальный сайт компании. Данные – из открытых источников на 08.12.2026
+    </div>
+
+    <header class="header">
+      <div class="header-top">
+        <div class="brand-lockup" aria-label="FURNIFUSION">
+          <svg class="brand-mark" viewBox="0 0 108 93" fill="none" aria-hidden="true">
+            <path fill="#485963" d="M73.441 62.916H29.377v25.705H73.44z"/>
+            <path fill="#768FA0" d="M29.377 35.375v55.081L1.837 88.62V4.163h102.817v25.704H40.393l-7.344 1.836z"/>
+            <path fill="#DDDFE0" fill-rule="evenodd" clip-rule="evenodd" d="M.522 1.025C.235 1.318 0 21.608 0 46.114 0 79.7.23 90.905.939 91.63c.703.72 10.11.961 37.519.961 35.364 0 36.606-.051 37.39-1.549.861-1.649 1.152-27.037.334-29.219-.418-1.114-3.158-1.267-22.74-1.267H31.176l.252-11.993c.236-11.234.364-12.108 2.033-13.815l1.78-1.822 36.157-.4 36.156-.4.223-14.016c.123-7.708.028-14.827-.21-15.817L107.134.49H54.089C24.914.49.808.73.522 1.025M4.693 46.54v41.245h21.821l.237-25.972c.224-24.781.309-26.072 1.848-28.18.887-1.217 2.585-2.954 3.772-3.862 2.093-1.6 3.219-1.658 36.52-1.883l34.361-.232V5.296H4.693zm27.53 22.624.239 3.805 12.515.24c8.12.157 13.522-.09 15.38-.705 1.575-.52 3.793-.707 4.93-.415 1.915.492 2.05.808 1.83 4.295-.208 3.294-.508 3.859-2.408 4.539-1.663.597-2.694.46-4.422-.586-1.876-1.133-4.411-1.362-15.132-1.362H32.276l-.099 4.405-.1 4.405h39.104V65.36H31.986z"/>
+          </svg>
+          <svg class="brand-wordmark" viewBox="0 0 110 15" fill="none" aria-hidden="true">
+            <path fill="#DDDFE0" d="M4.41.842h5.194v2.52H5.18q-.756 0-1.274.602T3.388 5.42v.938H9.59l.014 2.52H3.388v5.642H.336V5.252q0-1.764 1.162-3.08Q2.674.842 4.41.842m6.149 0h3.052v6.496q0 .868.63 1.512.645.63 1.526.63h2.506V.842h3.052V12H14.8q-1.722 0-2.954-1.078-1.288-1.134-1.288-2.8zm12.055 0h7.377q1.596 0 2.758 1.26t1.162 2.814q0 1.176-.616 2.184-.657 1.064-1.694 1.344.967.449 1.415 1.232.391.686.392 1.666v3.178h-3.053v-2.954q0-2.044-1.82-2.044h-2.198v-2.52h2.619q.672 0 1.204-.532.532-.533.532-1.274 0-.797-.56-1.316a1.84 1.84 0 0 0-1.289-.518h-3.177V12h-3.053zm12.177 0h7q1.47 0 2.506 1.036a3.4 3.4 0 0 1 1.036 2.506V12h-3.052V5.252q0-.784-.588-1.33-.574-.56-1.414-.56h-2.436V12h-3.052zm11.48 0h3.053V12h-3.052zm8.2 0h5.194v2.52H55.24q-.756 0-1.274.602t-.518 1.456v.938h6.202l.014 2.52h-6.216v5.642h-3.052V5.252q0-1.764 1.162-3.08Q52.735.842 54.47.842m6.149 0h3.052v6.496q0 .868.63 1.512.644.63 1.526.63h2.506V.842h3.052V12h-6.524q-1.722 0-2.954-1.078-1.288-1.134-1.288-2.8zm12.53 0h3.066a2 2 0 0 0-.168.784q0 .742 1.05 1.61 1.582 1.316 1.96 1.778 1.064 1.316 1.064 3.094 0 1.568-1.302 2.758Q77.575 12 76.048 12H72.59V9.48h2.436q.63 0 1.204-.35.672-.405.672-.98 0-1.05-1.022-1.974a157 157 0 0 1-1.89-1.61q-1.035-1.078-1.036-2.45 0-.56.196-1.274m7.874 0h3.052V12h-3.052zm10.341 2.226q-1.455 0-2.352.952-.882.938-.882 2.422 0 1.4.868 2.338.924.994 2.366.994 1.484 0 2.352-.896.882-.91.882-2.436 0-1.485-.896-2.422-.882-.952-2.338-.952m0 9.226q-2.715 0-4.508-1.484-1.946-1.61-1.946-4.368 0-2.73 1.946-4.368Q88.663.548 91.365.548q2.715 0 4.522 1.526 1.932 1.638 1.932 4.368 0 2.758-1.946 4.368-1.792 1.485-4.508 1.484M98.735.842h7q1.47 0 2.506 1.036a3.4 3.4 0 0 1 1.036 2.506V12h-3.052V5.252q0-.784-.588-1.33-.574-.56-1.414-.56h-2.436V12h-3.052z"/>
+          </svg>
+        </div>
+
+        <div class="header-geo">
+          Минск и вся РБ
+        </div>
+      </div>
+
+      <div class="header-meta">
+        <strong>Офис:</strong> г. Минск, ул. Ольшевского, 20/11, оф. 201 · пн–пт 11:00–19:00 · <strong>100+ модулей</strong>
+      </div>
+    </header>
+
+    <div class="tabs-wrap">
+      <nav class="tabs" role="tablist" aria-label="Роли в демо">
+        <button class="tab-btn" role="tab" id="tab-client" aria-selected="true" data-tab="client">
+          Клиент
+        </button>
+        <button class="tab-btn" role="tab" id="tab-staff" aria-selected="false" data-tab="staff">
+          Сотрудник <span class="tab-count num" id="staff-count">3</span>
+        </button>
+        <button class="tab-btn" role="tab" id="tab-owner" aria-selected="false" data-tab="owner">
+          Владелец
+        </button>
+      </nav>
+    </div>
+
+    <!-- ==================== CLIENT PANEL ==================== -->
+    <main id="panel-client" class="panel active">
+      <div class="content-stack">
+        <section class="hero-block" id="hero-section">
+          <h1>
+            Типовые кухни на заказ
+            <span>Расчёт цены в нужной линейке за минуту</span>
+          </h1>
+          <p class="hero-sub">
+            Напрямую от производителя, на <strong>40% дешевле салонов</strong>. Выберите линейку, размеры и материалы – сразу увидите честную вилку со столешницей, фурнитурой и 3D-проектом.
+          </p>
+          <div class="hero-facts">
+            <span class="fact-tag highlight">#честный подход</span>
+            <span class="fact-tag">Предоплата 10%</span>
+            <span class="fact-tag">Готовность 3–4 недели</span>
+            <span class="fact-tag">Рассрочка 0% до 5 мес</span>
+          </div>
+        </section>
+
+        <section class="section-box" id="lineup-section">
+          <h2>Выберите <span class="accent">линейку кухни</span></h2>
+          <div class="lineup-stack" id="lineup-switch">
+            <button type="button" class="lineup-btn" data-lineup="basic">
+              <div class="lineup-badge-box">
+                <span class="lineup-name">Базовая</span>
+                <span class="lineup-from num">от 1 500 BYN</span>
+              </div>
+              <div>
+                <div class="lineup-desc">Замена кухни по минимальной цене: стандартные модули без переплат</div>
+                <div class="lineup-meta">Корпус 16 мм Egger / BySpan · петли AKS с доводчиками · 3 недели</div>
+              </div>
+            </button>
+
+            <button type="button" class="lineup-btn selected" data-lineup="comfort">
+              <div class="lineup-badge-box">
+                <span class="lineup-name">Комфорт+</span>
+                <span class="lineup-from num">от 2 500 BYN</span>
+              </div>
+              <div>
+                <div class="lineup-desc">Под особенности вашего помещения: больше декоров и выдвижные системы</div>
+                <div class="lineup-meta">Корпус 18 мм Kronospan · ящики AQ LineBOX · 3–4 недели</div>
+              </div>
+            </button>
+          </div>
+        </section>
+
+        <section class="section-box" id="layout-section">
+          <h2>Планировка <span class="accent">и габариты</span></h2>
+          <div class="config-grid" id="config-grid"></div>
+
+          <div class="sub-field">
+            <div class="dim-row">
+              <span class="dim-val num" id="size-display">3,2 м</span>
+              <span class="dim-hint" id="size-hint">общая длина по стенам</span>
+            </div>
+            <input type="range" id="size-slider" min="1.8" max="5.6" step="0.2" value="3.2" aria-label="Длина кухни в метрах">
+            <div class="pill-row" id="size-presets"></div>
+          </div>
+
+          <div class="sub-field">
+            <div class="sub-label">Верхние модули</div>
+            <div class="pill-row" id="upper-row">
+              <button type="button" class="pill selected" data-upper="std">Стандарт (720–920 мм)</button>
+              <button type="button" class="pill" data-upper="ceiling">В потолок (с антресолями)</button>
+            </div>
+          </div>
+
+          <div class="sub-field">
+            <div class="sub-label">Сборка кухни</div>
+            <div class="pill-row" id="assembly-row">
+              <button type="button" class="pill selected" data-assembly="master">Сборка мастером</button>
+              <button type="button" class="pill" data-assembly="self">Соберу сам по схеме с маркировкой</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="section-box" id="materials-section">
+          <h2>Материалы <span class="accent" id="facade-lineup-tag">Комфорт+</span></h2>
+          <div class="facade-list" id="facade-list"></div>
+
+          <div class="sub-field">
+            <div class="sub-label">Столешница (кромка PUR до 150 °C)</div>
+            <div class="pill-row" id="top-row"></div>
+          </div>
+
+          <div class="sub-field">
+            <div class="sub-label">Фурнитура и наполнение</div>
+            <div class="pill-row" id="hw-row"></div>
+          </div>
+        </section>
+
+        <section class="estimate-card" id="estimate-section">
+          <h2>Честная вилка стоимости со столешницей и фурнитурой</h2>
+          <div class="estimate-price num" id="price-range">3 650 – 4 150 BYN</div>
+          <div class="estimate-spec" id="price-summary"></div>
+
+          <div class="perks-grid">
+            <div class="perk-box">
+              <span class="perk-k">Аванс 10% по договору</span>
+              <span class="perk-v num" id="advance-val">от 365 BYN</span>
+            </div>
+            <div class="perk-box">
+              <span class="perk-k">Рассрочка 0% до 5 мес</span>
+              <span class="perk-v num" id="installment-val">от 730 BYN / мес</span>
+            </div>
+            <div class="perk-box">
+              <span class="perk-k">Срок изготовления</span>
+              <span class="perk-v" id="term-val">3–4 недели</span>
+            </div>
+            <div class="perk-box">
+              <span class="perk-k">Включено в цену</span>
+              <span class="perk-v">3D-проект · 2 года гарантии</span>
+            </div>
+          </div>
+
+          <div class="guarantee-strip">
+            <svg class="guarantee-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Остальные 90% – после доставки. Цена фиксируется в договоре; за просрочку возвращаем 100 BYN. Также доступен кредит до 48 мес.</span>
+          </div>
+
+          <div class="estimate-note">
+            Ориентир рассчитан по открытым проектам furnifusion.by: при внедрении подключается ваша точная таблица модулей и декоров.
+          </div>
+        </section>
+
+        <section class="section-box" id="booking-section">
+          <h2>Получить <span class="accent">3D-проект под ваши размеры</span></h2>
+          <p class="form-lead">
+            Дизайнер получит выбранную линейку, габариты и фасад – без повторного опроса с нуля.
+          </p>
+
+          <div class="sub-label">Как удобнее подготовить проект</div>
+          <div class="pill-row" id="visit-row">
+            <button type="button" class="pill selected" data-visit="Онлайн-проект по размерам (вся Беларусь)">Онлайн по размерам</button>
+            <button type="button" class="pill" data-visit="Выезд на замер (Минск)">Замер в Минске</button>
+            <button type="button" class="pill" data-visit="Офис на Ольшевского, 20/11 (оф. 201)">В офисе (Ольшевского, 20/11)</button>
+          </div>
+
+          <div class="sub-field">
+            <div class="sub-label">Удобное окно связи (офис пн–пт 11:00–19:00)</div>
+            <div class="pill-row" id="slot-row">
+              <button type="button" class="pill selected" data-slot="Ближайший будний, 11:00–14:00">11:00–14:00</button>
+              <button type="button" class="pill" data-slot="Ближайший будний, 14:00–17:00">14:00–17:00</button>
+              <button type="button" class="pill" data-slot="Ближайший будний, 17:00–19:00">17:00–19:00</button>
+            </div>
+          </div>
+
+          <div class="sub-field">
+            <div class="sub-label">Удобный вариант оплаты</div>
+            <div class="pill-row" id="pay-row">
+              <button type="button" class="pill selected" data-pay="10% аванс + 90% после доставки">10% аванс</button>
+              <button type="button" class="pill" data-pay="Рассрочка 0% до 5 мес">Рассрочка 0%</button>
+              <button type="button" class="pill" data-pay="Кредит до 48 мес">Кредит до 48 мес</button>
+            </div>
+          </div>
+
+          <div class="input-row">
+            <div>
+              <label for="client-name">Имя (тест)</label>
+              <input class="ff-input" id="client-name" type="text" placeholder="Имя">
+            </div>
+            <div>
+              <label for="client-city">Город</label>
+              <input class="ff-input" id="client-city" type="text" placeholder="Минск">
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label for="client-phone">Телефон (никуда не отправляется)</label>
+            <input class="ff-input num" id="client-phone" type="tel" placeholder="+375 (29) 000-00-00">
+          </div>
+
+          <button type="button" class="ff-cta-btn" id="submit-lead">
+            Отправить расчёт дизайнеру
+          </button>
+
+          <div class="confirm-box" id="confirm-box" role="status" aria-live="polite">
+            <div class="confirm-title">Спецификация передана менеджеру</div>
+            <div style="font-size:12.8px;color:var(--white);line-height:1.42;" id="confirm-text"></div>
+            <button type="button" class="ff-sec-btn" id="goto-staff-btn">
+              Посмотреть карточку во вкладке «Сотрудник»
+            </button>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- ==================== STAFF PANEL ==================== -->
+    <section id="panel-staff" class="panel" aria-labelledby="tab-staff">
+      <div class="content-stack">
+        <div class="section-box">
+          <h2>Заявки <span class="accent">менеджеру в Telegram</span></h2>
+          <p style="margin:0;font-size:13px;color:var(--silver);line-height:1.44;">
+            Вместо сухого номера из попапа к утру понедельника дизайнер сразу видит линейку, размеры, фасад, город доставки и выбранный формат оплаты.
+          </p>
+        </div>
+
+        <div id="staff-leads" style="display:flex;flex-direction:column;gap:12px;"></div>
+
+        <button type="button" class="ff-sec-btn" id="goto-owner-btn">
+          Открыть сводку руководителя
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== OWNER PANEL ==================== -->
+    <section id="panel-owner" class="panel" aria-labelledby="tab-owner">
+      <div class="content-stack" style="padding-bottom:12px;">
+        <div class="section-box" id="owner-kpi-section">
+          <h2>Сводка розницы <span class="accent">за 7 дней</span> (пример)</h2>
+          <p style="margin:0;font-size:13px;color:var(--silver);line-height:1.44;">
+            Все расчёты с сайта furnifusion.by и из Instagram @furni.by, включая субботу, воскресенье и вечер после 19:00, когда офис на Ольшевского закрыт.
+          </p>
+
+          <div class="kpi-grid">
+            <div class="kpi-tile">
+              <div class="kpi-num num">24</div>
+              <div class="kpi-caption">Расчёта кухонь за неделю (пример)</div>
+            </div>
+            <div class="kpi-tile">
+              <div class="kpi-num num">9</div>
+              <div class="kpi-caption">Заявок в сб–вс и после 19:00 (пример)</div>
+            </div>
+            <div class="kpi-tile">
+              <div class="kpi-num num">11</div>
+              <div class="kpi-caption">Переходов в 3D-проект с понятным бюджетом (пример)</div>
+            </div>
+            <div class="kpi-tile">
+              <div class="kpi-num num">0</div>
+              <div class="kpi-caption">Заявок без ответа дольше 30 мин в смену (пример)</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-box" id="owner-bars-section">
+          <h2>Что считают покупатели (пример)</h2>
+          <div class="bars-stack">
+            <div>
+              <div class="bar-head">
+                <span>Комфорт+ · Kronospan 18 мм + AQ LineBOX</span>
+                <span class="num" style="color:var(--ice);font-weight:700;">11 расчётов</span>
+              </div>
+              <div class="bar-bg"><div class="bar-fg" style="width:82%;"></div></div>
+            </div>
+            <div>
+              <div class="bar-head">
+                <span>Комфорт+ · МДФ Evogloss / Акрил Кашемир</span>
+                <span class="num" style="color:var(--ice);font-weight:700;">6 расчётов</span>
+              </div>
+              <div class="bar-bg"><div class="bar-fg" style="width:52%;"></div></div>
+            </div>
+            <div>
+              <div class="bar-head">
+                <span>Базовая · ЛДСП 16 мм до 2 500 BYN</span>
+                <span class="num" style="color:var(--ice);font-weight:700;">4 расчёта</span>
+              </div>
+              <div class="bar-bg"><div class="bar-fg" style="width:36%;"></div></div>
+            </div>
+            <div>
+              <div class="bar-head">
+                <span>Регионы РБ · онлайн-проект с самосборкой</span>
+                <span class="num" style="color:var(--ice);font-weight:700;">3 расчёта</span>
+              </div>
+              <div class="bar-bg"><div class="bar-fg" style="width:28%;"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-box" id="owner-alert-section" style="background:#1f2e38;border-color:var(--blue-border);">
+          <h2>Утренний контроль понедельника (пример)</h2>
+          <div style="font-size:13px;color:var(--white);line-height:1.45;">
+            К 11:00 понедельника в очереди <strong>3 выходных расчёта</strong> (Минск, Могилёв, Смолевичи) с готовыми габаритами и запросом на рассрочку 0%. Если менеджер не взял заявку в работу за 30 минут после открытия смены, руководителю розницы приходит сигнал в Telegram.
+          </div>
+        </div>
+
+        <div class="section-box" id="section-cases">
+          <h2>Так уже <span class="accent">сделали</span></h2>
+
+          <div class="case-row">
+            <div class="case-title">Williams-Sonoma · США</div>
+            <p class="case-body">
+              Онлайн-подбор комплектации мебели по параметрам комнаты с передачей готового запроса дизайнеру: покупатели, прошедшие интерактивный подбор, совершают покупку в 3 раза чаще, а более 70% типовых вопросов закрываются без ожидания менеджера.
+            </p>
+          </div>
+
+          <div class="case-row">
+            <div class="case-title">«Чисто Алиса» · Россия</div>
+            <p class="case-body">
+              Автоматический расчёт стоимости по формулам компании и выбор окна записи 24/7 с передачей в CRM и вечерней сводкой руководителю в Telegram: за 23 дня – 149 клиентов, 28,5% обращений пришли вне рабочих часов и 13,4% в выходные, 0 ошибок в расчётах цены.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <footer class="ff-footer" id="section-contact">
+        <h2>Так может работать у вас</h2>
+        <p>
+          Подключаем расчёт к furnifusion.by, Instagram @furni.by и Telegram @manager_furnifusionbot – по вашей матрице модулей Базовая / Комфорт+, декорам и графику отдела продаж. Внедрение – 2–4 недели, дальше сопровождение.
+        </p>
+
+        <div class="footer-btns">
+          <a class="footer-btn primary" id="link-tg" href="https://t.me/blagov369" target="_blank" rel="noopener">Telegram @blagov369</a>
+          <a class="footer-btn num" id="link-tel" href="tel:+375298611029">+375 29 861-10-29</a>
+        </div>
+
+        <div class="footer-legal">
+          Роман Благов · Брест.<br>
+          Открытые данные: furnifusion.by, 2ГИС (ООО «Фурни фьюжн», УНП 193733770). Введённые в форму контакты никуда не отправляются.
+        </div>
+      </footer>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      const LAYOUTS = [
+        {
+          id: 'linear',
+          name: 'Прямая',
+          note: 'Вдоль одной стены, стандартные модули',
+          factor: 1.0,
+          svg: '<svg class="plan-svg" viewBox="0 0 36 24"><rect x="3" y="7" width="30" height="9" rx="2"/></svg>'
+        },
+        {
+          id: 'corner',
+          name: 'Угловая',
+          note: 'Г-образная рабочая зона и мойка в углу',
+          factor: 1.08,
+          svg: '<svg class="plan-svg" viewBox="0 0 36 24"><path d="M5 5 H30 A2 2 0 0 1 32 7 V11 A2 2 0 0 1 30 13 H13 V19 A2 2 0 0 1 11 21 H5 A2 2 0 0 1 3 19 V7 A2 2 0 0 1 5 5 Z"/></svg>'
+        },
+        {
+          id: 'ushape',
+          name: 'П-образная',
+          note: 'Три стороны или зона под окном',
+          factor: 1.16,
+          svg: '<svg class="plan-svg" viewBox="0 0 36 24"><path d="M4 5 H32 V20 H25 V11 H11 V20 H4 Z"/></svg>'
+        },
+        {
+          id: 'tall',
+          name: 'С пеналами',
+          note: 'Колонна под духовку, СВЧ и холодильник',
+          factor: 1.12,
+          svg: '<svg class="plan-svg" viewBox="0 0 36 24"><rect x="3" y="5" width="7" height="14" rx="1.5"/><rect x="12" y="8" width="21" height="11" rx="1.5"/></svg>'
+        }
+      ];
+
+      const LINEUPS = {
+        basic: {
+          title: 'Базовая',
+          basePerMeter: 780,
+          term: 'до 3 недель',
+          facades: [
+            {
+              id: 'ldsp16',
+              name: 'ЛДСП 16 мм Egger / BySpan',
+              sub: 'Белый, базовые древесные и серые декоры · кромка PUR',
+              swatch: 'linear-gradient(135deg, #e7eaec 0%, #bfc7cc 100%)',
+              tier: 'база',
+              factor: 1.0
+            },
+            {
+              id: 'mdf16-evo',
+              name: 'МДФ 16 мм пластик Evogloss / Evosoft',
+              sub: 'Гладкий стойкий пластик, простой уход и защита от выцветания',
+              swatch: 'linear-gradient(135deg, #d7d2ca 0%, #a8a196 100%)',
+              tier: '+16%',
+              factor: 1.16
+            }
+          ],
+          defaultFacade: 'ldsp16',
+          tops: [
+            { id: 'kedr-oak', name: 'КЕДР Дуб классический', add: 0 },
+            { id: 'kedr-marq', name: 'КЕДР Мрамор Марквина', add: 90 },
+            { id: 'kedr-skinal', name: 'Столешница + скиналь в цвет', add: 240 }
+          ],
+          defaultTop: 'kedr-oak',
+          hws: [
+            { id: 'aks-std', name: 'Петли AKS с доводчиками + шариковые направляющие', add: 0 },
+            { id: 'aks-plus', name: 'Петли AKS Plus + сушка в верхнюю базу', add: 180 }
+          ],
+          defaultHw: 'aks-std'
+        },
+        comfort: {
+          title: 'Комфорт+',
+          basePerMeter: 1030,
+          term: '3–4 недели',
+          facades: [
+            {
+              id: 'krono18',
+              name: 'ЛДСП Kronospan 18 мм (Кашемир / Серый шифер)',
+              sub: 'Корпус 18 мм, комбинация с Белым фасадным или деревом · кромка PUR',
+              swatch: 'linear-gradient(135deg, #c9c0b5 0%, #686f73 100%)',
+              tier: 'хит',
+              factor: 1.0
+            },
+            {
+              id: 'moon-evo18',
+              name: 'МДФ 18 мм Moonlight / Evogloss P208',
+              sub: 'Белая галактика или матовый ламинированный МДФ повышенной плотности',
+              swatch: 'linear-gradient(135deg, #f3f5f7 0%, #cad3da 100%)',
+              tier: '+19%',
+              factor: 1.19
+            },
+            {
+              id: 'acryl-cashmere',
+              name: 'МДФ Акрил Кашемир матовый',
+              sub: 'Глубокое бархатистое покрытие без отпечатков пальцев',
+              swatch: 'linear-gradient(135deg, #dfd5c9 0%, #b3a596 100%)',
+              tier: '+34%',
+              factor: 1.34
+            }
+          ],
+          defaultFacade: 'krono18',
+          tops: [
+            { id: 'skif-votan', name: 'Skif Дуб Вотан / Северный дуб', add: 0 },
+            { id: 'kedr-marq18', name: 'КЕДР Мрамор Марквина', add: 110 },
+            { id: 'skif-skinal', name: 'Столешница Skif + скиналь в цвет', add: 290 }
+          ],
+          defaultTop: 'skif-votan',
+          hws: [
+            { id: 'aq-linebox', name: 'Ящики AQ LineBOX + петли AKS Plus / GTV', add: 0 },
+            { id: 'aq-norwig', name: 'AQ LineBOX + карго NORWIG и ручки INSIDE', add: 340 }
+          ],
+          defaultHw: 'aq-linebox'
+        }
+      };
+
+      const PRESETS = [2.2, 2.8, 3.4, 4.2];
+
+      const state = {
+        lineup: 'comfort',
+        layout: 'corner',
+        size: 3.2,
+        upper: 'std',
+        assembly: 'master',
+        facade: 'krono18',
+        top: 'skif-votan',
+        hw: 'aq-linebox',
+        visit: 'Онлайн-проект по размерам (вся Беларусь)',
+        slot: 'Ближайший будний, 11:00–14:00',
+        pay: '10% аванс + 90% после доставки'
+      };
+
+      const leads = [
+        {
+          id: 'lead-1',
+          fresh: false,
+          badge: 'Вс, 20:14',
+          name: 'Андрей (пример)',
+          city: 'г. Минск',
+          phone: '+375 (29) •••-48-19',
+          spec: 'Комфорт+ · Угловая · 3,4 м · верх стандарт',
+          material: 'Kronospan 18 мм Кашемир + Skif Дуб Вотан',
+          hw: 'AQ LineBOX + карго NORWIG, ручки INSIDE · сборка мастером',
+          price: '4 350 – 4 850 BYN (Рассрочка 0% до 5 мес)',
+          visit: 'Выезд на замер (Минск) · 14:00–17:00',
+          status: 'Новая'
+        },
+        {
+          id: 'lead-2',
+          fresh: false,
+          badge: 'Сб, 16:40',
+          name: 'Екатерина (пример)',
+          city: 'г. Могилёв',
+          phone: '+375 (29) •••-72-05',
+          spec: 'Комфорт+ · Прямая · 2,8 м · в потолок',
+          material: 'МДФ 18 мм Evogloss P208 + КЕДР Мрамор Марквина',
+          hw: 'Ящики AQ LineBOX + петли AKS Plus · самосборка по схеме',
+          price: '4 100 – 4 600 BYN (10% аванс + 90% после доставки)',
+          visit: 'Онлайн-проект по размерам · 11:00–14:00',
+          status: 'В 3D-проекте'
+        },
+        {
+          id: 'lead-3',
+          fresh: false,
+          badge: 'Пт, 18:05',
+          name: 'Дмитрий (пример)',
+          city: 'г. Смолевичи',
+          phone: '+375 (44) •••-31-84',
+          spec: 'Базовая · Прямая · 2,4 м · верх стандарт',
+          material: 'ЛДСП 16 мм Egger Белый + КЕДР Дуб классический',
+          hw: 'Петли AKS с доводчиками · сборка мастером',
+          price: '2 150 – 2 550 BYN (10% аванс + 90% после доставки)',
+          visit: 'Офис на Ольшевского, 20/11 · 17:00–19:00',
+          status: 'Согласован'
+        }
+      ];
+
+      function fmtNum(n) {
+        return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+      }
+
+      function findItem(arr, id) {
+        return arr.find(x => x.id === id) || arr[0];
+      }
+
+      function track(ev) {
+        if (location.protocol === 'file:' || new URLSearchParams(location.search).has('screen')) return;
+        try {
+          const m = location.pathname.match(/\/(x-[0-9a-f]{8})(?:\/|$)/);
+          const slug = 'furnifusion-' + (m ? m[1].replace('-', '') : 'demo');
+          new Image().src = 'https://alfred.tailcfc6c9.ts.net/d/p.gif?d=' + encodeURIComponent(slug) + '&e=' + encodeURIComponent(ev) + '&_=' + Date.now();
+        } catch (_) {}
+      }
+
+      function computeEstimate() {
+        const lu = LINEUPS[state.lineup];
+        const lay = findItem(LAYOUTS, state.layout);
+        const fac = findItem(lu.facades, state.facade);
+        const top = findItem(lu.tops, state.top);
+        const hw = findItem(lu.hws, state.hw);
+
+        const upperFactor = state.upper === 'ceiling' ? 1.15 : 1.0;
+        let raw = state.size * lu.basePerMeter * lay.factor * fac.factor * upperFactor + top.add + hw.add;
+
+        if (state.assembly === 'master') {
+          raw += state.size >= 3.4 ? 520 : 400;
+        }
+        raw += 80; // базовая доставка
+
+        const minFloor = state.lineup === 'basic' ? 1500 : 2500;
+        const low = Math.max(minFloor, Math.round((raw * 0.94) / 50) * 50);
+        const high = Math.max(low + 350, Math.round((raw * 1.06) / 50) * 50);
+
+        return {
+          low,
+          high,
+          text: `${fmtNum(low)} – ${fmtNum(high)} BYN`,
+          advance: Math.round(low * 0.10),
+          monthly5: Math.round(low / 5),
+          lu,
+          lay,
+          fac,
+          top,
+          hw
+        };
+      }
+
+      function updateEstimateUI() {
+        const est = computeEstimate();
+        const sizeLabel = state.size.toFixed(1).replace('.', ',') + ' м';
+        document.getElementById('size-display').textContent = sizeLabel;
+
+        const assemblyText = state.assembly === 'master'
+          ? 'с доставкой и сборкой мастером'
+          : 'с доставкой и маркировкой деталей для самосборки';
+
+        document.getElementById('price-range').textContent = est.text;
+        document.getElementById('price-summary').textContent =
+          `Линейка «${est.lu.title}» · ${est.lay.name.toLowerCase()} ${sizeLabel} · ${est.fac.name} · ${est.top.name} (${assemblyText}).`;
+        document.getElementById('advance-val').textContent = `от ${fmtNum(est.advance)} BYN`;
+        document.getElementById('installment-val').textContent = `от ${fmtNum(est.monthly5)} BYN / мес`;
+        document.getElementById('term-val').textContent = est.lu.term;
+      }
+
+      function renderControls() {
+        const lu = LINEUPS[state.lineup];
+        document.getElementById('facade-lineup-tag').textContent = lu.title;
+
+        // Layouts
+        const cfgGrid = document.getElementById('config-grid');
+        cfgGrid.innerHTML = LAYOUTS.map(c => `
+          <button type="button" class="config-tile ${c.id === state.layout ? 'selected' : ''}" data-layout="${c.id}">
+            <div class="config-top">
+              <span class="config-title">${c.name}</span>
+              ${c.svg}
+            </div>
+            <span class="config-note">${c.note}</span>
+          </button>
+        `).join('');
+
+        cfgGrid.querySelectorAll('.config-tile').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.layout = btn.dataset.layout;
+            renderControls();
+          });
+        });
+
+        // Presets
+        const presetRow = document.getElementById('size-presets');
+        presetRow.innerHTML = PRESETS.map(len => {
+          const active = Math.abs(len - state.size) < 0.05 ? 'selected' : '';
+          return `<button type="button" class="pill num ${active}" data-len="${len}">${len.toFixed(1).replace('.', ',')} м</button>`;
+        }).join('');
+
+        presetRow.querySelectorAll('.pill').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.size = parseFloat(btn.dataset.len);
+            document.getElementById('size-slider').value = state.size;
+            renderControls();
+          });
+        });
+
+        // Facades
+        const facList = document.getElementById('facade-list');
+        facList.innerHTML = lu.facades.map(f => `
+          <button type="button" class="facade-item ${f.id === state.facade ? 'selected' : ''}" data-facade="${f.id}">
+            <span class="swatch-box" style="background:${f.swatch};"></span>
+            <span>
+              <span class="facade-title" style="display:block;">${f.name}</span>
+              <span class="facade-sub" style="display:block;">${f.sub}</span>
+            </span>
+            <span class="facade-tier num">${f.tier}</span>
+          </button>
+        `).join('');
+
+        facList.querySelectorAll('.facade-item').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.facade = btn.dataset.facade;
+            renderControls();
+          });
+        });
+
+        // Countertops
+        const topRow = document.getElementById('top-row');
+        topRow.innerHTML = lu.tops.map(t => `
+          <button type="button" class="pill ${t.id === state.top ? 'selected' : ''}" data-top="${t.id}">${t.name}</button>
+        `).join('');
+        topRow.querySelectorAll('.pill').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.top = btn.dataset.top;
+            renderControls();
+          });
+        });
+
+        // Hardware
+        const hwRow = document.getElementById('hw-row');
+        hwRow.innerHTML = lu.hws.map(h => `
+          <button type="button" class="pill ${h.id === state.hw ? 'selected' : ''}" data-hw="${h.id}">${h.name}</button>
+        `).join('');
+        hwRow.querySelectorAll('.pill').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.hw = btn.dataset.hw;
+            renderControls();
+          });
+        });
+
+        updateEstimateUI();
+      }
+
+      function renderStaff() {
+        document.getElementById('staff-count').textContent = String(leads.length);
+        const box = document.getElementById('staff-leads');
+        const statuses = ['Новая', 'В 3D-проекте', 'Согласован'];
+
+        box.innerHTML = leads.map(lead => {
+          const badgeCls = lead.status === 'Новая' ? 'new' : (lead.status === 'Согласован' ? 'ok' : '');
+          return `
+            <article class="lead-card ${lead.fresh ? 'fresh' : ''}">
+              <div class="lead-head">
+                <div>
+                  <div class="lead-name">${lead.name} · ${lead.city}</div>
+                  <div class="lead-sub num">${lead.phone} · ${lead.badge}</div>
+                </div>
+                <span class="status-badge ${badgeCls}">${lead.status}</span>
+              </div>
+
+              <div class="lead-kv">
+                <span class="lead-k">Конфигурация</span>
+                <span class="lead-v">${lead.spec}</span>
+                <span class="lead-k">Фасад и верх</span>
+                <span class="lead-v">${lead.material}</span>
+                <span class="lead-k">Комплектация</span>
+                <span class="lead-v">${lead.hw}</span>
+                <span class="lead-k">Ориентир</span>
+                <span class="lead-v num">${lead.price}</span>
+                <span class="lead-k">Формат связи</span>
+                <span class="lead-v">${lead.visit}</span>
+              </div>
+
+              <div class="lead-actions" data-lead-id="${lead.id}">
+                ${statuses.map(st => `
+                  <button type="button" class="act-btn ${lead.status === st ? 'active' : ''}" data-status="${st}">${st}</button>
+                `).join('')}
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        box.querySelectorAll('.lead-actions .act-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.parentElement.dataset.leadId;
+            const item = leads.find(l => l.id === id);
+            if (item) {
+              item.status = btn.dataset.status;
+              renderStaff();
+            }
+          });
+        });
+      }
+
+      function switchTab(tabName) {
+        document.querySelectorAll('.tab-btn').forEach(b => {
+          b.setAttribute('aria-selected', b.dataset.tab === tabName ? 'true' : 'false');
+        });
+        document.querySelectorAll('.panel').forEach(p => {
+          p.classList.toggle('active', p.id === 'panel-' + tabName);
+        });
+        window.scrollTo({ top: 0, behavior: 'instant' });
+        if (tabName === 'staff') track('tab_staff');
+        if (tabName === 'owner') track('tab_owner');
+      }
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      document.querySelectorAll('#lineup-switch .lineup-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const next = btn.dataset.lineup;
+          if (next === state.lineup) return;
+          document.querySelectorAll('#lineup-switch .lineup-btn').forEach(b => b.classList.remove('selected'));
+          btn.classList.add('selected');
+          state.lineup = next;
+          const lu = LINEUPS[next];
+          state.facade = lu.defaultFacade;
+          state.top = lu.defaultTop;
+          state.hw = lu.defaultHw;
+          renderControls();
+        });
+      });
+
+      document.getElementById('size-slider').addEventListener('input', e => {
+        state.size = parseFloat(e.target.value);
+        document.querySelectorAll('#size-presets .pill').forEach(p => {
+          p.classList.toggle('selected', Math.abs(parseFloat(p.dataset.len) - state.size) < 0.05);
+        });
+        updateEstimateUI();
+      });
+
+      function bindPillRow(rowId, key, attr) {
+        document.querySelectorAll(`#${rowId} .pill`).forEach(btn => {
+          btn.addEventListener('click', () => {
+            document.querySelectorAll(`#${rowId} .pill`).forEach(b => b.classList.remove('selected'));
+            btn.classList.add('selected');
+            state[key] = btn.dataset[attr];
+            updateEstimateUI();
+          });
+        });
+      }
+
+      bindPillRow('upper-row', 'upper', 'upper');
+      bindPillRow('assembly-row', 'assembly', 'assembly');
+      bindPillRow('visit-row', 'visit', 'visit');
+      bindPillRow('slot-row', 'slot', 'slot');
+      bindPillRow('pay-row', 'pay', 'pay');
+
+      document.getElementById('submit-lead').addEventListener('click', () => {
+        const est = computeEstimate();
+        const nameRaw = document.getElementById('client-name').value.trim();
+        const cityRaw = document.getElementById('client-city').value.trim();
+        const phoneRaw = document.getElementById('client-phone').value.trim();
+
+        const name = nameRaw || 'Покупатель (пример)';
+        const city = cityRaw ? (cityRaw.startsWith('г.') ? cityRaw : 'г. ' + cityRaw) : 'г. Минск';
+        const phone = phoneRaw || '+375 (29) •••-01-01';
+        const sizeStr = state.size.toFixed(1).replace('.', ',') + ' м';
+        const upperStr = state.upper === 'ceiling' ? 'в потолок' : 'верх стандарт';
+        const asmStr = state.assembly === 'master' ? 'сборка мастером' : 'самосборка по схеме';
+
+        leads.unshift({
+          id: 'lead-user-' + Date.now(),
+          fresh: true,
+          badge: 'Только что · ваш тест',
+          name,
+          city,
+          phone,
+          spec: `${est.lu.title} · ${est.lay.name} · ${sizeStr} · ${upperStr}`,
+          material: `${est.fac.name} + ${est.top.name}`,
+          hw: `${est.hw.name} · ${asmStr}`,
+          price: `${est.text} (${state.pay})`,
+          visit: `${state.visit} · ${state.slot}`,
+          status: 'Новая'
+        });
+
+        renderStaff();
+        document.getElementById('confirm-text').textContent =
+          `${name} (${city}): расчёт «${est.lu.title}» на ${est.text} уже добавлен менеджеру во вкладку «Сотрудник».`;
+        document.getElementById('confirm-box').classList.add('show');
+        track('calc_submit');
+      });
+
+      document.getElementById('goto-staff-btn').addEventListener('click', () => switchTab('staff'));
+      document.getElementById('goto-owner-btn').addEventListener('click', () => switchTab('owner'));
+      document.getElementById('link-tg').addEventListener('click', () => track('contact_tg'));
+      document.getElementById('link-tel').addEventListener('click', () => track('contact_tel'));
+
+      const params = new URLSearchParams(window.location.search);
+      const screen = params.get('screen');
+      renderControls();
+      renderStaff();
+
+      if (screen === '2' || screen === 'estimate') {
+        ['hero-section', 'lineup-section', 'layout-section'].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.style.display = 'none';
+        });
+      } else if (screen === '3' || screen === 'staff') {
+        switchTab('staff');
+      } else if (screen === '4' || screen === 'owner') {
+        switchTab('owner');
+      } else if (screen === '5' || screen === 'owner-cases') {
+        switchTab('owner');
+        ['owner-kpi-section', 'owner-bars-section', 'owner-alert-section'].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.style.display = 'none';
+        });
+      }
+
+      track('open');
+    })();
+  </script>
+</body>
+</html>
