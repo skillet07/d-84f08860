@@ -1,0 +1,1869 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="demo-screens" content="6">
+  <title>Кирасир (ООО «Кирасир») – Расчёт кухни и шкафа по габаритам (демо-концепт)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Roboto+Condensed:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-outer: #ece8e0;
+      --bg-app: #f7f6f3;
+      --bg-card: #ffffff;
+      --bg-subtle: #f2efe9;
+      --brass: #a68e65;
+      --brass-dark: #87704a;
+      --brass-deep: #6b5737;
+      --brass-soft: #f5f0e6;
+      --brass-border: #d9ccb4;
+      --amber: #e6aa21;
+      --charcoal: #222222;
+      --graphite: #2f2f2f;
+      --graphite-hover: #3d3d3d;
+      --text-main: #222222;
+      --text-sec: #5c5852;
+      --text-muted: #7a756d;
+      --border: #e5dfd4;
+      --border-strong: #cfc5b4;
+      --green: #2b6cb0;
+      --ok: #256f46;
+      --ok-bg: #eaf5ef;
+      --ok-border: #bcdcc9;
+      --radius-card: 14px;
+      --radius-btn: 10px;
+      --radius-pill: 999px;
+      --shadow-card: 0 8px 24px rgba(34, 34, 34, 0.05);
+      --font-sans: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-cond: 'Roboto Condensed', 'Arial Narrow', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    ::selection {
+      background: var(--brass);
+      color: #ffffff;
+    }
+
+    html {
+      scrollbar-width: thin;
+      scrollbar-color: var(--brass) var(--bg-subtle);
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg-outer);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      font-size: 14.5px;
+      line-height: 1.48;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--brass-dark);
+      outline-offset: 2px;
+    }
+
+    .num {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .app {
+      max-width: 430px;
+      min-height: 100vh;
+      margin: 0 auto;
+      background: var(--bg-app);
+      box-shadow: 0 0 44px rgba(34, 34, 34, 0.12);
+      display: flex;
+      flex-direction: column;
+    }
+
+    @media (max-width: 430px) {
+      .app {
+        box-shadow: none;
+      }
+    }
+
+    /* Concept notice */
+    .disclaimer {
+      background: #191919;
+      color: #c9c3b8;
+      font-size: 11px;
+      line-height: 1.35;
+      padding: 7px 14px;
+      text-align: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    /* Native kirasir.by brass header (#a68e65) + knight logo + charcoal production bar */
+    .brand-header {
+      background: var(--brass);
+      color: #ffffff;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .brand-logo {
+      width: 50px;
+      height: 46px;
+      object-fit: contain;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .brand-titles {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand-name {
+      font-family: var(--font-cond);
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #ffffff;
+      line-height: 1.15;
+    }
+
+    .brand-sub {
+      font-size: 11.5px;
+      color: rgba(255, 255, 255, 0.9);
+      line-height: 1.28;
+    }
+
+    .brand-badge {
+      background: rgba(25, 25, 25, 0.26);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: var(--radius-pill);
+      padding: 5px 10px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #ffffff;
+      white-space: nowrap;
+    }
+
+    .prod-strip {
+      background: var(--charcoal);
+      color: #dfd9ce;
+      padding: 8px 16px;
+      font-size: 11.5px;
+      line-height: 1.38;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .prod-strip strong {
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .prod-strip .num {
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Sticky 3-role switcher */
+    .tabs-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      padding: 10px 16px;
+      background: rgba(247, 246, 243, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      padding: 4px;
+      background: #e7e1d6;
+      border-radius: 11px;
+    }
+
+    .tab-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-sec);
+      font-family: var(--font-sans);
+      font-size: 12.8px;
+      font-weight: 600;
+      padding: 8px 6px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: background 0.16s ease, color 0.16s ease;
+    }
+
+    .tab-btn[aria-selected="true"] {
+      background: var(--graphite);
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
+    }
+
+    .tab-count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: var(--radius-pill);
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--brass);
+      color: #ffffff;
+    }
+
+    .panel {
+      display: none;
+      flex: 1;
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    .content-stack {
+      padding: 14px 16px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    /* Hero block */
+    .hero-card {
+      background: var(--graphite);
+      color: #ffffff;
+      border-radius: var(--radius-card);
+      padding: 16px;
+      position: relative;
+      overflow: hidden;
+      border-left: 4px solid var(--brass);
+    }
+
+    .hero-card h1 {
+      margin: 0 0 6px;
+      font-family: var(--font-cond);
+      font-size: 21px;
+      line-height: 1.18;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      color: #ffffff;
+    }
+
+    .hero-card p {
+      margin: 0;
+      font-size: 12.8px;
+      line-height: 1.45;
+      color: #d8d2c7;
+    }
+
+    .hero-tags {
+      margin-top: 11px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .hero-tag {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: var(--radius-pill);
+      background: rgba(166, 142, 101, 0.22);
+      border: 1px solid rgba(166, 142, 101, 0.48);
+      color: #f3eadb;
+    }
+
+    /* White section cards */
+    .section-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 15px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .section-box h2 {
+      margin: 0 0 11px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--charcoal);
+      line-height: 1.28;
+    }
+
+    .accent {
+      color: var(--brass-dark);
+    }
+
+    /* Product switcher (Kitchen / Wardrobe) */
+    .product-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .prod-btn {
+      appearance: none;
+      border: 1.5px solid var(--border);
+      background: var(--bg-subtle);
+      border-radius: 12px;
+      padding: 11px 11px;
+      text-align: left;
+      cursor: pointer;
+      font-family: var(--font-sans);
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .prod-btn.selected {
+      background: var(--brass-soft);
+      border-color: var(--brass-dark);
+    }
+
+    .prod-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    .prod-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--charcoal);
+    }
+
+    .prod-icon {
+      width: 22px;
+      height: 22px;
+      stroke: var(--brass-dark);
+      fill: none;
+      stroke-width: 1.8;
+      flex-shrink: 0;
+    }
+
+    .prod-desc {
+      display: block;
+      font-size: 11.5px;
+      color: var(--text-sec);
+      line-height: 1.32;
+    }
+
+    /* Configuration 2x2 grid */
+    .config-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .config-tile {
+      appearance: none;
+      border: 1.5px solid var(--border);
+      background: #ffffff;
+      border-radius: 11px;
+      padding: 10px;
+      text-align: left;
+      cursor: pointer;
+      font-family: var(--font-sans);
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .config-tile.selected {
+      border-color: var(--brass-dark);
+      background: var(--brass-soft);
+    }
+
+    .config-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 3px;
+    }
+
+    .config-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--charcoal);
+    }
+
+    .config-note {
+      display: block;
+      font-size: 11.2px;
+      color: var(--text-sec);
+      line-height: 1.3;
+    }
+
+    .plan-svg {
+      width: 30px;
+      height: 20px;
+      fill: none;
+      stroke: var(--brass-dark);
+      stroke-width: 2;
+      flex-shrink: 0;
+    }
+
+    /* Slider & pills */
+    .sub-field {
+      margin-top: 13px;
+    }
+
+    .sub-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-sec);
+      margin-bottom: 7px;
+    }
+
+    .dim-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+
+    .dim-val {
+      font-family: var(--font-cond);
+      font-size: 23px;
+      font-weight: 700;
+      color: var(--charcoal);
+    }
+
+    .dim-hint {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--brass-dark);
+      height: 6px;
+      margin: 4px 0 10px;
+      cursor: pointer;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .pill {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-subtle);
+      color: var(--charcoal);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 11px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .pill.selected {
+      background: var(--graphite);
+      border-color: var(--graphite);
+      color: #ffffff;
+    }
+
+    /* Facades list */
+    .facade-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .facade-item {
+      appearance: none;
+      width: 100%;
+      border: 1.5px solid var(--border);
+      background: #ffffff;
+      border-radius: 11px;
+      padding: 9px 11px;
+      display: grid;
+      grid-template-columns: 28px 1fr auto;
+      align-items: center;
+      gap: 10px;
+      text-align: left;
+      cursor: pointer;
+      font-family: var(--font-sans);
+    }
+
+    .facade-item.selected {
+      border-color: var(--brass-dark);
+      background: var(--brass-soft);
+    }
+
+    .swatch-box {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      border: 1px solid rgba(0, 0, 0, 0.14);
+      display: block;
+    }
+
+    .facade-title {
+      font-size: 12.8px;
+      font-weight: 700;
+      color: var(--charcoal);
+      line-height: 1.28;
+    }
+
+    .facade-sub {
+      font-size: 11.3px;
+      color: var(--text-sec);
+      line-height: 1.3;
+      margin-top: 2px;
+    }
+
+    .facade-tier {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-subtle);
+      color: var(--brass-deep);
+      border: 1px solid var(--brass-border);
+    }
+
+    /* Estimate summary card */
+    .estimate-card {
+      background: var(--graphite);
+      color: #ffffff;
+      border-radius: var(--radius-card);
+      padding: 16px;
+      border-top: 4px solid var(--brass);
+      box-shadow: 0 12px 28px rgba(34, 34, 34, 0.14);
+    }
+
+    .estimate-label {
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #d8c6a6;
+      font-weight: 700;
+    }
+
+    .estimate-price {
+      font-family: var(--font-cond);
+      font-size: 30px;
+      font-weight: 700;
+      color: #ffffff;
+      margin: 4px 0 6px;
+      line-height: 1.1;
+    }
+
+    .estimate-spec {
+      font-size: 12.3px;
+      color: #dad4c9;
+      line-height: 1.42;
+      margin-bottom: 12px;
+    }
+
+    .perks-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 11px;
+    }
+
+    .perk-box {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+
+    .perk-k {
+      display: block;
+      font-size: 11px;
+      color: #c8c0b3;
+    }
+
+    .perk-v {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-top: 2px;
+    }
+
+    .estimate-note {
+      font-size: 11.2px;
+      color: #bdb5a7;
+      line-height: 1.38;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      padding-top: 9px;
+    }
+
+    /* Booking form */
+    .form-lead {
+      margin: 0 0 11px;
+      font-size: 12.6px;
+      color: var(--text-sec);
+      line-height: 1.42;
+    }
+
+    .input-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-sec);
+      margin-bottom: 4px;
+    }
+
+    .kr-input {
+      width: 100%;
+      padding: 10px 11px;
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      background: var(--bg-subtle);
+      color: var(--charcoal);
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+    }
+
+    .kr-cta-btn {
+      margin-top: 13px;
+      width: 100%;
+      appearance: none;
+      border: none;
+      border-radius: var(--radius-btn);
+      background: var(--brass);
+      color: #ffffff;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 700;
+      padding: 13px 16px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(166, 142, 101, 0.32);
+      transition: background 0.15s ease;
+    }
+
+    .kr-cta-btn:hover {
+      background: var(--brass-dark);
+    }
+
+    .kr-sec-btn {
+      width: 100%;
+      appearance: none;
+      border: 1.5px solid var(--graphite);
+      border-radius: var(--radius-btn);
+      background: #ffffff;
+      color: var(--graphite);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 11px 14px;
+      cursor: pointer;
+      margin-top: 9px;
+    }
+
+    .confirm-box {
+      display: none;
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 11px;
+      background: var(--ok-bg);
+      border: 1px solid var(--ok-border);
+    }
+
+    .confirm-box.show {
+      display: block;
+    }
+
+    .confirm-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ok);
+      margin-bottom: 4px;
+    }
+
+    /* Staff Telegram cards */
+    .lead-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 14px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .lead-card.fresh {
+      border-color: var(--brass-dark);
+      box-shadow: 0 8px 24px rgba(166, 142, 101, 0.2);
+    }
+
+    .lead-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-bottom: 9px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .lead-name {
+      font-size: 13.8px;
+      font-weight: 700;
+      color: var(--charcoal);
+    }
+
+    .lead-sub {
+      font-size: 11.8px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .status-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-subtle);
+      color: var(--text-sec);
+      white-space: nowrap;
+    }
+
+    .status-badge.new {
+      background: var(--brass-soft);
+      color: var(--brass-deep);
+      border: 1px solid var(--brass-border);
+    }
+
+    .status-badge.ok {
+      background: var(--ok-bg);
+      color: var(--ok);
+      border: 1px solid var(--ok-border);
+    }
+
+    .lead-kv {
+      display: grid;
+      grid-template-columns: 104px 1fr;
+      gap: 6px 8px;
+      font-size: 12.2px;
+      line-height: 1.38;
+    }
+
+    .lead-k {
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .lead-v {
+      color: var(--charcoal);
+      font-weight: 600;
+    }
+
+    .lead-actions {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-top: 11px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .act-btn {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-subtle);
+      color: var(--text-sec);
+      font-family: var(--font-sans);
+      font-size: 11.3px;
+      font-weight: 600;
+      padding: 6px 4px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .act-btn.active {
+      background: var(--graphite);
+      border-color: var(--graphite);
+      color: #ffffff;
+    }
+
+    /* Owner KPI & bars */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .kpi-tile {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 11px;
+    }
+
+    .kpi-num {
+      font-family: var(--font-cond);
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--charcoal);
+      line-height: 1.1;
+    }
+
+    .kpi-caption {
+      font-size: 11.4px;
+      color: var(--text-sec);
+      line-height: 1.32;
+      margin-top: 4px;
+    }
+
+    .bars-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .bar-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12.2px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .bar-head .num {
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .bar-bg {
+      height: 7px;
+      background: var(--bg-subtle);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+    }
+
+    .bar-fg {
+      height: 100%;
+      background: var(--brass);
+      border-radius: var(--radius-pill);
+    }
+
+    .alert-card {
+      background: var(--brass-soft);
+      border: 1px solid var(--brass-border);
+      border-radius: var(--radius-card);
+      padding: 14px;
+    }
+
+    .alert-card h2 {
+      margin: 0 0 6px;
+      font-size: 14.5px;
+      color: var(--brass-deep);
+    }
+
+    /* Cases & Roman contact footer (only on Owner tab) */
+    .case-row + .case-row {
+      margin-top: 11px;
+      padding-top: 11px;
+      border-top: 1px solid var(--border);
+    }
+
+    .case-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--charcoal);
+      margin-bottom: 3px;
+    }
+
+    .case-body {
+      margin: 0;
+      font-size: 12.2px;
+      color: var(--text-sec);
+      line-height: 1.44;
+    }
+
+    .kr-footer {
+      margin: 2px 16px 24px;
+      background: var(--graphite);
+      color: #ffffff;
+      border-radius: var(--radius-card);
+      padding: 17px 16px;
+      border-top: 4px solid var(--brass);
+    }
+
+    .kr-footer h2 {
+      margin: 0 0 7px;
+      font-size: 16px;
+      color: #ffffff;
+    }
+
+    .kr-footer p {
+      margin: 0 0 13px;
+      font-size: 12.5px;
+      color: #d8d2c7;
+      line-height: 1.45;
+    }
+
+    .footer-btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .footer-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      padding: 10px 10px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      font-weight: 700;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .footer-btn.primary {
+      background: var(--brass);
+      border-color: var(--brass);
+      color: #ffffff;
+    }
+
+    .footer-legal {
+      font-size: 11px;
+      color: #b5ae9f;
+      line-height: 1.4;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      padding-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="disclaimer">
+      Демо-концепт. Не официальный сайт компании. Данные – из открытых источников на 08.12.2026.
+    </div>
+
+    <header class="brand-header">
+      <div class="brand-lockup">
+        <img class="brand-logo" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHoAAABwCAYAAADRwmSCAAABJGlDQ1BJQ0MgUHJvZmlsZQAAeJxjYGAycHRxcmUSYGDIzSspCnJ3UoiIjFJgP8/AxsDMAAaJycUFjgEBPiB2Xn5eKgMG+HaNgRFEX9YFmYUpjxdwJRcUlQDpP0BslJJanMzAwGgAZGeXlxQAxRnnANkiSdlg9gYQuygkyBnIPgJk86VD2FdA7CQI+wmIXQT0BJD9BaQ+Hcxm4gCbA2HLgNglqRUgexmc8wsqizLTM0oUDC0tLRUcU/KTUhWCK4tLUnOLFTzzkvOLCvKLEktSU4BqIe4DA0GIQlCIaQA1WmiS6G+CABQPENbnQHD4MoqdQYghQHJpURmUychkTJiPMGOOBAOD/1IGBpY/CDGTXgaGBToMDPxTEWJqhgwMAvoMDPvmAADAxk/9GlU2EAAAFa5JREFUeNrtXWm0XFWV/k5VvZd5hERIaEKYQjpAwmCDKM2sYIQAocEghDSGxoWCNnRj0woiCChDo4uhBUWbgMggIN1oYzPZIkMgRAERCRBowkww5pG5hq9/3G/nbQ636tWb36t3z1q1btWte+8593xn77P3PnvvE5CVHi0kA4AAIFfvLQAqIQR2pt6QdX2PgZsDEEIIpU48Iy/QKxnQvQtozoNgAIcQytF1kwFMAzAdwA4ARqQ87lUAzwB4CcAzIYR323puBnQPsWMD2ajPqJdkM4CDABwM4BMAJgMY1Y4q3gHwBID7APwyhLCko4BnpRNU7L4fSXI793s4yVNIPs3q5X19VpFscZ9ilevXkryP5BGunrxAzyi6O1k1yVEArgZQDiHMFfjzAZwOYEp02zMAngbwOIDfAVjmsCgBKAMoAhgDYHsAO4oLTAMwKcLsNwDOCyHcnzZ1ZKVrQM7ruAXJP5JcSXIQyUkk74+o8B2S15Hcl2ShjmcPITlBz5qo4z4kTyP5EsmSPlauIDnGtysrXciuSY4huVidfSHJGSRfdwC8S/KfSG4eDxKSBR1z+uRJNpP8Gsm/pLDsdSTfI7lGvysR4M+S3DmeTrLSCcFLn1EkH1cnl0m+QHKFA+YWkttE4NacS/XcYSRnkXzZPbveUra5OwO78yDnRI2PSYiKqe9NkrPdPYW2BKUqdW0jNu3BrkSgkuTNGhinkbxcU8QEJ5VnpRPz8gUk3yK5A8mlDoBHjYqNLXewniYdp6qecgpl2+97qrUzKx2cl0XR22ju3UHnn1GHP0ZytFFxFU7g5+NcG2zcwD6qBgu3+flG1dGcsezOA13Q8RKSpzvwF5P8P5KbxdRUD+usNXc7DvJABGwa2HvXoubCAAIq1LAb+PMEQL+IQDKEEEokhwMYD+AckvkQQpnkUwC+H0J4y85tfGgIVL2bARgHoAmJzXsIgNUAXgghtETA+gWM4PTl/dS2D72aPv8A4KGMJDsmeJkKZJT1SZInemsUyWFp1Kt7jyZ5g9h7mqXrFZI/JzlHgyhW3wqq43JdX6wiaZPkqyRHVOMkYSAAJsqaCGALAO+LqppSOFsAsAHAshDCeymsex8ALyJZcIBRntWRomuPQbLiRH3fGsBJAI5MaepSAAsAXB5CaLHBJa5xA4DjZDmrxYV3CyEsHpAWMidETSf5SJ366JuSoM8juRfJwWkGkyqUnGtLICJ5hOzZZVGpF7T+SHIvxzWGiVpr6dQm9R+USd2tHfclAWkdVCS5QZ9SpKv6zv+mSdrV9ONoADSR3IrkR0nuTHJ7mTI/ov/nRmpT2bHmtSSP13WfqyGIeaArJPcf8EB7UGQ/vqYGhRRJrhf48crRbSR3TJlP7bg7yZs0/7a4562RceVdDbSlbahMJHlyZH1rq1Q1gYYBBnIOyTrxBp3fD8AsJAv/mwCYAWBCNH+XUubyVQAuBXBxCGEtyaYQQpHkfABXAhgUScXV+rraf2wHNnbtmwCmhhBWpskMjT43F9rDxmRwmEryBJI/I7k8km7LEcX9juQeuvfEaAGiXGNNOY2DxNNGRc+o1HFvheSCWmw7NCDl5pGsCzNir2MBTAQwWpTZJH22AGA5gNcAvBlCWOXu2xzAZwGciGRdGEjWi3M6FqQPfx7AowBmA5gHYGdd+1MA3wKwjerdBMDmALZEsrY8EcBfRTiU0T7nwbLe+fAQwl0kCx31S+svOm8+OrctyXmaLxeT/HMdlPEGybtJ/jPJXSLB6mSSyyLhx1P3HF07RIJbSatZf90GB9md5DkkF0bPK9UxL9v/S0kOrdca129ZtPs+geSpJH9DcnUbEmrFseNKFeAfFks2u/N4LfLH7Nw6/CTXltk695yWNAvuk6/yLlNJ/qPWllmHtG1Tw7cbWtp2FqsmkmdqYT6WYEsOzEodKkoppXOfMnVH9R0p6ZlubjWwD3XXnaZzO6VJw26xI+ZGQ8VBXkyh3rjNG0wLaIgFjdgk6ahsutieH+X1CDFtlTTQ7zWWLup71oFgA2WF/gu67ockZ9VDcSZAut9jtYhSTqFu+/5gQ7Nsvdwst/Bf7AJwa82F1rFrSH7VhDWSS1KueUJcJkdynM3T9VKcDWr3+5PORakUHec5E23/14HlOnsGyS+QPFQWo3V1zGNdWXw91wmQaaLisrO0keSZnaU0D7isbP+rZ5shp4Xk+IagaPeiR7dh5+2p4sH8lcCYGUnKZYEwOW0O7oQs0kzyTteOR82HrWGkaqk9JVFxqYZduqeKUdUDat9FkQBIktd2lTTswB5K8iE9/4eNwrYN5G0cm+5LxcD+udr5h0gSf5/kll0lETuwx2nOvqBeoPu6OG7tO0b2474WY9SEJKpiFsmvy4JmFscygOEAju+qvtbadF4Bd0cCuFd/Vfo7RZtK9YcO+Dj35JxtlH04ydsjal9CcnBXzqUdeU6uD4Ocl73a4o4qfbS9Zl8ngO8BuAPAWtnBywC2A/ApvUuXtF8eM7n2AN4fLClz+wF7ygnoLTXNvK4BUNH547p8dIXQriwIoY9Ss/l5bQrgT1r1Ifr+apu1kQ7oHIAXAOwUQljfW2vFfZWiTR05QiCX0T+WVEM0IO04SdTea8TVV4Eua/6Z1w9lyBB9rwBoBjA1AzpdCNsVwB6ikP68/Gayxe4Z0OllngBulPwco3qz8lwfo+Ygo8AYAEdH83V/L+UM6HQhbHw/EsL6vIbT14AuyyZ8ItIDyrLS34F2Qth0AHv2AxkiA7qT5VgnhDWSe0w2RzshbCiAoxqMmm2wLu3NRhR6A9SNPdBqCsyTLAM4AMBWaHVKbySu+ax1wYAAOiWCwvJZlkge15ud0R3jWu/3LpKMgUAvLc70BkUPQ7Igv9ylgTDd+ZAG051tUePhEMKfezNAvdCDAFt+j32RRPYvI/kuklyYzyHJezkC/WOVqj3zcwBws2PjA4OikSzKj9WnGqtrJGp+BcB/9bbk3RtArxagXn0ygBspdsiAXhBCWBNnLGpkoE3AWqNOKDQYBcfvmte7LugLAmZv6KpvA1iJxi7Gre4NIbzUF7IE9RjQSmCeCyG8gyQhubE3ojUheSVFWKH7VFI61N/bV9Qyc/e9uI1Edg1L0Vbf3dHcXBCry6W0KbhPLgIzH90b+gDYJbXnqhDCI+gje1706EhzWxNMBfAUEgf4twE8gMQ3bLSk8W0dpb+HVtt3GUk6CBN0bgfwPJIkbysAXIskFWNvuQabRW8RkuRz6xClmxwQxSU1z5FcJOf311ysc17hptfK+X05ya0VbzRCWxlc7RznL42eP6sdaSG6I7S2ojZvZwMbA7W46MgLXCd9RecM8Ikue8EtvtMEuM8EcIbOD9HxlDrTQnR1tIbVNdO/50AG2gCbrCC0irYVGBllMvgX15En6NwgHfd1KZtKJI/S+cE6HulSR/UE2HFM9MAG2YFtUYFXu866yDpJrH2oEr2UldVgmv5v1vELDsj1jpIM7Cku5UV3htfaQPqpa3+2xYFRtebqzbVVUFnpF2dELHym69BnXZpiA/tsNz+utkQx7v8CyUu7MUDP5uUlJEe3Nx5qoFH1513HLXQJaWwuv9L9/wtH8TYYzolY6OmujlFuD6pyN7Lsf/fvlJUPS+CW3Pw+13nnGFW7wXCb32bIcQUD++QoHeOtJHckeU83h9sW3Z5XIQO6bcFsa2X2M+HqUAd2kFrld4db4PN66HiQVDWfj7O7Y6oN6C9nQlj9LPxzDpiVLiWxUe1Il7uDJO9y2xwMcqz6EScgVXpI2v5KBnT7dOvLHEBLtT2CB3sEyf92Hf2w3w5Qme3fiDL59QTQF2VAt2O+1vfrXUcucntJGdiDtHublZdJfkI5NHs6JZVxjlszYax9YFuO7Tsjqt3Ug63v52vPZabkuWYPAl3SVgzGlTL1qh228CYJXFaedGx8kLt+YZSht6dBrrjEck0Nk9ytJ8HW9++6jn2O5HSd38XtNdHTAPu0zRtIXmx7VmUgd5CN6/uZrpPf06YnLb3Ipq3cQ/JvMrS6VkA7xs3H7MGcY5WUVJQLSR7u1cOMkrtW9dpD7Lu7V6SqJWd/UIln8zHXyUrXG1XGyN7dFkVXok+tayzPdjHlmSuY7C25X1p7+lMJ/Qhs21tqayQBa4NS3sH8xWPDRZoHZjVqXAngaSRuSreHEF5zglYOH9wNNgO6u9i4gvFuAjAHrT5a5iFqlFZC4kPWjNpJYlqQbAz2EhK/s18DeDKE8GpMvX3BwW8gAW17Nu8G4HG0ugEbBb8N4AYA1yMJhRmGZF8py4dCR/ktuua9eJ8ot39WZcDt2tqHwDa16xduLn1TrkfjO/pMtw6eCVh9haol8R4g75TvRAsbBefBsnG7oSqfAWPJCh2gJvoNstHqOL9R8KnF7jTnBT2n3AnACwA2CSG87Z5bGXA+1D1AVfl23tMt1JMZLLqHoqeFEJ51v5sBfBzAxwBMkaR7C4DHohQWwXGB45DktF4I4AJJtOwgyCGj4PpKoc4OtWjAbygK4SokWfEPEcC+HAhgfwDv+H2bSRJJCOlEAA8DWNdZkDKQu549mmAzUl6bP3GRFCWt4qwkeaCEn1w0l4LkVbr+2KxH+xf4I138FEk+XUVg8s72G2RWnGzScdaTPVNyHaDsPMnBIYQWJLk5QqSPBmfcKJHcFcB3Za0KSCImm7piM+tqAl5/F86qtb8z79UuZzbNiWXXwSH6v+LVMJIjZakqOAvWFSGEJS6E1tSzSizARarbB9SxtCwCdo/tD9WWuqW6fcx1xauO8b0p1wPOjh61P9V06p6Rqo4661+I1Nig/uq5XCiOJZ/rrFNPeyuTvt8UrRZd6g0VHV0Firbvy3uLmZ2vRQW1lhirqY7t3Ck21xnu5BwiP9BHLq4s16tAR4061+2IehvJj6Z1PMk9JaiNjkDcheSP5cJ7qlx2/DSxH8mXFKjnz59M8gWF5ebjOqMBsZP2lLyb5JeirXxHuVgve84kkl8n+Z/abfZwyRpNJLeK3uskkufGgJGcr3eZpQiPE6P7TtV2hLPdudHyrHme5DG+Tb0B9O91bkS0Iee8eA7XZzTJb2o/ZlrMlHPrHUvybff8y3V+kO7znGIyye21bzMjJ/9Brl6zkzeT/EHKGvVvSf4tyaM0OMc5gA6rsq79e5J/InmNrpsSuSPHgQgHRPcfovPjNeA2BhXq/Gy3+7yVr/YI2ClAlxXrfD3JBxwAZZLLSO5sCwau405x1xRdTFU+8vEuKlJyirEvqXjLXWaDJ+Vq9KSL5liv4xVRmzfVzu4Xkvy0GxzFqDP3dNS4qwbkTSR/lNLxS/TcZpI3uvrLRrGu/iEK5C+RXOTqGK8ABnNdWiOtpqTYtOejds7qdrCrAL1MYTWbktxb4FijHrW4YSe558TerNzoqN7mcZvjV5HcNqr7Asc1XiZ5mGvfKW4AlUnO0POGknyK5GXu2uEuiO81Pe9bRoW67wGS8909W8hp8UG1cTNrm9p+q3uvuVG7R6u9JPlwytTyhCOUe91u8qPl7WL/PSdu1X0LM1VY9/3RNWdHlPWZFIr1bOx7vrMiYW61ywvSrGfMdvee4oCxe//N/X+ezv2Hfo/y2RX033a6p0LyYCcY7U/yRdf2phrClPXLd1JYc8HN/Qb0o+7+Jg3yaxzxTI7Yfp7k4hSu0yZV57p4AFiymRyAK5GkL26SOjIn5RbfwBZnf69l2jQ1a4M7N1gvS6l1eQDnI9kjEgC2EOs/AcDCEMJKPaPkFkVWAZiv+lc5VekwJJ4qcPf49eu8VD1W6deWOtcaKDXL3osARqovy/KuKQM4y/XPtG4xmNShZ1uKqBBCWAHgTrTmCNuX5Ahd43OAWnk/5ZwVe26tTip7XV71367/NwD4Oz27KaIA01ePQZJduIIkbZSVyRooW5nOrw1ASyGEsuplpPLQ6dhra3RZMUUTqbbka7v73YfEZ65du9fmunEeDwDu0c8SgAkA9naGkLisieYqb5ApWqdU6ZBcDJ7uf0Qd8gqSzP4BydaBk5yhxgNqvmfFqJ4A4Bvq9NiWnwshsMoafDGi0Ljd69qg8o0eLxqMebVvsa5b0ttAm3PCIrFEA2GmzhcckNYBQ93L2I45Rd9Jbt7MafBYWW2cwg2WAGCwjneh1WdsCIB5AqbgBslwtGYnbHLPsWzE80ieJUquWPoNZw2cmgJmwb2rySZFZ03zlkF7P/9eK/T8fNSvo5F4qz6heyrdDXQ1lkM14DUk2wIbWJ8mOTSEsEYN3uDAnk9ybAhhfQjBAN5M/w32Jka9/HDH1ueQnBlCKNqG3LrmWACLQgjPIUkAbx15GsmdQggb9CkD+Ivrk7Fuzv2t7isCuFDJ7rYS2y6R3JLkHUhcg8uOgxlAZ4jirZ5xru3DNQ1UHIgjXX+eQ3K63Jzz6tcmAAcDuDCEsEbvyu5iy6YqXewkwHu95clJmWdG0vdDJD+rjETjJFFbeYzkbrJ6LYz0xn8l+RHVe7BUrnLkdP8TbdkA6cgtJKfqnqlaPStKsn5doT7bKvvR8+5Zv1RdzToud+qaWft+JQdFM+oscP0zy63WUZL0VFnt3nJS9Vq9q7X5/JQg/tVRAp4rpV83dXsWJAfidXr5Iskno7Vr+2wiL804r8heuv6LbhBYWUPyyySPjzrsJt3z96IsC5ctRsaLm2XUOChq7+lVrFtPOJXIOnmZi948wemv61Luf8cNqFxkOGEUtD/TpcC0sJ/5uvdrGmT2zj7K5D6S/yNL3LhuX6Vz8+QEJXrz5djINmzU/SlHuS+6DrTrdnXJaO4muYOr70c6/wMZDfJOv6XLCvRjDZi16pAdq7RlrmzkFnJzthsIpsPeL99xf//pbsD5spTkHmmLDYrVelmAXuLCa8c469gXowxLlzlKPlnhwevl6HGlLdh0+1Ks67CPk7xDjZmrlalLqi0ikPyYQNsi6kC/ELJ3ZEAIsp0fGE0bOS12xAaT6Tbaq3S8tWWY7p+SYgM4OGVQ230zZMf/taxlZznqylUhiM18eK0bVDvYQo83JEVJbSfr3HTLvtSn19urdXi9v6MFkXw0D5LkGfHgqrUMmWLkCe1tcz3/RYM478APKUuudrzKsfUZ9bS1yx0P0hb5I+NHqj4ZORh86Br974PYKmnOBPrtdVDzWimHEKhRX6zlV26L+mgNuSmnvFOlSht98vfg6q60UdcHkrOrrbk0xwT3XnRGkrzq6bDDQYeBNm+Tdlxf6cjzatSzn2t/LvYQqaOuUnvfqSNxWDXeKx7MFQ3Ufdx7UYOi04EJ/co5T1aoMsntkWxW+jMkwXaHae7rrwFxpgvPATAGwI0A3gAwO8VGMXCKlueGRd4mgxvgvYY76XtTE04HfCRKoyZwyxLTpasvDZNVN3IQzHKkZCUrWalS/h9CTLaA4M0d4gAAAABJRU5ErkJggg==" alt="Кирасир">
+        <div class="brand-titles">
+          <span class="brand-name">ООО «Кирасир»</span>
+          <span class="brand-sub">Мебель и фасады · своё производство</span>
+        </div>
+      </div>
+      <span class="brand-badge">Минск</span>
+    </header>
+
+    <div class="prod-strip">
+      <span><strong>Партизанский пр-т, 168/11</strong> · Altendorf и Brandt</span>
+      <span class="num">Пн–Пт 09:00–18:00</span>
+    </div>
+
+    <nav class="tabs-wrap" aria-label="Роли в демо">
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab-btn" role="tab" id="tab-client" data-tab="client" aria-selected="true">
+          Клиент
+        </button>
+        <button type="button" class="tab-btn" role="tab" id="tab-staff" data-tab="staff" aria-selected="false">
+          Сотрудник <span class="tab-count num" id="staff-count">3</span>
+        </button>
+        <button type="button" class="tab-btn" role="tab" id="tab-owner" data-tab="owner" aria-selected="false">
+          Владелец
+        </button>
+      </div>
+    </nav>
+
+    <!-- ==================== CLIENT PANEL ==================== -->
+    <main id="panel-client" class="panel active" aria-labelledby="tab-client">
+      <div class="content-stack">
+        <section class="hero-card" id="hero-section">
+          <h1>Расчёт кухни или шкафа по вашим габаритам за минуту</h1>
+          <p>
+            Выберите изделие, размеры и материал фасада – сразу увидите вилку бюджета и свободное окно замера, даже когда цех и офис на Партизанском закрыты на выходные.
+          </p>
+          <div class="hero-tags">
+            <span class="hero-tag">Гарантия от 18 мес</span>
+            <span class="hero-tag">Бесплатный дизайн</span>
+            <span class="hero-tag">Раскрой Altendorf · ПВХ 1–2 мм Brandt</span>
+          </div>
+        </section>
+
+        <section class="section-box" id="product-section">
+          <h2>Что <span class="accent">рассчитываем</span></h2>
+          <div class="product-switch" id="product-switch">
+            <button type="button" class="prod-btn selected" data-product="kitchen">
+              <div class="prod-top">
+                <span class="prod-title">Кухня на заказ</span>
+                <svg class="prod-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="16" rx="2"/>
+                  <line x1="3" y1="11" x2="21" y2="11"/>
+                  <line x1="10" y1="4" x2="10" y2="20"/>
+                </svg>
+              </div>
+              <span class="prod-desc">Прямая, угловая, П-образная · Egger, Kronospan, Arpa, эмаль</span>
+            </button>
+            <button type="button" class="prod-btn" data-product="wardrobe">
+              <div class="prod-top">
+                <span class="prod-title">Шкаф-купе / LOFT</span>
+                <svg class="prod-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="4" y="3" width="16" height="18" rx="2"/>
+                  <line x1="12" y1="3" x2="12" y2="21"/>
+                  <line x1="9.5" y1="11" x2="9.5" y2="13"/>
+                  <line x1="14.5" y1="11" x2="14.5" y2="13"/>
+                </svg>
+              </div>
+              <span class="prod-desc">Встроенный в нишу, корпусный, гардеробная или металлокаркас</span>
+            </button>
+          </div>
+        </section>
+
+        <section class="section-box" id="layout-section">
+          <h2 id="config-heading">Планировка <span class="accent">и габариты</span></h2>
+          <div class="config-grid" id="config-grid"></div>
+
+          <div class="sub-field">
+            <div class="dim-row">
+              <span class="dim-val num" id="size-display">3,2 м</span>
+              <span class="dim-hint" id="size-hint">общая длина по стенам</span>
+            </div>
+            <input type="range" id="size-slider" min="1.8" max="5.4" step="0.2" value="3.2" aria-label="Размер изделия в метрах">
+            <div class="pill-row" id="size-presets"></div>
+          </div>
+
+          <div class="sub-field">
+            <div class="sub-label" id="extra-label">Верхние шкафы</div>
+            <div class="pill-row" id="extra-row"></div>
+          </div>
+        </section>
+
+        <section class="section-box" id="materials-section">
+          <h2>Фасад <span class="accent" id="mat-tag">кухни</span></h2>
+          <div class="facade-list" id="facade-list"></div>
+
+          <div class="sub-field">
+            <div class="sub-label" id="opt1-label">Столешница</div>
+            <div class="pill-row" id="opt1-row"></div>
+          </div>
+
+          <div class="sub-field">
+            <div class="sub-label">Формат исполнения (цех Кирасир)</div>
+            <div class="pill-row" id="exec-row">
+              <button type="button" class="pill selected" data-exec="turnkey">Под ключ с доставкой и монтажом</button>
+              <button type="button" class="pill" data-exec="cutkit">Комплект деталей (распил + ПВХ + присадка)</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="estimate-card" id="estimate-section">
+          <div class="estimate-label">Предварительная вилка бюджета</div>
+          <div class="estimate-price num" id="price-range">4 250 – 4 750 BYN</div>
+          <div class="estimate-spec" id="price-summary"></div>
+
+          <div class="perks-grid">
+            <div class="perk-box">
+              <span class="perk-k">Дизайн-проект</span>
+              <span class="perk-v">Включён в заказ</span>
+            </div>
+            <div class="perk-box">
+              <span class="perk-k">Гарантия фабрики</span>
+              <span class="perk-v">от 18 месяцев</span>
+            </div>
+            <div class="perk-box">
+              <span class="perk-k">Срок производства</span>
+              <span class="perk-v" id="term-val">3–4 недели</span>
+            </div>
+            <div class="perk-box">
+              <span class="perk-k">Точность раскроя</span>
+              <span class="perk-v">Altendorf + Brandt</span>
+            </div>
+          </div>
+
+          <div class="estimate-note">
+            Демо-тариф на основе открытых ориентиров Кирасир (пример): при запуске подключается ваша актуальная матрица декоров, фурнитуры и работ цеха.
+          </div>
+        </section>
+
+        <section class="section-box" id="booking-section">
+          <h2>Записаться <span class="accent">на замер или точный просчёт</span></h2>
+          <p class="form-lead">
+            Менеджер получит готовые размеры, выбранный фасад и комплектацию – без повторного опроса по телефону.
+          </p>
+
+          <div class="sub-label">Как удобнее продолжить</div>
+          <div class="pill-row" id="visit-row">
+            <button type="button" class="pill selected" data-visit="Выезд замерщика по Минску">Выезд на замер (Минск)</button>
+            <button type="button" class="pill" data-visit="Офис на Партизанском пр-те, 168/11">Офис на Партизанском, 168/11</button>
+            <button type="button" class="pill" data-visit="Просчёт по готовому эскизу онлайн">Онлайн по эскизу</button>
+          </div>
+
+          <div class="sub-field">
+            <div class="sub-label">Удобное окно связи (пн–пт 09:00–18:00)</div>
+            <div class="pill-row" id="slot-row">
+              <button type="button" class="pill selected" data-slot="Ближайший будний, 09:00–12:00">09:00–12:00</button>
+              <button type="button" class="pill" data-slot="Ближайший будний, 12:00–15:00">12:00–15:00</button>
+              <button type="button" class="pill" data-slot="Ближайший будний, 15:00–18:00">15:00–18:00</button>
+            </div>
+          </div>
+
+          <div class="input-row">
+            <div>
+              <label for="client-name">Ваше имя (тест)</label>
+              <input class="kr-input" id="client-name" type="text" placeholder="Алексей">
+            </div>
+            <div>
+              <label for="client-phone">Телефон (не отправляется)</label>
+              <input class="kr-input num" id="client-phone" type="tel" placeholder="+375 (29) 000-00-00">
+            </div>
+          </div>
+
+          <button type="button" class="kr-cta-btn" id="submit-lead">
+            Передать расчёт менеджеру Кирасир
+          </button>
+
+          <div class="confirm-box" id="confirm-box" role="status" aria-live="polite">
+            <div class="confirm-title">Карточка передана в отдел продаж</div>
+            <div style="font-size:12.5px;color:var(--charcoal);line-height:1.42;" id="confirm-text"></div>
+            <button type="button" class="kr-sec-btn" id="goto-staff-btn">
+              Открыть карточку во вкладке «Сотрудник»
+            </button>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- ==================== STAFF PANEL ==================== -->
+    <section id="panel-staff" class="panel" aria-labelledby="tab-staff">
+      <div class="content-stack">
+        <div class="section-box">
+          <h2>Карточки заявок <span class="accent">менеджеру в Telegram</span></h2>
+          <p style="margin:0;font-size:12.8px;color:var(--text-sec);line-height:1.44;">
+            Вместо пустой строки «Имя + телефон» из формы сайта к 09:00 понедельника у технолога и менеджера уже есть тип мебели, метраж, фасад, формат сборки и окно замера.
+          </p>
+        </div>
+
+        <div id="staff-leads" style="display:flex;flex-direction:column;gap:11px;"></div>
+
+        <button type="button" class="kr-sec-btn" id="goto-owner-btn">
+          Перейти в сводку руководителя
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== OWNER PANEL ==================== -->
+    <section id="panel-owner" class="panel" aria-labelledby="tab-owner">
+      <div class="content-stack" style="padding-bottom:10px;">
+        <div class="section-box" id="owner-kpi-section">
+          <h2>Сводка заявок <span class="accent">за 7 дней</span> (пример)</h2>
+          <p style="margin:0;font-size:12.8px;color:var(--text-sec);line-height:1.44;">
+            Все просчёты с сайта kirasir.by и из Instagram @kirasir.by, включая субботу, воскресенье и вечер после 18:00, когда офис на Партизанском пр-те, 168/11 закрыт.
+          </p>
+
+          <div class="kpi-grid">
+            <div class="kpi-tile">
+              <div class="kpi-num num">22</div>
+              <div class="kpi-caption">Расчёта кухонь и шкафов за неделю (пример)</div>
+            </div>
+            <div class="kpi-tile">
+              <div class="kpi-num num">8</div>
+              <div class="kpi-caption">Обращений в сб–вс и после 18:00 (пример)</div>
+            </div>
+            <div class="kpi-tile">
+              <div class="kpi-num num">10</div>
+              <div class="kpi-caption">Записей на замер и встречу в офисе (пример)</div>
+            </div>
+            <div class="kpi-tile">
+              <div class="kpi-num num">0</div>
+              <div class="kpi-caption">Заявок без ответа дольше 30 мин в смену (пример)</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-box" id="owner-bars-section">
+          <h2>Спрос по материалам и позициям (пример)</h2>
+          <div class="bars-stack">
+            <div>
+              <div class="bar-head">
+                <span>Кухни · пластик Arpa / Abet и столешница Egger</span>
+                <span class="num" style="color:var(--brass-deep);">9 расчётов</span>
+              </div>
+              <div class="bar-bg"><div class="bar-fg" style="width:82%;"></div></div>
+            </div>
+            <div>
+              <div class="bar-head">
+                <span>Шкафы-купе в нишу · ЛДСП Kronospan + зеркало</span>
+                <span class="num" style="color:var(--brass-deep);">6 расчётов</span>
+              </div>
+              <div class="bar-bg"><div class="bar-fg" style="width:58%;"></div></div>
+            </div>
+            <div>
+              <div class="bar-head">
+                <span>Кухни · крашеный МДФ с фрезеровкой цеха</span>
+                <span class="num" style="color:var(--brass-deep);">4 расчёта</span>
+              </div>
+              <div class="bar-bg"><div class="bar-fg" style="width:40%;"></div></div>
+            </div>
+            <div>
+              <div class="bar-head">
+                <span>Мебель LOFT на металлокаркасе / комплект с присадкой</span>
+                <span class="num" style="color:var(--brass-deep);">3 расчёта</span>
+              </div>
+              <div class="bar-bg"><div class="bar-fg" style="width:30%;"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="alert-card" id="owner-alert-section">
+          <h2>Утренний контроль к 09:00 понедельника (пример)</h2>
+          <div style="font-size:12.6px;color:var(--charcoal);line-height:1.45;">
+            За выходные пришло <strong>3 готовых расчёта</strong> (2 угловые кухни и встроенный шкаф-купе) с выбранными окнами замера по Минску. Если до 09:30 менеджер не перевёл заявку в статус «В расчёте» или «Замер назначен», руководителю приходит уведомление в Telegram.
+          </div>
+        </div>
+
+        <div class="section-box" id="section-cases">
+          <h2>Так уже <span class="accent">сделали</span></h2>
+
+          <div class="case-row">
+            <div class="case-title">Williams-Sonoma · США</div>
+            <p class="case-body">
+              Онлайн-подбор мебели по параметрам помещения на сайте с записью к дизайнеру: покупатели, прошедшие интерактивный подбор, совершают покупку в 3 раза чаще, а более 70% типовых диалогов решаются без передачи менеджеру.
+            </p>
+          </div>
+
+          <div class="case-row">
+            <div class="case-title">«Потолки Самара» · Россия</div>
+            <p class="case-body">
+              Круглосуточный сбор размеров помещения и параметров заказа с расчётом ориентира цены и записью на замер в CRM и Telegram: система назначает 600 замеров в месяц, значительную часть – в вечерние и ночные часы.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <footer class="kr-footer" id="section-contact">
+        <h2>Так может работать у вас</h2>
+        <p>
+          Подключаем расчёт к сайту kirasir.by, Instagram @kirasir.by и рабочему Telegram отдела продаж – под ваши декоры Egger, Kronospan, BYSPAN, Arpa, Abet и расценки цеха. Внедрение – 2–4 недели, дальше сопровождение.
+        </p>
+
+        <div class="footer-btns">
+          <a class="footer-btn primary" id="link-tg" href="https://t.me/blagov369" target="_blank" rel="noopener">Telegram @blagov369</a>
+          <a class="footer-btn num" id="link-tel" href="tel:+375298611029">+375 29 861-10-29</a>
+        </div>
+
+        <div class="footer-legal">
+          Роман Благов · Брест.<br>
+          Открытые данные: kirasir.by, 2ГИС, Яндекс Карты (ООО «Кирасир», УНП 691328166). Введённые в форму контакты никуда не отправляются.
+        </div>
+      </footer>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      const CATALOG = {
+        kitchen: {
+          tag: 'кухни',
+          heading: 'Планировка <span class="accent">и длина кухни</span>',
+          sizeHint: 'общая длина по стенам',
+          min: 1.8,
+          max: 5.4,
+          step: 0.2,
+          defaultSize: 3.2,
+          presets: [2.2, 2.8, 3.2, 4.0],
+          basePerMeter: 1180,
+          minFloor: 2400,
+          term: '3–4 недели',
+          configs: [
+            {
+              id: 'corner',
+              name: 'Угловая',
+              note: 'Г-образная рабочая зона под коммуникации',
+              factor: 1.08,
+              svg: '<svg class="plan-svg" viewBox="0 0 36 24"><path d="M5 5 H30 A2 2 0 0 1 32 7 V11 A2 2 0 0 1 30 13 H13 V19 A2 2 0 0 1 11 21 H5 A2 2 0 0 1 3 19 V7 A2 2 0 0 1 5 5 Z"/></svg>'
+            },
+            {
+              id: 'linear',
+              name: 'Прямая',
+              note: 'Вдоль одной стены, точная встройка техники',
+              factor: 1.0,
+              svg: '<svg class="plan-svg" viewBox="0 0 36 24"><rect x="3" y="7" width="30" height="9" rx="2"/></svg>'
+            },
+            {
+              id: 'ushape',
+              name: 'П-образная',
+              note: 'Три стороны или зона у окна',
+              factor: 1.16,
+              svg: '<svg class="plan-svg" viewBox="0 0 36 24"><path d="M4 5 H32 V20 H25 V11 H11 V20 H4 Z"/></svg>'
+            },
+            {
+              id: 'tall',
+              name: 'С пеналами',
+              note: 'Колонны под духовой шкаф, СВЧ и хранение',
+              factor: 1.12,
+              svg: '<svg class="plan-svg" viewBox="0 0 36 24"><rect x="3" y="5" width="7" height="14" rx="1.5"/><rect x="12" y="8" width="21" height="11" rx="1.5"/></svg>'
+            }
+          ],
+          defaultConfig: 'corner',
+          extraLabel: 'Верхние кухонные шкафы',
+          extras: [
+            { id: 'swing', name: 'Распашные стандарт', factor: 1.0 },
+            { id: 'lift', name: 'Горизонтальные на подъёмниках', factor: 1.09 },
+            { id: 'ceiling', name: 'В потолок с антресолями', factor: 1.16 }
+          ],
+          defaultExtra: 'swing',
+          facades: [
+            {
+              id: 'ldsp-egger',
+              name: 'ЛДСП Egger / Kronospan / BYSPAN',
+              sub: 'Текстуры дерева и камня в регистр · кромка ПВХ 1–2 мм Brandt',
+              swatch: 'linear-gradient(135deg, #d7c7b2 0%, #9b8467 100%)',
+              tier: 'база',
+              factor: 1.0
+            },
+            {
+              id: 'plastic-arpa',
+              name: 'Пластиковые фасады Arpa / Abet (Италия)',
+              sub: 'Стойкий HPL-пластик (мат или глянец), защита от влаги и ударов',
+              swatch: 'linear-gradient(135deg, #ece8e1 0%, #bfb8ac 100%)',
+              tier: 'хит',
+              factor: 1.18
+            },
+            {
+              id: 'enamel-mdf',
+              name: 'Крашеный МДФ собственного цеха',
+              sub: 'Любой оттенок палитры, гладкий или с фрезеровкой ЧПУ',
+              swatch: 'linear-gradient(135deg, #f4f3ef 0%, #c8c4bc 100%)',
+              tier: '+28%',
+              factor: 1.28
+            },
+            {
+              id: 'veneer-wood',
+              name: 'Шпонированный МДФ / массив (ясень, дуб)',
+              sub: 'Натуральный шпон или массив дерева с брашированием',
+              swatch: 'linear-gradient(135deg, #b68c5a 0%, #73512d 100%)',
+              tier: '+42%',
+              factor: 1.42
+            }
+          ],
+          defaultFacade: 'plastic-arpa',
+          opt1Label: 'Столешница',
+          opt1: [
+            { id: 'top-krono', name: 'Постформинг Kronospan', add: 0 },
+            { id: 'top-egger', name: 'Столешница Egger 38 мм', add: 220 },
+            { id: 'top-splice', name: 'Сращенная плита 36 мм + стеновая', add: 360 }
+          ],
+          defaultOpt1: 'top-egger'
+        },
+        wardrobe: {
+          tag: 'шкафа',
+          heading: 'Конструкция <span class="accent">и ширина шкафа</span>',
+          sizeHint: 'ширина по стене или нише',
+          min: 1.2,
+          max: 4.2,
+          step: 0.2,
+          defaultSize: 2.4,
+          presets: [1.6, 2.0, 2.4, 3.2],
+          basePerMeter: 740,
+          minFloor: 1150,
+          term: '2–3 недели',
+          configs: [
+            {
+              id: 'builtin',
+              name: 'Встроенный в нишу',
+              note: 'Раздвижные двери-купе без потери площади',
+              factor: 1.0,
+              svg: '<svg class="plan-svg" viewBox="0 0 36 24"><rect x="4" y="4" width="28" height="16" rx="1.5"/><line x1="18" y1="4" x2="18" y2="20"/></svg>'
+            },
+            {
+              id: 'freestand',
+              name: 'Корпусный шкаф',
+              note: 'Полный корпус ЛДСП 18 мм с боковинами и крышей',
+              factor: 1.1,
+              svg: '<svg class="plan-svg" viewBox="0 0 36 24"><rect x="5" y="3" width="26" height="18" rx="2"/><line x1="14" y1="3" x2="14" y2="21"/><line x1="22" y1="3" x2="22" y2="21"/></svg>'
+            },
+            {
+              id: 'walkin',
+              name: 'Гардеробная зона',
+              note: 'Секции, выдвижные ящики и штанги под потолок',
+              factor: 1.16,
+              svg: '<svg class="plan-svg" viewBox="0 0 36 24"><path d="M4 4 H32 V20 H26 V9 H10 V20 H4 Z"/></svg>'
+            },
+            {
+              id: 'loft',
+              name: 'Шкаф-стеллаж LOFT',
+              note: 'Сварной металлокаркас цеха + полки ДСП / фанера',
+              factor: 0.96,
+              svg: '<svg class="plan-svg" viewBox="0 0 36 24"><rect x="5" y="4" width="26" height="16"/><line x1="5" y1="10" x2="31" y2="10"/><line x1="5" y1="15" x2="31" y2="15"/></svg>'
+            }
+          ],
+          defaultConfig: 'builtin',
+          extraLabel: 'Высота и внутреннее наполнение',
+          extras: [
+            { id: 'h250', name: 'До 2,5 м · полки и штанги', factor: 1.0 },
+            { id: 'h275', name: 'В потолок 2,7+ м + блок ящиков', factor: 1.14 }
+          ],
+          defaultExtra: 'h250',
+          facades: [
+            {
+              id: 'dsp-alu',
+              name: 'ЛДСП Egger / Kronospan в алюминиевом профиле',
+              sub: 'Плавный роликовый ход, древесные и однотонные декоры',
+              swatch: 'linear-gradient(135deg, #d8cab6 0%, #9b886e 100%)',
+              tier: 'база',
+              factor: 1.0
+            },
+            {
+              id: 'mirror-glass',
+              name: 'Зеркало в пол / стекло с пескоструем',
+              sub: 'Визуально расширяет прихожую или спальню, комбинированные вставки',
+              swatch: 'linear-gradient(135deg, #e5edf2 0%, #aebdca 100%)',
+              tier: 'хит',
+              factor: 1.14
+            },
+            {
+              id: 'mdf-enamel-w',
+              name: 'Крашеный МДФ / пластик Arpa',
+              sub: 'Распашные или раздвижные фасады с фрезеровкой цеха',
+              swatch: 'linear-gradient(135deg, #f2efe9 0%, #c6bfb3 100%)',
+              tier: '+24%',
+              factor: 1.24
+            },
+            {
+              id: 'plywood-loft',
+              name: 'Фанера / сращенный ДСП + сварной металл LOFT',
+              sub: 'Для дома, офиса или торгового зала (своя сварка каркасов)',
+              swatch: 'linear-gradient(135deg, #cfa774 0%, #383838 100%)',
+              tier: 'LOFT',
+              factor: 1.08
+            }
+          ],
+          defaultFacade: 'mirror-glass',
+          opt1Label: 'Дополнительное оснащение',
+          opt1: [
+            { id: 'w-std', name: 'Базовые секции + доводчики', add: 0 },
+            { id: 'w-drawers', name: '4 ящика полного выдвижения + пантограф', add: 210 },
+            { id: 'w-led', name: 'Ящики + встроенная LED-подсветка', add: 340 }
+          ],
+          defaultOpt1: 'w-std'
+        }
+      };
+
+      const state = {
+        product: 'kitchen',
+        config: 'corner',
+        size: 3.2,
+        extra: 'swing',
+        facade: 'plastic-arpa',
+        opt1: 'top-egger',
+        exec: 'turnkey',
+        visit: 'Выезд замерщика по Минску',
+        slot: 'Ближайший будний, 09:00–12:00'
+      };
+
+      const leads = [
+        {
+          id: 'lead-1',
+          fresh: false,
+          badge: 'Вс, 19:42',
+          name: 'Сергей (пример)',
+          phone: '+375 (29) •••-41-18',
+          item: 'Кухня · Угловая · 3,4 м · верх в потолок',
+          material: 'Пластик Arpa (матовый) + столешница Egger 38 мм',
+          exec: 'Под ключ с доставкой и монтажом Кирасир',
+          price: '4 950 – 5 450 BYN',
+          visit: 'Выезд замерщика по Минску · 09:00–12:00',
+          status: 'Новая'
+        },
+        {
+          id: 'lead-2',
+          fresh: false,
+          badge: 'Сб, 15:18',
+          name: 'Ольга (пример)',
+          phone: '+375 (29) •••-83-04',
+          item: 'Шкаф-купе · Встроенный в нишу · 2,6 м · в потолок 2,7+ м',
+          material: 'Зеркало в пол + ЛДСП Kronospan в алюминиевом профиле',
+          exec: 'Под ключ с доставкой и монтажом Кирасир',
+          price: '2 300 – 2 650 BYN',
+          visit: 'Офис на Партизанском пр-те, 168/11 · 12:00–15:00',
+          status: 'Замер назначен'
+        },
+        {
+          id: 'lead-3',
+          fresh: false,
+          badge: 'Пт, 17:35',
+          name: 'Игорь (пример)',
+          phone: '+375 (44) •••-29-60',
+          item: 'Кухня · Прямая · 2,6 м · распашные стандарт',
+          material: 'ЛДСП Egger + постформинг Kronospan',
+          exec: 'Комплект деталей (распил Altendorf + ПВХ + присадка)',
+          price: '2 450 – 2 850 BYN',
+          visit: 'Просчёт по готовому эскизу онлайн · 15:00–18:00',
+          status: 'В расчёте'
+        }
+      ];
+
+      function fmtNum(n) {
+        return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+      }
+
+      function findItem(arr, id) {
+        return arr.find(x => x.id === id) || arr[0];
+      }
+
+      function track(ev) {
+        if (location.protocol === 'file:' || new URLSearchParams(location.search).has('screen')) return;
+        try {
+          const m = location.pathname.match(/\/(x-[0-9a-f]{8})(?:\/|$)/);
+          const slug = 'kirasir-' + (m ? m[1].replace('-', '') : 'demo');
+          new Image().src = 'https://alfred.tailcfc6c9.ts.net/d/p.gif?d=' + encodeURIComponent(slug) + '&e=' + encodeURIComponent(ev) + '&_=' + Date.now();
+        } catch (_) {}
+      }
+
+      function computeEstimate() {
+        const cat = CATALOG[state.product];
+        const cfg = findItem(cat.configs, state.config);
+        const ext = findItem(cat.extras, state.extra);
+        const fac = findItem(cat.facades, state.facade);
+        const o1 = findItem(cat.opt1, state.opt1);
+
+        const execFactor = state.exec === 'cutkit' ? 0.80 : 1.0;
+        const raw = (state.size * cat.basePerMeter * cfg.factor * ext.factor * fac.factor + o1.add) * execFactor;
+
+        const floor = state.exec === 'cutkit' ? Math.round(cat.minFloor * 0.78) : cat.minFloor;
+        const low = Math.max(floor, Math.round((raw * 0.94) / 50) * 50);
+        const high = Math.max(low + 350, Math.round((raw * 1.06) / 50) * 50);
+
+        return {
+          low,
+          high,
+          text: `${fmtNum(low)} – ${fmtNum(high)} BYN`,
+          cat,
+          cfg,
+          ext,
+          fac,
+          o1
+        };
+      }
+
+      function updateEstimateUI() {
+        const est = computeEstimate();
+        const sizeLabel = state.size.toFixed(1).replace('.', ',') + ' м';
+        document.getElementById('size-display').textContent = sizeLabel;
+
+        const execLabel = state.exec === 'turnkey'
+          ? 'под ключ с доставкой и монтажом'
+          : 'комплект деталей с распилом, кромкой ПВХ 1–2 мм и присадкой';
+
+        const kindWord = state.product === 'kitchen' ? 'Кухня' : 'Шкаф';
+        document.getElementById('price-range').textContent = est.text;
+        document.getElementById('price-summary').textContent =
+          `${kindWord}: ${est.cfg.name.toLowerCase()} ${sizeLabel} · ${est.fac.name} · ${est.o1.name} (${execLabel}).`;
+        document.getElementById('term-val').textContent =
+          state.exec === 'cutkit' ? '5–10 раб. дней' : est.cat.term;
+      }
+
+      function renderControls() {
+        const cat = CATALOG[state.product];
+        document.getElementById('config-heading').innerHTML = cat.heading;
+        document.getElementById('size-hint').textContent = cat.sizeHint;
+        document.getElementById('mat-tag').textContent = cat.tag;
+        document.getElementById('extra-label').textContent = cat.extraLabel;
+        document.getElementById('opt1-label').textContent = cat.opt1Label;
+
+        const slider = document.getElementById('size-slider');
+        slider.min = cat.min;
+        slider.max = cat.max;
+        slider.step = cat.step;
+        slider.value = state.size;
+
+        // Config tiles
+        const cfgGrid = document.getElementById('config-grid');
+        cfgGrid.innerHTML = cat.configs.map(c => `
+          <button type="button" class="config-tile ${c.id === state.config ? 'selected' : ''}" data-config="${c.id}">
+            <div class="config-top">
+              <span class="config-title">${c.name}</span>
+              ${c.svg}
+            </div>
+            <span class="config-note">${c.note}</span>
+          </button>
+        `).join('');
+        cfgGrid.querySelectorAll('.config-tile').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.config = btn.dataset.config;
+            renderControls();
+          });
+        });
+
+        // Size presets
+        const presetRow = document.getElementById('size-presets');
+        presetRow.innerHTML = cat.presets.map(len => {
+          const active = Math.abs(len - state.size) < 0.05 ? 'selected' : '';
+          return `<button type="button" class="pill num ${active}" data-len="${len}">${len.toFixed(1).replace('.', ',')} м</button>`;
+        }).join('');
+        presetRow.querySelectorAll('.pill').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.size = parseFloat(btn.dataset.len);
+            slider.value = state.size;
+            renderControls();
+          });
+        });
+
+        // Extras
+        const extraRow = document.getElementById('extra-row');
+        extraRow.innerHTML = cat.extras.map(ex => `
+          <button type="button" class="pill ${ex.id === state.extra ? 'selected' : ''}" data-extra="${ex.id}">${ex.name}</button>
+        `).join('');
+        extraRow.querySelectorAll('.pill').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.extra = btn.dataset.extra;
+            renderControls();
+          });
+        });
+
+        // Facades
+        const facList = document.getElementById('facade-list');
+        facList.innerHTML = cat.facades.map(f => `
+          <button type="button" class="facade-item ${f.id === state.facade ? 'selected' : ''}" data-facade="${f.id}">
+            <span class="swatch-box" style="background:${f.swatch};"></span>
+            <span>
+              <span class="facade-title" style="display:block;">${f.name}</span>
+              <span class="facade-sub" style="display:block;">${f.sub}</span>
+            </span>
+            <span class="facade-tier num">${f.tier}</span>
+          </button>
+        `).join('');
+        facList.querySelectorAll('.facade-item').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.facade = btn.dataset.facade;
+            renderControls();
+          });
+        });
+
+        // Opt1
+        const opt1Row = document.getElementById('opt1-row');
+        opt1Row.innerHTML = cat.opt1.map(o => `
+          <button type="button" class="pill ${o.id === state.opt1 ? 'selected' : ''}" data-opt1="${o.id}">${o.name}</button>
+        `).join('');
+        opt1Row.querySelectorAll('.pill').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.opt1 = btn.dataset.opt1;
+            renderControls();
+          });
+        });
+
+        updateEstimateUI();
+      }
+
+      function renderStaff() {
+        document.getElementById('staff-count').textContent = String(leads.length);
+        const box = document.getElementById('staff-leads');
+        const statuses = ['Новая', 'В расчёте', 'Замер назначен'];
+
+        box.innerHTML = leads.map(lead => {
+          const badgeCls = lead.status === 'Новая' ? 'new' : (lead.status === 'Замер назначен' ? 'ok' : '');
+          return `
+            <article class="lead-card ${lead.fresh ? 'fresh' : ''}">
+              <div class="lead-head">
+                <div>
+                  <div class="lead-name">${lead.name}</div>
+                  <div class="lead-sub num">${lead.phone} · ${lead.badge}</div>
+                </div>
+                <span class="status-badge ${badgeCls}">${lead.status}</span>
+              </div>
+
+              <div class="lead-kv">
+                <span class="lead-k">Изделие</span>
+                <span class="lead-v">${lead.item}</span>
+                <span class="lead-k">Материалы</span>
+                <span class="lead-v">${lead.material}</span>
+                <span class="lead-k">Исполнение</span>
+                <span class="lead-v">${lead.exec}</span>
+                <span class="lead-k">Вилка цены</span>
+                <span class="lead-v num">${lead.price}</span>
+                <span class="lead-k">Замер / связь</span>
+                <span class="lead-v">${lead.visit}</span>
+              </div>
+
+              <div class="lead-actions" data-lead-id="${lead.id}">
+                ${statuses.map(st => `
+                  <button type="button" class="act-btn ${lead.status === st ? 'active' : ''}" data-status="${st}">${st}</button>
+                `).join('')}
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        box.querySelectorAll('.lead-actions .act-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.parentElement.dataset.leadId;
+            const item = leads.find(l => l.id === id);
+            if (item) {
+              item.status = btn.dataset.status;
+              renderStaff();
+            }
+          });
+        });
+      }
+
+      function switchTab(tabName) {
+        document.querySelectorAll('.tab-btn').forEach(b => {
+          b.setAttribute('aria-selected', b.dataset.tab === tabName ? 'true' : 'false');
+        });
+        document.querySelectorAll('.panel').forEach(p => {
+          p.classList.toggle('active', p.id === 'panel-' + tabName);
+        });
+        window.scrollTo({ top: 0, behavior: 'instant' });
+        if (tabName === 'staff') track('tab_staff');
+        if (tabName === 'owner') track('tab_owner');
+      }
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      document.querySelectorAll('#product-switch .prod-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const next = btn.dataset.product;
+          if (next === state.product) return;
+          document.querySelectorAll('#product-switch .prod-btn').forEach(b => b.classList.remove('selected'));
+          btn.classList.add('selected');
+          state.product = next;
+          const cat = CATALOG[next];
+          state.config = cat.defaultConfig;
+          state.size = cat.defaultSize;
+          state.extra = cat.defaultExtra;
+          state.facade = cat.defaultFacade;
+          state.opt1 = cat.defaultOpt1;
+          renderControls();
+        });
+      });
+
+      document.getElementById('size-slider').addEventListener('input', e => {
+        state.size = parseFloat(e.target.value);
+        document.querySelectorAll('#size-presets .pill').forEach(p => {
+          p.classList.toggle('selected', Math.abs(parseFloat(p.dataset.len) - state.size) < 0.05);
+        });
+        updateEstimateUI();
+      });
+
+      function bindPillRow(rowId, key, attr) {
+        document.querySelectorAll(`#${rowId} .pill`).forEach(btn => {
+          btn.addEventListener('click', () => {
+            document.querySelectorAll(`#${rowId} .pill`).forEach(b => b.classList.remove('selected'));
+            btn.classList.add('selected');
+            state[key] = btn.dataset[attr];
+            updateEstimateUI();
+          });
+        });
+      }
+
+      bindPillRow('exec-row', 'exec', 'exec');
+      bindPillRow('visit-row', 'visit', 'visit');
+      bindPillRow('slot-row', 'slot', 'slot');
+
+      document.getElementById('submit-lead').addEventListener('click', () => {
+        const est = computeEstimate();
+        const nameRaw = document.getElementById('client-name').value.trim();
+        const phoneRaw = document.getElementById('client-phone').value.trim();
+
+        const name = nameRaw || 'Покупатель (пример)';
+        const phone = phoneRaw || '+375 (29) •••-93-00';
+        const sizeStr = state.size.toFixed(1).replace('.', ',') + ' м';
+        const kindLabel = state.product === 'kitchen' ? 'Кухня' : 'Шкаф-купе';
+        const execLabel = state.exec === 'turnkey'
+          ? 'Под ключ с доставкой и монтажом Кирасир'
+          : 'Комплект деталей (распил Altendorf + ПВХ + присадка)';
+
+        leads.unshift({
+          id: 'lead-user-' + Date.now(),
+          fresh: true,
+          badge: 'Только что · ваш тест',
+          name,
+          phone,
+          item: `${kindLabel} · ${est.cfg.name} · ${sizeStr} · ${est.ext.name}`,
+          material: `${est.fac.name} + ${est.o1.name}`,
+          exec: execLabel,
+          price: est.text,
+          visit: `${state.visit} · ${state.slot}`,
+          status: 'Новая'
+        });
+
+        renderStaff();
+        document.getElementById('confirm-text').textContent =
+          `${name}: расчёт (${kindLabel.toLowerCase()}, ${est.text}) и окно «${state.visit}, ${state.slot}» добавлены менеджеру во вкладку «Сотрудник».`;
+        document.getElementById('confirm-box').classList.add('show');
+        track('calc_submit');
+      });
+
+      document.getElementById('goto-staff-btn').addEventListener('click', () => switchTab('staff'));
+      document.getElementById('goto-owner-btn').addEventListener('click', () => switchTab('owner'));
+      document.getElementById('link-tg').addEventListener('click', () => track('contact_tg'));
+      document.getElementById('link-tel').addEventListener('click', () => track('contact_tel'));
+
+      const params = new URLSearchParams(window.location.search);
+      const screen = params.get('screen');
+      renderControls();
+      renderStaff();
+
+      if (screen === '2' || screen === 'wardrobe') {
+        const wBtn = document.querySelector('#product-switch .prod-btn[data-product="wardrobe"]');
+        if (wBtn) wBtn.click();
+      } else if (screen === '3' || screen === 'estimate') {
+        ['hero-section', 'product-section', 'layout-section'].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.style.display = 'none';
+        });
+      } else if (screen === '4' || screen === 'staff') {
+        switchTab('staff');
+      } else if (screen === '5' || screen === 'owner') {
+        switchTab('owner');
+      } else if (screen === '6' || screen === 'owner-cases') {
+        switchTab('owner');
+        ['owner-kpi-section', 'owner-bars-section', 'owner-alert-section'].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.style.display = 'none';
+        });
+      }
+
+      track('open');
+    })();
+  </script>
+</body>
+</html>
