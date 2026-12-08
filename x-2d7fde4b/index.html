@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex,nofollow">
   <meta name="demo-screens" content="6">
-  <title>Кирасир (ООО «Кирасир») – Расчёт кухни и шкафа по габаритам (демо-концепт)</title>
+  <title>Кирасир (ООО «Кирасир») – Модульный расчёт и разбор дизайн-проекта (демо-концепт)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Roboto+Condensed:wght@600;700&display=swap" rel="stylesheet">
@@ -29,7 +29,6 @@
       --text-muted: #7a756d;
       --border: #e5dfd4;
       --border-strong: #cfc5b4;
-      --green: #2b6cb0;
       --ok: #256f46;
       --ok-bg: #eaf5ef;
       --ok-border: #bcdcc9;
@@ -92,7 +91,6 @@
       }
     }
 
-    /* Concept notice */
     .disclaimer {
       background: #191919;
       color: #c9c3b8;
@@ -103,7 +101,6 @@
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
 
-    /* Native kirasir.by brass header (#a68e65) + knight logo + charcoal production bar */
     .brand-header {
       background: var(--brass);
       color: #ffffff;
@@ -146,7 +143,7 @@
 
     .brand-sub {
       font-size: 11.5px;
-      color: rgba(255, 255, 255, 0.9);
+      color: rgba(255, 255, 255, 0.92);
       line-height: 1.28;
     }
 
@@ -183,7 +180,6 @@
       flex-shrink: 0;
     }
 
-    /* Sticky 3-role switcher */
     .tabs-wrap {
       position: sticky;
       top: 0;
@@ -257,36 +253,32 @@
       gap: 13px;
     }
 
-    /* Hero block */
     .hero-card {
       background: var(--graphite);
       color: #ffffff;
       border-radius: var(--radius-card);
       padding: 16px;
-      position: relative;
-      overflow: hidden;
       border-left: 4px solid var(--brass);
     }
 
     .hero-card h1 {
       margin: 0 0 6px;
       font-family: var(--font-cond);
-      font-size: 21px;
+      font-size: 20.5px;
       line-height: 1.18;
       font-weight: 700;
-      letter-spacing: 0.01em;
       color: #ffffff;
     }
 
     .hero-card p {
       margin: 0;
-      font-size: 12.8px;
-      line-height: 1.45;
+      font-size: 12.6px;
+      line-height: 1.44;
       color: #d8d2c7;
     }
 
     .hero-tags {
-      margin-top: 11px;
+      margin-top: 10px;
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
@@ -302,7 +294,46 @@
       color: #f3eadb;
     }
 
-    /* White section cards */
+    /* Entry mode switcher: Modular constructor vs Ready Design-Project / Hand sketch */
+    .mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: #e7e1d6;
+      padding: 5px;
+      border-radius: 12px;
+    }
+
+    .mode-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      border-radius: 9px;
+      padding: 9px 8px;
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-sec);
+      cursor: pointer;
+      text-align: center;
+      line-height: 1.25;
+      transition: all 0.15s ease;
+    }
+
+    .mode-btn.selected {
+      background: #ffffff;
+      color: var(--charcoal);
+      box-shadow: 0 2px 8px rgba(34, 34, 34, 0.09);
+    }
+
+    .mode-sub {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
     .section-box {
       background: var(--bg-card);
       border: 1px solid var(--border);
@@ -323,7 +354,124 @@
       color: var(--brass-dark);
     }
 
-    /* Product switcher (Kitchen / Wardrobe) */
+    /* Design-project / sketch parser mode */
+    .project-mode-box {
+      display: none;
+    }
+
+    .project-mode-box.active {
+      display: block;
+    }
+
+    .upload-drop {
+      border: 1.5px dashed var(--brass-dark);
+      background: var(--brass-soft);
+      border-radius: 12px;
+      padding: 13px;
+      text-align: center;
+      margin-bottom: 11px;
+    }
+
+    .upload-drop-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--charcoal);
+      margin-bottom: 3px;
+    }
+
+    .upload-drop-sub {
+      font-size: 11.4px;
+      color: var(--text-sec);
+      line-height: 1.36;
+      margin-bottom: 9px;
+    }
+
+    .upload-file-label {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 7px 13px;
+      border-radius: var(--radius-pill);
+      background: var(--graphite);
+      color: #ffffff;
+      font-size: 11.8px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .sample-presets {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+
+    .sample-btn {
+      appearance: none;
+      width: 100%;
+      text-align: left;
+      border: 1.5px solid var(--border);
+      background: var(--bg-subtle);
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-family: var(--font-sans);
+      cursor: pointer;
+    }
+
+    .sample-btn.selected {
+      border-color: var(--brass-dark);
+      background: var(--brass-soft);
+    }
+
+    .sample-title {
+      display: block;
+      font-size: 12.4px;
+      font-weight: 700;
+      color: var(--charcoal);
+    }
+
+    .sample-desc {
+      display: block;
+      font-size: 11.2px;
+      color: var(--text-sec);
+      margin-top: 2px;
+      line-height: 1.32;
+    }
+
+    .parsed-spec {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-strong);
+      border-radius: 11px;
+      padding: 11px 12px;
+    }
+
+    .parsed-tag {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ok);
+      background: var(--ok-bg);
+      border: 1px solid var(--ok-border);
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 7px;
+    }
+
+    .parsed-list {
+      margin: 0;
+      padding-left: 16px;
+      font-size: 12px;
+      color: var(--charcoal);
+      line-height: 1.45;
+    }
+
+    .parsed-list li + li {
+      margin-top: 3px;
+    }
+
+    /* Product switcher */
     .product-switch {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -335,11 +483,10 @@
       border: 1.5px solid var(--border);
       background: var(--bg-subtle);
       border-radius: 12px;
-      padding: 11px 11px;
+      padding: 11px;
       text-align: left;
       cursor: pointer;
       font-family: var(--font-sans);
-      transition: border-color 0.15s ease, background 0.15s ease;
     }
 
     .prod-btn.selected {
@@ -372,12 +519,11 @@
 
     .prod-desc {
       display: block;
-      font-size: 11.5px;
+      font-size: 11.4px;
       color: var(--text-sec);
       line-height: 1.32;
     }
 
-    /* Configuration 2x2 grid */
     .config-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -393,7 +539,6 @@
       text-align: left;
       cursor: pointer;
       font-family: var(--font-sans);
-      transition: border-color 0.15s ease, background 0.15s ease;
     }
 
     .config-tile.selected {
@@ -431,7 +576,6 @@
       flex-shrink: 0;
     }
 
-    /* Slider & pills */
     .sub-field {
       margin-top: 13px;
     }
@@ -482,11 +626,12 @@
       background: var(--bg-subtle);
       color: var(--charcoal);
       font-family: var(--font-sans);
-      font-size: 12px;
+      font-size: 11.8px;
       font-weight: 600;
       padding: 7px 11px;
       border-radius: var(--radius-pill);
       cursor: pointer;
+      text-align: left;
       transition: all 0.14s ease;
     }
 
@@ -496,7 +641,16 @@
       color: #ffffff;
     }
 
-    /* Facades list */
+    .corpus-hint {
+      margin-top: 6px;
+      font-size: 11.3px;
+      color: var(--brass-deep);
+      background: var(--brass-soft);
+      border-radius: 8px;
+      padding: 6px 9px;
+      line-height: 1.35;
+    }
+
     .facade-list {
       display: flex;
       flex-direction: column;
@@ -512,7 +666,7 @@
       padding: 9px 11px;
       display: grid;
       grid-template-columns: 28px 1fr auto;
-      align-items: center;
+      align-items: flex-start;
       gap: 10px;
       text-align: left;
       cursor: pointer;
@@ -527,23 +681,24 @@
     .swatch-box {
       width: 28px;
       height: 28px;
+      margin-top: 2px;
       border-radius: 7px;
       border: 1px solid rgba(0, 0, 0, 0.14);
       display: block;
     }
 
     .facade-title {
-      font-size: 12.8px;
+      font-size: 12.6px;
       font-weight: 700;
       color: var(--charcoal);
       line-height: 1.28;
     }
 
     .facade-sub {
-      font-size: 11.3px;
+      font-size: 11.2px;
       color: var(--text-sec);
-      line-height: 1.3;
-      margin-top: 2px;
+      line-height: 1.34;
+      margin-top: 3px;
     }
 
     .facade-tier {
@@ -554,9 +709,10 @@
       background: var(--bg-subtle);
       color: var(--brass-deep);
       border: 1px solid var(--brass-border);
+      white-space: nowrap;
     }
 
-    /* Estimate summary card */
+    /* Dual-hardware estimate card (GTV vs Blum side-by-side) */
     .estimate-card {
       background: var(--graphite);
       color: #ffffff;
@@ -567,34 +723,86 @@
     }
 
     .estimate-label {
-      font-size: 11.5px;
+      font-size: 11.2px;
       text-transform: uppercase;
       letter-spacing: 0.05em;
       color: #d8c6a6;
       font-weight: 700;
+      margin-bottom: 8px;
     }
 
-    .estimate-price {
+    .hw-compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .hw-col {
+      appearance: none;
+      text-align: left;
+      border: 1.5px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 11px;
+      padding: 10px;
+      color: #ffffff;
+      font-family: var(--font-sans);
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .hw-col.selected {
+      border-color: var(--brass);
+      background: rgba(166, 142, 101, 0.22);
+    }
+
+    .hw-col-tag {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: #e4d4b7;
+      margin-bottom: 3px;
+    }
+
+    .hw-col-price {
+      display: block;
       font-family: var(--font-cond);
-      font-size: 30px;
+      font-size: 20px;
       font-weight: 700;
       color: #ffffff;
-      margin: 4px 0 6px;
-      line-height: 1.1;
+      line-height: 1.15;
+    }
+
+    .hw-col-note {
+      display: block;
+      font-size: 10.6px;
+      color: #cdc6b9;
+      line-height: 1.3;
+      margin-top: 4px;
     }
 
     .estimate-spec {
-      font-size: 12.3px;
-      color: #dad4c9;
+      font-size: 12px;
+      color: #e2ddd3;
       line-height: 1.42;
-      margin-bottom: 12px;
+      margin-bottom: 8px;
+    }
+
+    .breakdown-bar {
+      font-size: 11.2px;
+      color: #cfc7b8;
+      background: rgba(0, 0, 0, 0.22);
+      border-radius: 9px;
+      padding: 8px 10px;
+      margin-bottom: 11px;
+      line-height: 1.4;
     }
 
     .perks-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
-      margin-bottom: 11px;
+      margin-bottom: 10px;
     }
 
     .perk-box {
@@ -606,27 +814,26 @@
 
     .perk-k {
       display: block;
-      font-size: 11px;
+      font-size: 10.8px;
       color: #c8c0b3;
     }
 
     .perk-v {
       display: block;
-      font-size: 13px;
+      font-size: 12.6px;
       font-weight: 700;
       color: #ffffff;
       margin-top: 2px;
     }
 
     .estimate-note {
-      font-size: 11.2px;
+      font-size: 11px;
       color: #bdb5a7;
       line-height: 1.38;
       border-top: 1px solid rgba(255, 255, 255, 0.12);
       padding-top: 9px;
     }
 
-    /* Booking form */
     .form-lead {
       margin: 0 0 11px;
       font-size: 12.6px;
@@ -674,11 +881,6 @@
       padding: 13px 16px;
       cursor: pointer;
       box-shadow: 0 4px 12px rgba(166, 142, 101, 0.32);
-      transition: background 0.15s ease;
-    }
-
-    .kr-cta-btn:hover {
-      background: var(--brass-dark);
     }
 
     .kr-sec-btn {
@@ -716,7 +918,7 @@
       margin-bottom: 4px;
     }
 
-    /* Staff Telegram cards */
+    /* Staff cards */
     .lead-card {
       background: #ffffff;
       border: 1px solid var(--border);
@@ -778,7 +980,7 @@
       display: grid;
       grid-template-columns: 104px 1fr;
       gap: 6px 8px;
-      font-size: 12.2px;
+      font-size: 12.1px;
       line-height: 1.38;
     }
 
@@ -820,7 +1022,6 @@
       color: #ffffff;
     }
 
-    /* Owner KPI & bars */
     .kpi-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -896,7 +1097,6 @@
       color: var(--brass-deep);
     }
 
-    /* Cases & Roman contact footer (only on Owner tab) */
     .case-row + .case-row {
       margin-top: 11px;
       padding-top: 11px;
@@ -951,7 +1151,7 @@
       align-items: center;
       justify-content: center;
       text-decoration: none;
-      padding: 10px 10px;
+      padding: 10px;
       border-radius: 9px;
       font-size: 12.5px;
       font-weight: 700;
@@ -1015,92 +1215,167 @@
     <main id="panel-client" class="panel active" aria-labelledby="tab-client">
       <div class="content-stack">
         <section class="hero-card" id="hero-section">
-          <h1>Расчёт кухни или шкафа по вашим габаритам за минуту</h1>
+          <h1>Модульный расчёт мебели или КП по вашему дизайн-проекту</h1>
           <p>
-            Выберите изделие, размеры и материал фасада – сразу увидите вилку бюджета и свободное окно замера, даже когда цех и офис на Партизанском закрыты на выходные.
+            Соберите кухню или шкаф по базам и ящикам либо прикрепите готовый дизайн-проект / эскиз от руки – сразу увидите расчёт в двух вариантах фурнитуры (GTV и Blum).
           </p>
           <div class="hero-tags">
             <span class="hero-tag">Гарантия от 18 мес</span>
-            <span class="hero-tag">Бесплатный дизайн</span>
-            <span class="hero-tag">Раскрой Altendorf · ПВХ 1–2 мм Brandt</span>
+            <span class="hero-tag">2 цены фурнитуры рядом</span>
+            <span class="hero-tag">Раскрой Altendorf · ПВХ 2 мм Brandt</span>
           </div>
         </section>
 
-        <section class="section-box" id="product-section">
-          <h2>Что <span class="accent">рассчитываем</span></h2>
-          <div class="product-switch" id="product-switch">
-            <button type="button" class="prod-btn selected" data-product="kitchen">
-              <div class="prod-top">
-                <span class="prod-title">Кухня на заказ</span>
-                <svg class="prod-icon" viewBox="0 0 24 24" aria-hidden="true">
-                  <rect x="3" y="4" width="18" height="16" rx="2"/>
-                  <line x1="3" y1="11" x2="21" y2="11"/>
-                  <line x1="10" y1="4" x2="10" y2="20"/>
-                </svg>
-              </div>
-              <span class="prod-desc">Прямая, угловая, П-образная · Egger, Kronospan, Arpa, эмаль</span>
-            </button>
-            <button type="button" class="prod-btn" data-product="wardrobe">
-              <div class="prod-top">
-                <span class="prod-title">Шкаф-купе / LOFT</span>
-                <svg class="prod-icon" viewBox="0 0 24 24" aria-hidden="true">
-                  <rect x="4" y="3" width="16" height="18" rx="2"/>
-                  <line x1="12" y1="3" x2="12" y2="21"/>
-                  <line x1="9.5" y1="11" x2="9.5" y2="13"/>
-                  <line x1="14.5" y1="11" x2="14.5" y2="13"/>
-                </svg>
-              </div>
-              <span class="prod-desc">Встроенный в нишу, корпусный, гардеробная или металлокаркас</span>
-            </button>
-          </div>
-        </section>
+        <div class="mode-switch" id="entry-mode-switch" role="tablist" aria-label="Способ расчёта">
+          <button type="button" class="mode-btn selected" data-mode="modular">
+            Собрать по модулям
+            <span class="mode-sub">Базы, ящики, фасад</span>
+          </button>
+          <button type="button" class="mode-btn" data-mode="project">
+            Есть дизайн-проект
+            <span class="mode-sub">PDF развёрток / эскиз от руки</span>
+          </button>
+        </div>
 
-        <section class="section-box" id="layout-section">
-          <h2 id="config-heading">Планировка <span class="accent">и габариты</span></h2>
-          <div class="config-grid" id="config-grid"></div>
-
-          <div class="sub-field">
-            <div class="dim-row">
-              <span class="dim-val num" id="size-display">3,2 м</span>
-              <span class="dim-hint" id="size-hint">общая длина по стенам</span>
+        <!-- MODE B: READY DESIGN PROJECT OR HAND SKETCH -->
+        <section class="section-box project-mode-box" id="project-mode-section">
+          <h2>Разбор <span class="accent">дизайн-проекта или эскиза</span> в КП</h2>
+          <div class="upload-drop">
+            <div class="upload-drop-title">Прикрепите развёртки дизайнера или фото листка с размерами</div>
+            <div class="upload-drop-sub">
+              Система выделяет верхние и нижние базы, фасады, вырезы под технику и считает черновик КП в двух комплектациях фурнитуры.
             </div>
-            <input type="range" id="size-slider" min="1.8" max="5.4" step="0.2" value="3.2" aria-label="Размер изделия в метрах">
-            <div class="pill-row" id="size-presets"></div>
+            <label class="upload-file-label">
+              Выбрать PDF / фото (тест локально)
+              <input type="file" id="project-file-input" accept=".pdf,image/*" style="display:none;">
+            </label>
           </div>
 
-          <div class="sub-field">
-            <div class="sub-label" id="extra-label">Верхние шкафы</div>
-            <div class="pill-row" id="extra-row"></div>
+          <div class="sub-label">Или нажмите на готовый пример входящего проекта:</div>
+          <div class="sample-presets" id="sample-presets">
+            <button type="button" class="sample-btn selected" data-sample="designer_pdf">
+              <span class="sample-title">PDF дизайн-проекта: угловая кухня 3,4 × 1,8 м с антресолями</span>
+              <span class="sample-desc">Нижняя база 800+100 мм, верх 720 + витрины в алюминиевом профиле с тонированным стеклом, 6 ящиков, ПММ 600, крашеный МДФ двусторонний</span>
+            </button>
+            <button type="button" class="sample-btn" data-sample="hand_sketch">
+              <span class="sample-title">Фото эскиза от руки на листке: прямая кухня 2,8 м под распил / ключ</span>
+              <span class="sample-desc">Корпус Egger 18 мм, фасады HPL-пластик Arpa на МДФ, 3 выдвижных ящика, вырез под мойку и варочную панель</span>
+            </button>
           </div>
+
+          <div class="parsed-spec" id="parsed-spec-box"></div>
         </section>
 
-        <section class="section-box" id="materials-section">
-          <h2>Фасад <span class="accent" id="mat-tag">кухни</span></h2>
-          <div class="facade-list" id="facade-list"></div>
-
-          <div class="sub-field">
-            <div class="sub-label" id="opt1-label">Столешница</div>
-            <div class="pill-row" id="opt1-row"></div>
-          </div>
-
-          <div class="sub-field">
-            <div class="sub-label">Формат исполнения (цех Кирасир)</div>
-            <div class="pill-row" id="exec-row">
-              <button type="button" class="pill selected" data-exec="turnkey">Под ключ с доставкой и монтажом</button>
-              <button type="button" class="pill" data-exec="cutkit">Комплект деталей (распил + ПВХ + присадка)</button>
+        <!-- MODE A: MODULAR CONFIGURATOR -->
+        <div id="modular-mode-wrap" style="display:flex;flex-direction:column;gap:13px;">
+          <section class="section-box" id="product-section">
+            <h2>Что <span class="accent">рассчитываем</span></h2>
+            <div class="product-switch" id="product-switch">
+              <button type="button" class="prod-btn selected" data-product="kitchen">
+                <div class="prod-top">
+                  <span class="prod-title">Кухня по модулям</span>
+                  <svg class="prod-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="3" y="4" width="18" height="16" rx="2"/>
+                    <line x1="3" y1="11" x2="21" y2="11"/>
+                    <line x1="10" y1="4" x2="10" y2="20"/>
+                  </svg>
+                </div>
+                <span class="prod-desc">Нижняя и верхняя базы, ящики, вырезы под мойку и технику</span>
+              </button>
+              <button type="button" class="prod-btn" data-product="wardrobe">
+                <div class="prod-top">
+                  <span class="prod-title">Шкаф-купе / LOFT</span>
+                  <svg class="prod-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="4" y="3" width="16" height="18" rx="2"/>
+                    <line x1="12" y1="3" x2="12" y2="21"/>
+                    <line x1="9.5" y1="11" x2="9.5" y2="13"/>
+                    <line x1="14.5" y1="11" x2="14.5" y2="13"/>
+                  </svg>
+                </div>
+                <span class="prod-desc">Встроенный в нишу, распашной, гардеробная или сварной LOFT</span>
+              </button>
             </div>
-          </div>
-        </section>
+          </section>
+
+          <section class="section-box" id="layout-section">
+            <h2 id="config-heading">Компоновка <span class="accent">и набор модулей</span></h2>
+            <div class="config-grid" id="config-grid"></div>
+
+            <div class="sub-field">
+              <div class="dim-row">
+                <span class="dim-val num" id="size-display">3,2 м</span>
+                <span class="dim-hint" id="size-hint">погонаж баз по стенам</span>
+              </div>
+              <input type="range" id="size-slider" min="1.8" max="5.4" step="0.2" value="3.2" aria-label="Размер изделия в метрах">
+              <div class="pill-row" id="size-presets"></div>
+            </div>
+
+            <div class="sub-field">
+              <div class="sub-label" id="extra-label">Верхняя база и антресоли</div>
+              <div class="pill-row" id="extra-row"></div>
+            </div>
+
+            <div class="sub-field">
+              <div class="sub-label" id="drawers-label">Выдвижные ящики и узлы техники</div>
+              <div class="pill-row" id="drawers-row"></div>
+            </div>
+          </section>
+
+          <section class="section-box" id="materials-section">
+            <h2>Корпус и фасад <span class="accent" id="mat-tag">по классам</span></h2>
+
+            <div class="sub-label">Плита корпуса 18 мм (кромка ПВХ Brandt)</div>
+            <div class="pill-row" id="corpus-row">
+              <button type="button" class="pill" data-corpus="krono">Kronospan / BYSPAN 18 мм (база)</button>
+              <button type="button" class="pill selected" data-corpus="egger">Egger 18 мм (+7% · плотная плита)</button>
+            </div>
+            <div class="corpus-hint" id="corpus-hint">
+              Egger плотнее базовой плиты, надёжнее держит крепёж и даёт широкую складскую палитру декоров.
+            </div>
+
+            <div class="sub-field">
+              <div class="sub-label">Класс фасада (с аргументацией ресурса)</div>
+              <div class="facade-list" id="facade-list"></div>
+            </div>
+
+            <div class="sub-field">
+              <div class="sub-label" id="opt1-label">Столешница и вырезы</div>
+              <div class="pill-row" id="opt1-row"></div>
+            </div>
+
+            <div class="sub-field">
+              <div class="sub-label">Формат исполнения (цех Кирасир)</div>
+              <div class="pill-row" id="exec-row">
+                <button type="button" class="pill selected" data-exec="turnkey">Под ключ с доставкой и монтажом</button>
+                <button type="button" class="pill" data-exec="cutkit">Комплект деталей (распил + ПВХ + присадка)</button>
+              </div>
+            </div>
+          </section>
+        </div>
 
         <section class="estimate-card" id="estimate-section">
-          <div class="estimate-label">Предварительная вилка бюджета</div>
-          <div class="estimate-price num" id="price-range">4 250 – 4 750 BYN</div>
+          <div class="estimate-label">Модульный расчёт в двух вариантах фурнитуры</div>
+
+          <div class="hw-compare-grid" id="hw-compare-grid">
+            <button type="button" class="hw-col" data-hw="gtv" id="hw-col-gtv">
+              <span class="hw-col-tag">Фурнитура GTV (Польша)</span>
+              <span class="hw-col-price num" id="price-gtv">4 450 – 4 700 BYN</span>
+              <span class="hw-col-note">Та же карта присадки и доводчики, вдвое выгоднее на ящиках</span>
+            </button>
+            <button type="button" class="hw-col selected" data-hw="blum" id="hw-col-blum">
+              <span class="hw-col-tag">Фурнитура Blum (Австрия)</span>
+              <span class="hw-col-price num" id="price-blum">5 150 – 5 400 BYN</span>
+              <span class="hw-col-note">Tandembox и подъёмники Aventos – плавный ход на 20 лет</span>
+            </button>
+          </div>
+
           <div class="estimate-spec" id="price-summary"></div>
+          <div class="breakdown-bar num" id="breakdown-bar"></div>
 
           <div class="perks-grid">
             <div class="perk-box">
-              <span class="perk-k">Дизайн-проект</span>
-              <span class="perk-v">Включён в заказ</span>
+              <span class="perk-k">Точность модулей</span>
+              <span class="perk-v">Коридор ~5% к смете</span>
             </div>
             <div class="perk-box">
               <span class="perk-k">Гарантия фабрики</span>
@@ -1111,27 +1386,27 @@
               <span class="perk-v" id="term-val">3–4 недели</span>
             </div>
             <div class="perk-box">
-              <span class="perk-k">Точность раскроя</span>
+              <span class="perk-k">Станочный парк</span>
               <span class="perk-v">Altendorf + Brandt</span>
             </div>
           </div>
 
           <div class="estimate-note">
-            Демо-тариф на основе открытых ориентиров Кирасир (пример): при запуске подключается ваша актуальная матрица декоров, фурнитуры и работ цеха.
+            Демо-тариф (пример): при внедрении подключается ваша таблица раскроя листа, погонажа кромки, присадки и прайс фурнитуры GTV / Blum.
           </div>
         </section>
 
         <section class="section-box" id="booking-section">
-          <h2>Записаться <span class="accent">на замер или точный просчёт</span></h2>
+          <h2>Получить <span class="accent">КП со спецификацией или замер</span></h2>
           <p class="form-lead">
-            Менеджер получит готовые размеры, выбранный фасад и комплектацию – без повторного опроса по телефону.
+            Технолог и менеджер получат разбивку по базам, классу фасада и выбранной фурнитуре – без опроса с нуля.
           </p>
 
-          <div class="sub-label">Как удобнее продолжить</div>
+          <div class="sub-label">Следующий шаг</div>
           <div class="pill-row" id="visit-row">
-            <button type="button" class="pill selected" data-visit="Выезд замерщика по Минску">Выезд на замер (Минск)</button>
-            <button type="button" class="pill" data-visit="Офис на Партизанском пр-те, 168/11">Офис на Партизанском, 168/11</button>
-            <button type="button" class="pill" data-visit="Просчёт по готовому эскизу онлайн">Онлайн по эскизу</button>
+            <button type="button" class="pill selected" data-visit="КП по спецификации + выезд на замер (Минск)">КП + замер (Минск)</button>
+            <button type="button" class="pill" data-visit="Встреча на Партизанском пр-те, 168/11">Офис на Партизанском, 168/11</button>
+            <button type="button" class="pill" data-visit="Точный расчёт КП по прикреплённому проекту">Расчёт КП онлайн</button>
           </div>
 
           <div class="sub-field">
@@ -1155,11 +1430,11 @@
           </div>
 
           <button type="button" class="kr-cta-btn" id="submit-lead">
-            Передать расчёт менеджеру Кирасир
+            Передать спецификацию в отдел продаж
           </button>
 
           <div class="confirm-box" id="confirm-box" role="status" aria-live="polite">
-            <div class="confirm-title">Карточка передана в отдел продаж</div>
+            <div class="confirm-title">Спецификация передана менеджеру</div>
             <div style="font-size:12.5px;color:var(--charcoal);line-height:1.42;" id="confirm-text"></div>
             <button type="button" class="kr-sec-btn" id="goto-staff-btn">
               Открыть карточку во вкладке «Сотрудник»
@@ -1173,9 +1448,9 @@
     <section id="panel-staff" class="panel" aria-labelledby="tab-staff">
       <div class="content-stack">
         <div class="section-box">
-          <h2>Карточки заявок <span class="accent">менеджеру в Telegram</span></h2>
+          <h2>Спецификации и проекты <span class="accent">менеджеру в Telegram</span></h2>
           <p style="margin:0;font-size:12.8px;color:var(--text-sec);line-height:1.44;">
-            Вместо пустой строки «Имя + телефон» из формы сайта к 09:00 понедельника у технолога и менеджера уже есть тип мебели, метраж, фасад, формат сборки и окно замера.
+            Приходят как модульные расчёты с сайта, так и разобранные дизайн-проекты / эскизы от руки с уже посчитанными колонками на GTV и Blum – экономия часов ручного просчёта.
           </p>
         </div>
 
@@ -1191,23 +1466,23 @@
     <section id="panel-owner" class="panel" aria-labelledby="tab-owner">
       <div class="content-stack" style="padding-bottom:10px;">
         <div class="section-box" id="owner-kpi-section">
-          <h2>Сводка заявок <span class="accent">за 7 дней</span> (пример)</h2>
+          <h2>Сводка заявок и КП <span class="accent">за 7 дней</span> (пример)</h2>
           <p style="margin:0;font-size:12.8px;color:var(--text-sec);line-height:1.44;">
-            Все просчёты с сайта kirasir.by и из Instagram @kirasir.by, включая субботу, воскресенье и вечер после 18:00, когда офис на Партизанском пр-те, 168/11 закрыт.
+            Модульные просчёты и загруженные дизайн-проекты с kirasir.by и Instagram @kirasir.by, включая выходные, когда цех на Партизанском пр-те, 168/11 закрыт.
           </p>
 
           <div class="kpi-grid">
             <div class="kpi-tile">
               <div class="kpi-num num">22</div>
-              <div class="kpi-caption">Расчёта кухонь и шкафов за неделю (пример)</div>
+              <div class="kpi-caption">Модульных расчёта и проекта за неделю (пример)</div>
+            </div>
+            <div class="kpi-tile">
+              <div class="kpi-num num">9</div>
+              <div class="kpi-caption">Готовых дизайн-проектов PDF разобрано в КП (пример)</div>
             </div>
             <div class="kpi-tile">
               <div class="kpi-num num">8</div>
               <div class="kpi-caption">Обращений в сб–вс и после 18:00 (пример)</div>
-            </div>
-            <div class="kpi-tile">
-              <div class="kpi-num num">10</div>
-              <div class="kpi-caption">Записей на замер и встречу в офисе (пример)</div>
             </div>
             <div class="kpi-tile">
               <div class="kpi-num num">0</div>
@@ -1217,35 +1492,35 @@
         </div>
 
         <div class="section-box" id="owner-bars-section">
-          <h2>Спрос по материалам и позициям (пример)</h2>
+          <h2>Структура спроса по классам фасадов (пример)</h2>
           <div class="bars-stack">
             <div>
               <div class="bar-head">
-                <span>Кухни · пластик Arpa / Abet и столешница Egger</span>
-                <span class="num" style="color:var(--brass-deep);">9 расчётов</span>
+                <span>HPL-пластик Arpa / Abet на основе МДФ + Egger</span>
+                <span class="num" style="color:var(--brass-deep);">8 расчётов</span>
               </div>
-              <div class="bar-bg"><div class="bar-fg" style="width:82%;"></div></div>
+              <div class="bar-bg"><div class="bar-fg" style="width:80%;"></div></div>
             </div>
             <div>
               <div class="bar-head">
-                <span>Шкафы-купе в нишу · ЛДСП Kronospan + зеркало</span>
-                <span class="num" style="color:var(--brass-deep);">6 расчётов</span>
+                <span>Дизайн-проекты: эмаль 2-стор. / ЧПУ + витрины</span>
+                <span class="num" style="color:var(--brass-deep);">6 проектов</span>
               </div>
-              <div class="bar-bg"><div class="bar-fg" style="width:58%;"></div></div>
+              <div class="bar-bg"><div class="bar-fg" style="width:62%;"></div></div>
             </div>
             <div>
               <div class="bar-head">
-                <span>Кухни · крашеный МДФ с фрезеровкой цеха</span>
-                <span class="num" style="color:var(--brass-deep);">4 расчёта</span>
+                <span>Шкафы-купе в нишу · Egger 18 мм + зеркало</span>
+                <span class="num" style="color:var(--brass-deep);">5 расчётов</span>
               </div>
-              <div class="bar-bg"><div class="bar-fg" style="width:40%;"></div></div>
+              <div class="bar-bg"><div class="bar-fg" style="width:50%;"></div></div>
             </div>
             <div>
               <div class="bar-head">
-                <span>Мебель LOFT на металлокаркасе / комплект с присадкой</span>
-                <span class="num" style="color:var(--brass-deep);">3 расчёта</span>
+                <span>Эскизы под распил Altendorf + ПВХ Brandt + присадка</span>
+                <span class="num" style="color:var(--brass-deep);">3 заказа</span>
               </div>
-              <div class="bar-bg"><div class="bar-fg" style="width:30%;"></div></div>
+              <div class="bar-bg"><div class="bar-fg" style="width:32%;"></div></div>
             </div>
           </div>
         </div>
@@ -1253,7 +1528,7 @@
         <div class="alert-card" id="owner-alert-section">
           <h2>Утренний контроль к 09:00 понедельника (пример)</h2>
           <div style="font-size:12.6px;color:var(--charcoal);line-height:1.45;">
-            За выходные пришло <strong>3 готовых расчёта</strong> (2 угловые кухни и встроенный шкаф-купе) с выбранными окнами замера по Минску. Если до 09:30 менеджер не перевёл заявку в статус «В расчёте» или «Замер назначен», руководителю приходит уведомление в Telegram.
+            За выходные поступили <strong>2 PDF дизайн-проекта кухонь</strong> (уже разложены на модули в двух сметах GTV / Blum) и <strong>1 эскиз шкафа-купе</strong>. Если до 09:30 менеджер не отправил КП клиенту, руководителю приходит сигнал в Telegram.
           </div>
         </div>
 
@@ -1263,14 +1538,14 @@
           <div class="case-row">
             <div class="case-title">Williams-Sonoma · США</div>
             <p class="case-body">
-              Онлайн-подбор мебели по параметрам помещения на сайте с записью к дизайнеру: покупатели, прошедшие интерактивный подбор, совершают покупку в 3 раза чаще, а более 70% типовых диалогов решаются без передачи менеджеру.
+              Онлайн-подбор комплектации мебели по параметрам помещения с передачей спецификации дизайнеру: покупатели, прошедшие интерактивный подбор, совершают покупку в 3 раза чаще, а более 70% типовых вопросов закрываются без ожидания менеджера.
             </p>
           </div>
 
           <div class="case-row">
             <div class="case-title">«Потолки Самара» · Россия</div>
             <p class="case-body">
-              Круглосуточный сбор размеров помещения и параметров заказа с расчётом ориентира цены и записью на замер в CRM и Telegram: система назначает 600 замеров в месяц, значительную часть – в вечерние и ночные часы.
+              Круглосуточный сбор размеров помещения и узлов заказа с расчётом цены и записью на замер в CRM и Telegram: система назначает 600 замеров в месяц, значительную часть – в вечерние и выходные часы.
             </p>
           </div>
         </div>
@@ -1279,7 +1554,7 @@
       <footer class="kr-footer" id="section-contact">
         <h2>Так может работать у вас</h2>
         <p>
-          Подключаем расчёт к сайту kirasir.by, Instagram @kirasir.by и рабочему Telegram отдела продаж – под ваши декоры Egger, Kronospan, BYSPAN, Arpa, Abet и расценки цеха. Внедрение – 2–4 недели, дальше сопровождение.
+          Подключаем модульную матрицу (раскрой листа, кромка, присадка, две колонки фурнитуры GTV / Blum) и авторазбор дизайн-проектов к сайту kirasir.by, Instagram @kirasir.by и Telegram отдела продаж. Внедрение – 2–4 недели, дальше сопровождение.
         </p>
 
         <div class="footer-btns">
@@ -1297,203 +1572,273 @@
 
   <script>
     (function () {
+      const PROJECT_SAMPLES = {
+        designer_pdf: {
+          title: 'PDF дизайн-проекта · угловая кухня 3,4 × 1,8 м',
+          bullets: [
+            'Базы: нижний ряд 800+100 мм (5,2 п.м), верх 720 мм + антресоли-витрины в алюминиевом профиле с тонированным стеклом',
+            'Корпус: ЛДСП Egger 18 мм (кромка ПВХ 2 мм Brandt, скрытая стяжка)',
+            'Фасады: Крашеный МДФ 19 мм – двусторонний окрас + ЧПУ-фрезеровка',
+            'Техника и вырезы: мойка подстольная, варочная 600, ниша ПММ 600, колонна духовка + СВЧ, 6 выдвижных ящиков'
+          ],
+          gtvLow: 6650,
+          gtvHigh: 6980,
+          blumLow: 7650,
+          blumHigh: 8020,
+          breakdown: 'Корпуса Egger и кромка: 1 980 BYN · Фасады и витрины: 2 840 BYN · Столешница с вырезами: 960 BYN · 6 ящиков и подъёмники: 870 BYN (GTV) / 1 870 BYN (Blum)',
+          term: '3–4 недели'
+        },
+        hand_sketch: {
+          title: 'Фото эскиза от руки · прямая кухня 2,8 м',
+          bullets: [
+            'Базы по листку: нижний ряд 800+100 мм (2,8 п.м), верх 900 мм без антресолей',
+            'Корпус: ЛДСП Egger 18 мм · раскрой Altendorf + присадка ЧПУ',
+            'Фасады: HPL-пластик Arpa (Италия) на жёсткой основе МДФ 18 мм',
+            'Наполнение: 3 выдвижных ящика, сушка 600 мм, вырезы под мойку и варочную'
+          ],
+          gtvLow: 3850,
+          gtvHigh: 4050,
+          blumLow: 4400,
+          blumHigh: 4620,
+          breakdown: 'Корпуса Egger и кромка: 1 240 BYN · Фасады Arpa на МДФ: 1 490 BYN · Столешница Egger 38 мм с вырезами: 640 BYN · 3 ящика и петли: 480 BYN (GTV) / 1 030 BYN (Blum)',
+          term: '3 недели'
+        }
+      };
+
       const CATALOG = {
         kitchen: {
           tag: 'кухни',
-          heading: 'Планировка <span class="accent">и длина кухни</span>',
-          sizeHint: 'общая длина по стенам',
+          heading: 'Компоновка <span class="accent">и модули кухни</span>',
+          sizeHint: 'погонаж баз по стенам',
           min: 1.8,
           max: 5.4,
           step: 0.2,
           defaultSize: 3.2,
-          presets: [2.2, 2.8, 3.2, 4.0],
-          basePerMeter: 1180,
-          minFloor: 2400,
+          presets: [2.4, 2.8, 3.2, 4.0],
+          corpusPerMeter: 390,
+          facadePerMeter: 490,
+          minFloor: 2450,
           term: '3–4 недели',
           configs: [
             {
               id: 'corner',
               name: 'Угловая',
-              note: 'Г-образная рабочая зона под коммуникации',
-              factor: 1.08,
+              note: 'Г-образная база + угловой модуль под мойку',
+              factor: 1.07,
               svg: '<svg class="plan-svg" viewBox="0 0 36 24"><path d="M5 5 H30 A2 2 0 0 1 32 7 V11 A2 2 0 0 1 30 13 H13 V19 A2 2 0 0 1 11 21 H5 A2 2 0 0 1 3 19 V7 A2 2 0 0 1 5 5 Z"/></svg>'
             },
             {
               id: 'linear',
               name: 'Прямая',
-              note: 'Вдоль одной стены, точная встройка техники',
+              note: 'Вдоль одной стены, стандартная глубина 600 мм',
               factor: 1.0,
               svg: '<svg class="plan-svg" viewBox="0 0 36 24"><rect x="3" y="7" width="30" height="9" rx="2"/></svg>'
             },
             {
               id: 'ushape',
               name: 'П-образная',
-              note: 'Три стороны или зона у окна',
-              factor: 1.16,
+              note: 'Три линии модулей или зона у окна',
+              factor: 1.14,
               svg: '<svg class="plan-svg" viewBox="0 0 36 24"><path d="M4 5 H32 V20 H25 V11 H11 V20 H4 Z"/></svg>'
             },
             {
               id: 'tall',
               name: 'С пеналами',
-              note: 'Колонны под духовой шкаф, СВЧ и хранение',
-              factor: 1.12,
+              note: 'Высокие колонны 2,4+ м под духовку и СВЧ',
+              factor: 1.11,
               svg: '<svg class="plan-svg" viewBox="0 0 36 24"><rect x="3" y="5" width="7" height="14" rx="1.5"/><rect x="12" y="8" width="21" height="11" rx="1.5"/></svg>'
             }
           ],
           defaultConfig: 'corner',
-          extraLabel: 'Верхние кухонные шкафы',
+          extraLabel: 'Верхняя база и антресоли (влияет на лист и профиль)',
           extras: [
-            { id: 'swing', name: 'Распашные стандарт', factor: 1.0 },
-            { id: 'lift', name: 'Горизонтальные на подъёмниках', factor: 1.09 },
-            { id: 'ceiling', name: 'В потолок с антресолями', factor: 1.16 }
+            { id: 'up72', name: 'Верх 720 мм распашной', factor: 1.0 },
+            { id: 'up90', name: 'Высокий верх 900 мм + подъёмники', factor: 1.10 },
+            { id: 'up_vitr', name: '2 яруса в потолок + антресоли-витрины (алюминий и стекло)', factor: 1.24 }
           ],
-          defaultExtra: 'swing',
+          defaultExtra: 'up90',
+          drawersLabel: 'Выдвижные ящики и вырезы под технику',
+          drawers: [
+            { id: 'dr3', name: '3 ящика + вырезы мойка / плита', gtvAdd: 360, blumAdd: 780 },
+            { id: 'dr6', name: '6 ящиков + ниша ПММ 600', gtvAdd: 640, blumAdd: 1420 },
+            { id: 'dr9', name: '9 ящиков + карго и колонна техники', gtvAdd: 960, blumAdd: 2120 }
+          ],
+          defaultDrawers: 'dr6',
           facades: [
             {
               id: 'ldsp-egger',
-              name: 'ЛДСП Egger / Kronospan / BYSPAN',
-              sub: 'Текстуры дерева и камня в регистр · кромка ПВХ 1–2 мм Brandt',
+              name: 'ЛДСП Egger 18 мм в ПВХ-кромке 2 мм Brandt',
+              sub: 'Плотная австрийская плита с глубоким тиснением дерева в регистр – не скалывается и держит ударную нагрузку',
               swatch: 'linear-gradient(135deg, #d7c7b2 0%, #9b8467 100%)',
               tier: 'база',
               factor: 1.0
             },
             {
-              id: 'plastic-arpa',
-              name: 'Пластиковые фасады Arpa / Abet (Италия)',
-              sub: 'Стойкий HPL-пластик (мат или глянец), защита от влаги и ударов',
+              id: 'plastic-arpa-mdf',
+              name: 'HPL-пластик Arpa / Abet (Италия) на основе МДФ 18 мм',
+              sub: 'Именно жёсткая МДФ-основа (не рыхлый ДСП): пластик не боится кипятка, пара и бытовой химии 15+ лет',
               swatch: 'linear-gradient(135deg, #ece8e1 0%, #bfb8ac 100%)',
-              tier: 'хит',
+              tier: '+18%',
               factor: 1.18
             },
             {
-              id: 'enamel-mdf',
-              name: 'Крашеный МДФ собственного цеха',
-              sub: 'Любой оттенок палитры, гладкий или с фрезеровкой ЧПУ',
+              id: 'enamel-1s',
+              name: 'Крашеный МДФ гладкий (1-сторонняя эмаль, внутри ламинация)',
+              sub: 'Любой оттенок RAL / NCS без швов по торцам по разумной цене без переплаты за внутренний окрас',
               swatch: 'linear-gradient(135deg, #f4f3ef 0%, #c8c4bc 100%)',
-              tier: '+28%',
-              factor: 1.28
+              tier: '+25%',
+              factor: 1.25
             },
             {
-              id: 'veneer-wood',
-              name: 'Шпонированный МДФ / массив (ясень, дуб)',
-              sub: 'Натуральный шпон или массив дерева с брашированием',
-              swatch: 'linear-gradient(135deg, #b68c5a 0%, #73512d 100%)',
-              tier: '+42%',
-              factor: 1.42
+              id: 'veneer-mdf',
+              name: 'Натуральный шпон дуба / ясеня на МДФ под матовым лаком',
+              sub: 'Живой срез натурального дерева со стабильной геометрией МДФ – по цене на уровне сложной эмали',
+              swatch: 'linear-gradient(135deg, #c29864 0%, #835d34 100%)',
+              tier: '+33%',
+              factor: 1.33
+            },
+            {
+              id: 'enamel-2s-cnc',
+              name: 'Крашеный МДФ с ЧПУ-фрезеровкой / двусторонний окрас',
+              sub: 'Фасад окрашен в тон и снаружи, и с обратной стороны при открывании дверцы + рельеф собственного ЧПУ',
+              swatch: 'linear-gradient(135deg, #d9d3c7 0%, #9e9689 100%)',
+              tier: '+40%',
+              factor: 1.40
+            },
+            {
+              id: 'solid-wood',
+              name: 'Сборный филёнчатый массив дуба / ясеня с брашированием',
+              sub: 'Столярная сборная рамка с филёнкой и патиной – премиальный ресурс на десятилетия (в ~1,85 раза выше базового МДФ)',
+              swatch: 'linear-gradient(135deg, #8f6239 0%, #52351b 100%)',
+              tier: '+85%',
+              factor: 1.85
             }
           ],
-          defaultFacade: 'plastic-arpa',
-          opt1Label: 'Столешница',
+          defaultFacade: 'plastic-arpa-mdf',
+          opt1Label: 'Столешница (с учётом погонажа и вырезов)',
           opt1: [
-            { id: 'top-krono', name: 'Постформинг Kronospan', add: 0 },
-            { id: 'top-egger', name: 'Столешница Egger 38 мм', add: 220 },
-            { id: 'top-splice', name: 'Сращенная плита 36 мм + стеновая', add: 360 }
+            { id: 'top-krono', name: 'Постформинг Kronospan 38 мм', perM: 130 },
+            { id: 'top-egger', name: 'Влагостойкая Egger 38 мм', perM: 210 },
+            { id: 'top-splice', name: 'Сращенная плита 36 мм + стеновая в цвет', perM: 290 }
           ],
           defaultOpt1: 'top-egger'
         },
         wardrobe: {
           tag: 'шкафа',
-          heading: 'Конструкция <span class="accent">и ширина шкафа</span>',
+          heading: 'Конструкция <span class="accent">и секции шкафа</span>',
           sizeHint: 'ширина по стене или нише',
           min: 1.2,
           max: 4.2,
           step: 0.2,
           defaultSize: 2.4,
           presets: [1.6, 2.0, 2.4, 3.2],
-          basePerMeter: 740,
-          minFloor: 1150,
+          corpusPerMeter: 310,
+          facadePerMeter: 360,
+          minFloor: 1250,
           term: '2–3 недели',
           configs: [
             {
               id: 'builtin',
               name: 'Встроенный в нишу',
-              note: 'Раздвижные двери-купе без потери площади',
-              factor: 1.0,
+              note: 'Без лишних боковин, точная подгонка по стенам',
+              factor: 0.95,
               svg: '<svg class="plan-svg" viewBox="0 0 36 24"><rect x="4" y="4" width="28" height="16" rx="1.5"/><line x1="18" y1="4" x2="18" y2="20"/></svg>'
             },
             {
               id: 'freestand',
               name: 'Корпусный шкаф',
-              note: 'Полный корпус ЛДСП 18 мм с боковинами и крышей',
-              factor: 1.1,
+              note: 'Полный жёсткий корпус 18 мм с задней стенкой',
+              factor: 1.08,
               svg: '<svg class="plan-svg" viewBox="0 0 36 24"><rect x="5" y="3" width="26" height="18" rx="2"/><line x1="14" y1="3" x2="14" y2="21"/><line x1="22" y1="3" x2="22" y2="21"/></svg>'
             },
             {
               id: 'walkin',
               name: 'Гардеробная зона',
-              note: 'Секции, выдвижные ящики и штанги под потолок',
+              note: 'Угловые секции, обувницы и штанги под потолок',
               factor: 1.16,
               svg: '<svg class="plan-svg" viewBox="0 0 36 24"><path d="M4 4 H32 V20 H26 V9 H10 V20 H4 Z"/></svg>'
             },
             {
               id: 'loft',
-              name: 'Шкаф-стеллаж LOFT',
-              note: 'Сварной металлокаркас цеха + полки ДСП / фанера',
-              factor: 0.96,
+              name: 'Стеллаж / шкаф LOFT',
+              note: 'Сварной металлокаркас нашего цеха + полки',
+              factor: 0.94,
               svg: '<svg class="plan-svg" viewBox="0 0 36 24"><rect x="5" y="4" width="26" height="16"/><line x1="5" y1="10" x2="31" y2="10"/><line x1="5" y1="15" x2="31" y2="15"/></svg>'
             }
           ],
           defaultConfig: 'builtin',
-          extraLabel: 'Высота и внутреннее наполнение',
+          extraLabel: 'Высота секций и антресольный ярус',
           extras: [
-            { id: 'h250', name: 'До 2,5 м · полки и штанги', factor: 1.0 },
-            { id: 'h275', name: 'В потолок 2,7+ м + блок ящиков', factor: 1.14 }
+            { id: 'h250', name: 'До 2,50 м (стандарт листа)', factor: 1.0 },
+            { id: 'h278', name: 'В потолок 2,75+ м (добор / антресоль)', factor: 1.15 }
           ],
-          defaultExtra: 'h250',
+          defaultExtra: 'h278',
+          drawersLabel: 'Внутренние выдвижные ящики',
+          drawers: [
+            { id: 'wdr2', name: '2 бельевых ящика + штанги', gtvAdd: 190, blumAdd: 420 },
+            { id: 'wdr4', name: '4 ящика полного выдвижения + пантограф', gtvAdd: 390, blumAdd: 840 },
+            { id: 'wdr6', name: '6 ящиков + брючница и LED-профиль', gtvAdd: 610, blumAdd: 1290 }
+          ],
+          defaultDrawers: 'wdr4',
           facades: [
             {
-              id: 'dsp-alu',
-              name: 'ЛДСП Egger / Kronospan в алюминиевом профиле',
-              sub: 'Плавный роликовый ход, древесные и однотонные декоры',
+              id: 'dsp-alu-egger',
+              name: 'ЛДСП Egger 18 мм в алюминиевом профиле',
+              sub: 'Плотная плита без выгибания высоких дверей, бесшумные ролики',
               swatch: 'linear-gradient(135deg, #d8cab6 0%, #9b886e 100%)',
               tier: 'база',
               factor: 1.0
             },
             {
               id: 'mirror-glass',
-              name: 'Зеркало в пол / стекло с пескоструем',
-              sub: 'Визуально расширяет прихожую или спальню, комбинированные вставки',
+              name: 'Зеркало серебро/графит в пол или матированное стекло',
+              sub: 'Травмобезопасная плёнка с тыльной стороны, визуально удваивает прихожую',
               swatch: 'linear-gradient(135deg, #e5edf2 0%, #aebdca 100%)',
-              tier: 'хит',
+              tier: '+14%',
               factor: 1.14
             },
             {
               id: 'mdf-enamel-w',
-              name: 'Крашеный МДФ / пластик Arpa',
-              sub: 'Распашные или раздвижные фасады с фрезеровкой цеха',
+              name: 'Распашной крашеный МДФ (гладкий или ЧПУ-фрезеровка)',
+              sub: 'Индивидуальная фрезеровка под цвет стен и длинные торцевые ручки',
               swatch: 'linear-gradient(135deg, #f2efe9 0%, #c6bfb3 100%)',
-              tier: '+24%',
-              factor: 1.24
+              tier: '+30%',
+              factor: 1.30
             },
             {
               id: 'plywood-loft',
-              name: 'Фанера / сращенный ДСП + сварной металл LOFT',
-              sub: 'Для дома, офиса или торгового зала (своя сварка каркасов)',
+              name: 'Металлокаркас LOFT в полимерной окраске + щит / фанера',
+              sub: 'Жёсткая сварная геометрия для гостиных, офисов и торговых залов',
               swatch: 'linear-gradient(135deg, #cfa774 0%, #383838 100%)',
               tier: 'LOFT',
               factor: 1.08
             }
           ],
           defaultFacade: 'mirror-glass',
-          opt1Label: 'Дополнительное оснащение',
+          opt1Label: 'Торцевая отделка и свет',
           opt1: [
-            { id: 'w-std', name: 'Базовые секции + доводчики', add: 0 },
-            { id: 'w-drawers', name: '4 ящика полного выдвижения + пантограф', add: 210 },
-            { id: 'w-led', name: 'Ящики + встроенная LED-подсветка', add: 340 }
+            { id: 'w-base', name: 'Кромка ПВХ 2 мм Brandt + доводчики', perM: 45 },
+            { id: 'w-led', name: 'Врезная LED-подсветка с датчиком открытия', perM: 125 }
           ],
-          defaultOpt1: 'w-std'
+          defaultOpt1: 'w-base'
         }
       };
 
       const state = {
+        mode: 'modular',
+        sample: 'designer_pdf',
+        uploadedName: '',
         product: 'kitchen',
+        corpus: 'egger',
         config: 'corner',
         size: 3.2,
-        extra: 'swing',
-        facade: 'plastic-arpa',
+        extra: 'up90',
+        drawers: 'dr6',
+        facade: 'plastic-arpa-mdf',
         opt1: 'top-egger',
         exec: 'turnkey',
-        visit: 'Выезд замерщика по Минску',
+        hw: 'blum',
+        visit: 'КП по спецификации + выезд на замер (Минск)',
         slot: 'Ближайший будний, 09:00–12:00'
       };
 
@@ -1501,46 +1846,50 @@
         {
           id: 'lead-1',
           fresh: false,
-          badge: 'Вс, 19:42',
+          badge: 'Вс, 19:42 · PDF дизайн-проекта',
           name: 'Сергей (пример)',
           phone: '+375 (29) •••-41-18',
-          item: 'Кухня · Угловая · 3,4 м · верх в потолок',
-          material: 'Пластик Arpa (матовый) + столешница Egger 38 мм',
-          exec: 'Под ключ с доставкой и монтажом Кирасир',
-          price: '4 950 – 5 450 BYN',
-          visit: 'Выезд замерщика по Минску · 09:00–12:00',
+          item: 'Дизайн-проект PDF · Угловая 3,4×1,8 м · верх 720 + витрины в алюминии',
+          material: 'Корпус Egger 18 мм · Крашеный МДФ 2-стор. с ЧПУ-фрезеровкой',
+          exec: '6 ящиков, ПММ 600, колонна духовки · Под ключ',
+          price: 'GTV: 6 650–6 980 BYN · Blum: 7 650–8 020 BYN',
+          visit: 'КП + замер (Минск) · 09:00–12:00',
           status: 'Новая'
         },
         {
           id: 'lead-2',
           fresh: false,
-          badge: 'Сб, 15:18',
+          badge: 'Сб, 15:18 · модульный расчёт',
           name: 'Ольга (пример)',
           phone: '+375 (29) •••-83-04',
-          item: 'Шкаф-купе · Встроенный в нишу · 2,6 м · в потолок 2,7+ м',
-          material: 'Зеркало в пол + ЛДСП Kronospan в алюминиевом профиле',
-          exec: 'Под ключ с доставкой и монтажом Кирасир',
-          price: '2 300 – 2 650 BYN',
-          visit: 'Офис на Партизанском пр-те, 168/11 · 12:00–15:00',
+          item: 'Шкаф-купе · Встроенный в нишу · 2,4 м · в потолок 2,75+ м',
+          material: 'Корпус Egger 18 мм · Зеркало графит в алюминиевом профиле',
+          exec: '4 ящика полного выдвижения + пантограф · Под ключ',
+          price: 'GTV: 2 250–2 400 BYN · Blum: 2 700–2 850 BYN',
+          visit: 'Офис на Партизанском, 168/11 · 12:00–15:00',
           status: 'Замер назначен'
         },
         {
           id: 'lead-3',
           fresh: false,
-          badge: 'Пт, 17:35',
+          badge: 'Пт, 17:35 · фото эскиза от руки',
           name: 'Игорь (пример)',
           phone: '+375 (44) •••-29-60',
-          item: 'Кухня · Прямая · 2,6 м · распашные стандарт',
-          material: 'ЛДСП Egger + постформинг Kronospan',
-          exec: 'Комплект деталей (распил Altendorf + ПВХ + присадка)',
-          price: '2 450 – 2 850 BYN',
-          visit: 'Просчёт по готовому эскизу онлайн · 15:00–18:00',
+          item: 'Эскиз на листке · Прямая кухня 2,8 м · верх 900 мм',
+          material: 'Корпус Kronospan 18 мм · HPL-пластик Arpa на МДФ',
+          exec: 'Комплект деталей (распил Altendorf + ПВХ 2 мм Brandt + присадка)',
+          price: 'GTV: 3 050–3 220 BYN',
+          visit: 'Расчёт КП онлайн · 15:00–18:00',
           status: 'В расчёте'
         }
       ];
 
       function fmtNum(n) {
         return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+      }
+
+      function round50(n) {
+        return Math.round(n / 50) * 50;
       }
 
       function findItem(arr, id) {
@@ -1557,29 +1906,80 @@
       }
 
       function computeEstimate() {
+        if (state.mode === 'project') {
+          const sp = PROJECT_SAMPLES[state.sample];
+          const gtvText = `${fmtNum(sp.gtvLow)} – ${fmtNum(sp.gtvHigh)} BYN`;
+          const blumText = `${fmtNum(sp.blumLow)} – ${fmtNum(sp.blumHigh)} BYN`;
+          const activeText = state.hw === 'gtv' ? `${gtvText} (GTV)` : `${blumText} (Blum)`;
+          const fileTag = state.uploadedName ? `Файл «${state.uploadedName}»` : sp.title;
+          return {
+            gtvText,
+            blumText,
+            activeText,
+            summary: `Разобран проект: ${fileTag}. Выбрана колонка фурнитуры ${state.hw === 'gtv' ? 'GTV (Польша)' : 'Blum (Австрия)'}.`,
+            breakdown: sp.breakdown,
+            term: sp.term,
+            leadItem: fileTag,
+            leadMat: sp.bullets[1] + ' · ' + sp.bullets[2],
+            leadExec: sp.bullets[3]
+          };
+        }
+
         const cat = CATALOG[state.product];
         const cfg = findItem(cat.configs, state.config);
         const ext = findItem(cat.extras, state.extra);
+        const drw = findItem(cat.drawers, state.drawers);
         const fac = findItem(cat.facades, state.facade);
         const o1 = findItem(cat.opt1, state.opt1);
 
+        const corpusFactor = state.corpus === 'egger' ? 1.07 : 1.0;
         const execFactor = state.exec === 'cutkit' ? 0.80 : 1.0;
-        const raw = (state.size * cat.basePerMeter * cfg.factor * ext.factor * fac.factor + o1.add) * execFactor;
 
-        const floor = state.exec === 'cutkit' ? Math.round(cat.minFloor * 0.78) : cat.minFloor;
-        const low = Math.max(floor, Math.round((raw * 0.94) / 50) * 50);
-        const high = Math.max(low + 350, Math.round((raw * 1.06) / 50) * 50);
+        const corpusCost = Math.round(state.size * cat.corpusPerMeter * cfg.factor * ext.factor * corpusFactor);
+        const facadeCost = Math.round(state.size * cat.facadePerMeter * cfg.factor * ext.factor * fac.factor);
+        const topCost = Math.round(state.size * o1.perM);
+
+        const baseNoHw = Math.max(cat.minFloor - 400, corpusCost + facadeCost + topCost);
+        const gtvRaw = (baseNoHw + drw.gtvAdd) * execFactor;
+        const blumRaw = (baseNoHw + drw.blumAdd) * execFactor;
+
+        const gtvLow = round50(gtvRaw * 0.975);
+        const gtvHigh = Math.max(gtvLow + 200, round50(gtvRaw * 1.025));
+        const blumLow = round50(blumRaw * 0.975);
+        const blumHigh = Math.max(blumLow + 200, round50(blumRaw * 1.025));
+
+        const gtvText = `${fmtNum(gtvLow)} – ${fmtNum(gtvHigh)} BYN`;
+        const blumText = `${fmtNum(blumLow)} – ${fmtNum(blumHigh)} BYN`;
+        const activeText = state.hw === 'gtv' ? `${gtvText} (GTV)` : `${blumText} (Blum)`;
+
+        const sizeLabel = state.size.toFixed(1).replace('.', ',') + ' м';
+        const corpusName = state.corpus === 'egger' ? 'корпус Egger 18 мм' : 'корпус Kronospan/BYSPAN 18 мм';
+        const execShort = state.exec === 'turnkey' ? 'под ключ с монтажом' : 'комплект распил + ПВХ + присадка';
 
         return {
-          low,
-          high,
-          text: `${fmtNum(low)} – ${fmtNum(high)} BYN`,
-          cat,
-          cfg,
-          ext,
-          fac,
-          o1
+          gtvText,
+          blumText,
+          activeText,
+          summary: `${state.product === 'kitchen' ? 'Кухня' : 'Шкаф'}: ${cfg.name.toLowerCase()} ${sizeLabel} · ${corpusName} · ${fac.name} (${execShort}).`,
+          breakdown: `Состав модулей: корпуса и кромка ~${fmtNum(corpusCost * execFactor)} BYN · фасады ~${fmtNum(facadeCost * execFactor)} BYN · ${state.product === 'kitchen' ? 'столешница' : 'отделка'} ~${fmtNum(topCost * execFactor)} BYN · ящики и петли ${fmtNum(drw.gtvAdd * execFactor)} BYN (GTV) / ${fmtNum(drw.blumAdd * execFactor)} BYN (Blum)`,
+          term: state.exec === 'cutkit' ? '5–10 раб. дней' : cat.term,
+          leadItem: `${state.product === 'kitchen' ? 'Кухня' : 'Шкаф'} · ${cfg.name} · ${sizeLabel} · ${ext.name}`,
+          leadMat: `${corpusName} · ${fac.name} · ${o1.name}`,
+          leadExec: `${drw.name} · ${execShort}`
         };
+      }
+
+      function renderProjectSpec() {
+        const sp = PROJECT_SAMPLES[state.sample];
+        const head = state.uploadedName
+          ? `Файл «${state.uploadedName}» принят (пример модульного разбора)`
+          : 'Распознана спецификация для КП';
+        document.getElementById('parsed-spec-box').innerHTML = `
+          <span class="parsed-tag">${head}</span>
+          <ul class="parsed-list">
+            ${sp.bullets.map(b => `<li>${b}</li>`).join('')}
+          </ul>
+        `;
       }
 
       function updateEstimateUI() {
@@ -1587,16 +1987,14 @@
         const sizeLabel = state.size.toFixed(1).replace('.', ',') + ' м';
         document.getElementById('size-display').textContent = sizeLabel;
 
-        const execLabel = state.exec === 'turnkey'
-          ? 'под ключ с доставкой и монтажом'
-          : 'комплект деталей с распилом, кромкой ПВХ 1–2 мм и присадкой';
+        document.getElementById('price-gtv').textContent = est.gtvText;
+        document.getElementById('price-blum').textContent = est.blumText;
+        document.getElementById('hw-col-gtv').classList.toggle('selected', state.hw === 'gtv');
+        document.getElementById('hw-col-blum').classList.toggle('selected', state.hw === 'blum');
 
-        const kindWord = state.product === 'kitchen' ? 'Кухня' : 'Шкаф';
-        document.getElementById('price-range').textContent = est.text;
-        document.getElementById('price-summary').textContent =
-          `${kindWord}: ${est.cfg.name.toLowerCase()} ${sizeLabel} · ${est.fac.name} · ${est.o1.name} (${execLabel}).`;
-        document.getElementById('term-val').textContent =
-          state.exec === 'cutkit' ? '5–10 раб. дней' : est.cat.term;
+        document.getElementById('price-summary').textContent = est.summary;
+        document.getElementById('breakdown-bar').textContent = est.breakdown;
+        document.getElementById('term-val').textContent = est.term;
       }
 
       function renderControls() {
@@ -1605,6 +2003,7 @@
         document.getElementById('size-hint').textContent = cat.sizeHint;
         document.getElementById('mat-tag').textContent = cat.tag;
         document.getElementById('extra-label').textContent = cat.extraLabel;
+        document.getElementById('drawers-label').textContent = cat.drawersLabel;
         document.getElementById('opt1-label').textContent = cat.opt1Label;
 
         const slider = document.getElementById('size-slider');
@@ -1613,7 +2012,10 @@
         slider.step = cat.step;
         slider.value = state.size;
 
-        // Config tiles
+        document.getElementById('corpus-hint').textContent = state.corpus === 'egger'
+          ? 'Egger плотнее базовой плиты, надёжнее держит крепёж и даёт широкую складскую палитру декоров.'
+          : 'Базовый плитный материал 18 мм для эконом-комплектаций и типовых корпусов.';
+
         const cfgGrid = document.getElementById('config-grid');
         cfgGrid.innerHTML = cat.configs.map(c => `
           <button type="button" class="config-tile ${c.id === state.config ? 'selected' : ''}" data-config="${c.id}">
@@ -1631,7 +2033,6 @@
           });
         });
 
-        // Size presets
         const presetRow = document.getElementById('size-presets');
         presetRow.innerHTML = cat.presets.map(len => {
           const active = Math.abs(len - state.size) < 0.05 ? 'selected' : '';
@@ -1645,7 +2046,6 @@
           });
         });
 
-        // Extras
         const extraRow = document.getElementById('extra-row');
         extraRow.innerHTML = cat.extras.map(ex => `
           <button type="button" class="pill ${ex.id === state.extra ? 'selected' : ''}" data-extra="${ex.id}">${ex.name}</button>
@@ -1657,7 +2057,17 @@
           });
         });
 
-        // Facades
+        const drwRow = document.getElementById('drawers-row');
+        drwRow.innerHTML = cat.drawers.map(d => `
+          <button type="button" class="pill ${d.id === state.drawers ? 'selected' : ''}" data-drawers="${d.id}">${d.name}</button>
+        `).join('');
+        drwRow.querySelectorAll('.pill').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.drawers = btn.dataset.drawers;
+            renderControls();
+          });
+        });
+
         const facList = document.getElementById('facade-list');
         facList.innerHTML = cat.facades.map(f => `
           <button type="button" class="facade-item ${f.id === state.facade ? 'selected' : ''}" data-facade="${f.id}">
@@ -1676,7 +2086,6 @@
           });
         });
 
-        // Opt1
         const opt1Row = document.getElementById('opt1-row');
         opt1Row.innerHTML = cat.opt1.map(o => `
           <button type="button" class="pill ${o.id === state.opt1 ? 'selected' : ''}" data-opt1="${o.id}">${o.name}</button>
@@ -1688,6 +2097,7 @@
           });
         });
 
+        renderProjectSpec();
         updateEstimateUI();
       }
 
@@ -1709,15 +2119,15 @@
               </div>
 
               <div class="lead-kv">
-                <span class="lead-k">Изделие</span>
+                <span class="lead-k">Проект / базы</span>
                 <span class="lead-v">${lead.item}</span>
-                <span class="lead-k">Материалы</span>
+                <span class="lead-k">Корпус и фасад</span>
                 <span class="lead-v">${lead.material}</span>
-                <span class="lead-k">Исполнение</span>
+                <span class="lead-k">Комплектация</span>
                 <span class="lead-v">${lead.exec}</span>
-                <span class="lead-k">Вилка цены</span>
+                <span class="lead-k">2 сметы КП</span>
                 <span class="lead-v num">${lead.price}</span>
-                <span class="lead-k">Замер / связь</span>
+                <span class="lead-k">Следующий шаг</span>
                 <span class="lead-v">${lead.visit}</span>
               </div>
 
@@ -1754,8 +2164,49 @@
         if (tabName === 'owner') track('tab_owner');
       }
 
+      function setEntryMode(mode) {
+        state.mode = mode;
+        document.querySelectorAll('#entry-mode-switch .mode-btn').forEach(b => {
+          b.classList.toggle('selected', b.dataset.mode === mode);
+        });
+        document.getElementById('project-mode-section').classList.toggle('active', mode === 'project');
+        document.getElementById('modular-mode-wrap').style.display = mode === 'modular' ? 'flex' : 'none';
+        updateEstimateUI();
+      }
+
       document.querySelectorAll('.tab-btn').forEach(btn => {
         btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      document.querySelectorAll('#entry-mode-switch .mode-btn').forEach(btn => {
+        btn.addEventListener('click', () => setEntryMode(btn.dataset.mode));
+      });
+
+      document.querySelectorAll('#sample-presets .sample-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#sample-presets .sample-btn').forEach(b => b.classList.remove('selected'));
+          btn.classList.add('selected');
+          state.sample = btn.dataset.sample;
+          state.uploadedName = '';
+          renderProjectSpec();
+          updateEstimateUI();
+        });
+      });
+
+      document.getElementById('project-file-input').addEventListener('change', e => {
+        const f = e.target.files && e.target.files[0];
+        if (f) {
+          state.uploadedName = f.name;
+          renderProjectSpec();
+          updateEstimateUI();
+        }
+      });
+
+      document.querySelectorAll('#hw-compare-grid .hw-col').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.hw = btn.dataset.hw;
+          updateEstimateUI();
+        });
       });
 
       document.querySelectorAll('#product-switch .prod-btn').forEach(btn => {
@@ -1769,6 +2220,7 @@
           state.config = cat.defaultConfig;
           state.size = cat.defaultSize;
           state.extra = cat.defaultExtra;
+          state.drawers = cat.defaultDrawers;
           state.facade = cat.defaultFacade;
           state.opt1 = cat.defaultOpt1;
           renderControls();
@@ -1789,11 +2241,12 @@
             document.querySelectorAll(`#${rowId} .pill`).forEach(b => b.classList.remove('selected'));
             btn.classList.add('selected');
             state[key] = btn.dataset[attr];
-            updateEstimateUI();
+            renderControls();
           });
         });
       }
 
+      bindPillRow('corpus-row', 'corpus', 'corpus');
       bindPillRow('exec-row', 'exec', 'exec');
       bindPillRow('visit-row', 'visit', 'visit');
       bindPillRow('slot-row', 'slot', 'slot');
@@ -1805,29 +2258,25 @@
 
         const name = nameRaw || 'Покупатель (пример)';
         const phone = phoneRaw || '+375 (29) •••-93-00';
-        const sizeStr = state.size.toFixed(1).replace('.', ',') + ' м';
-        const kindLabel = state.product === 'kitchen' ? 'Кухня' : 'Шкаф-купе';
-        const execLabel = state.exec === 'turnkey'
-          ? 'Под ключ с доставкой и монтажом Кирасир'
-          : 'Комплект деталей (распил Altendorf + ПВХ + присадка)';
+        const modeTag = state.mode === 'project' ? 'Дизайн-проект / эскиз' : 'Модульный расчёт';
 
         leads.unshift({
           id: 'lead-user-' + Date.now(),
           fresh: true,
-          badge: 'Только что · ваш тест',
+          badge: `Только что · ${modeTag}`,
           name,
           phone,
-          item: `${kindLabel} · ${est.cfg.name} · ${sizeStr} · ${est.ext.name}`,
-          material: `${est.fac.name} + ${est.o1.name}`,
-          exec: execLabel,
-          price: est.text,
+          item: est.leadItem,
+          material: est.leadMat,
+          exec: est.leadExec,
+          price: `GTV: ${est.gtvText} · Blum: ${est.blumText} (выбран ${state.hw.toUpperCase()})`,
           visit: `${state.visit} · ${state.slot}`,
           status: 'Новая'
         });
 
         renderStaff();
         document.getElementById('confirm-text').textContent =
-          `${name}: расчёт (${kindLabel.toLowerCase()}, ${est.text}) и окно «${state.visit}, ${state.slot}» добавлены менеджеру во вкладку «Сотрудник».`;
+          `${name}: спецификация (${est.activeText}) и шаг «${state.visit}, ${state.slot}» переданы менеджеру во вкладку «Сотрудник».`;
         document.getElementById('confirm-box').classList.add('show');
         track('calc_submit');
       });
@@ -1842,11 +2291,12 @@
       renderControls();
       renderStaff();
 
-      if (screen === '2' || screen === 'wardrobe') {
-        const wBtn = document.querySelector('#product-switch .prod-btn[data-product="wardrobe"]');
-        if (wBtn) wBtn.click();
+      if (screen === '2' || screen === 'project') {
+        setEntryMode('project');
+        const hero = document.getElementById('hero-section');
+        if (hero) hero.style.display = 'none';
       } else if (screen === '3' || screen === 'estimate') {
-        ['hero-section', 'product-section', 'layout-section'].forEach(id => {
+        ['hero-section', 'entry-mode-switch', 'product-section', 'layout-section'].forEach(id => {
           const el = document.getElementById(id);
           if (el) el.style.display = 'none';
         });

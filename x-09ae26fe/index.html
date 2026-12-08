@@ -1054,6 +1054,93 @@
       color: var(--umber);
       line-height: 1.42;
     }
+  
+    .ws-mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--sand-light);
+      border: 1px solid var(--border-soft);
+      padding: 5px;
+      border-radius: 16px;
+    }
+    .ws-mode-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      border-radius: 12px;
+      padding: 9px 8px;
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--umber);
+      cursor: pointer;
+      text-align: center;
+      line-height: 1.25;
+    }
+    .ws-mode-btn.selected {
+      background: var(--white);
+      color: var(--charcoal);
+      box-shadow: 0 3px 10px rgba(108, 88, 77, 0.1);
+    }
+    .ws-mode-sub {
+      display: block;
+      font-size: 10.6px;
+      font-weight: 400;
+      color: var(--gray-muted);
+      margin-top: 2px;
+    }
+    .ws-proj-card { display: none; }
+    .ws-proj-card.active { display: block; }
+    .ws-proj-drop {
+      border: 1.5px dashed var(--beige);
+      background: var(--beige-soft);
+      border-radius: 14px;
+      padding: 13px;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+    .ws-proj-sample {
+      appearance: none;
+      width: 100%;
+      text-align: left;
+      border: 1.5px solid var(--border-soft);
+      background: var(--white-fc);
+      border-radius: 12px;
+      padding: 9px 11px;
+      font-family: var(--font-sans);
+      cursor: pointer;
+      margin-bottom: 7px;
+    }
+    .ws-proj-sample.selected {
+      border-color: var(--beige);
+      background: var(--beige-soft);
+    }
+    .ws-hw-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin: 10px 0;
+    }
+    .ws-hw-col {
+      appearance: none;
+      text-align: left;
+      border: 1.5px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 13px;
+      padding: 10px;
+      color: var(--white);
+      font-family: var(--font-sans);
+      cursor: pointer;
+    }
+    .ws-hw-col.selected {
+      border-color: #f0d5b3;
+      background: rgba(178, 139, 94, 0.34);
+    }
+    .ws-hw-tag { display: block; font-size: 11px; font-weight: 600; color: #f3dec2; margin-bottom: 3px; }
+    .ws-hw-val { display: block; font-size: 18.5px; font-weight: 600; color: var(--white); line-height: 1.18; }
+    .ws-hw-sub { display: block; font-size: 10.6px; color: rgba(255, 255, 255, 0.78); line-height: 1.3; margin-top: 4px; }
+
   </style>
 </head>
 <body>
@@ -1132,6 +1219,40 @@
           </div>
         </section>
 
+        <div class="ws-mode-switch" id="ws-mode-switch">
+          <button type="button" class="ws-mode-btn selected" data-mode="modular">
+            Собрать по модулям
+            <span class="ws-mode-sub">Базы, фасады и фурнитура</span>
+          </button>
+          <button type="button" class="ws-mode-btn" data-mode="project">
+            Есть дизайн-проект
+            <span class="ws-mode-sub">PDF развёрток / эскиз от руки</span>
+          </button>
+        </div>
+
+        <section class="soft-card ws-proj-card" id="ws-project-section">
+          <h2>Быстрый просчёт КП по вашему дизайн-проекту</h2>
+          <div class="ws-proj-drop">
+            <div style="font-size:13.2px;font-weight:600;color:var(--charcoal);margin-bottom:4px;">Прикрепите проект дизайнера интерьера или фото эскиза</div>
+            <div style="font-size:11.8px;color:var(--umber);margin-bottom:9px;">В среднем+ сегменте большинство заказов идут по готовым развёрткам: система сама выделяет модули, фасады и считает КП на GTV и Blum.</div>
+            <label style="display:inline-block;padding:8px 14px;border-radius:30px;background:var(--beige);color:var(--white);font-size:12px;font-weight:500;cursor:pointer;">
+              Выбрать PDF / фото (тест)
+              <input type="file" id="ws-file-input" accept=".pdf,image/*" style="display:none;">
+            </label>
+          </div>
+          <button type="button" class="ws-proj-sample selected" data-proj="ws1">
+            <strong style="display:block;font-size:12.6px;color:var(--charcoal);">PDF дизайн-проекта: угловая кухня 3,6 × 2,0 м в потолок</strong>
+            <span style="font-size:11.3px;color:var(--umber);">Крашеный МДФ Egger 19 мм (двусторонний окрас Renner + фрезеровка), витрины с LED Makmart, 6 ящиков (кредит 4%)</span>
+          </button>
+          <button type="button" class="ws-proj-sample" data-proj="ws2">
+            <strong style="display:block;font-size:12.6px;color:var(--charcoal);">Эскиз ниши с размерами: распашной шкаф 2,8 × 2,70 м</strong>
+            <span style="font-size:11.3px;color:var(--umber);">Корпус Egger 18 мм, фасады эмаль RAL с фрезеровкой, 4 выдвижных ящика + подсветка</span>
+          </button>
+          <div id="ws-proj-parsed" style="font-size:12px;color:var(--umber);background:var(--sand-light);border-radius:12px;padding:10px 11px;line-height:1.42;">
+            Спецификация распознана: верхние и нижние базы, антресоли-витрины, вырезы под мойку и ПММ 600. Ниже сравнение сметы на GTV и Blum/Hettich.
+          </div>
+        </section>
+
         <section class="soft-card" id="config-section">
           <h2 id="config-heading">Планировка кухни</h2>
           <div class="config-grid" id="config-grid"></div>
@@ -1169,8 +1290,19 @@
         </section>
 
         <section class="estimate-card" id="estimate-section">
-          <div class="estimate-label">Ориентир стоимости · собственное производство</div>
-          <div class="estimate-price num" id="price-range">8 500 – 10 100 BYN</div>
+          <div class="estimate-label">Модульный расчёт в двух комплектациях фурнитуры</div>
+          <div class="ws-hw-grid" id="ws-hw-grid">
+            <button type="button" class="ws-hw-col" data-wshw="gtv" id="ws-col-gtv">
+              <span class="ws-hw-tag">Фурнитура GTV (Польша)</span>
+              <span class="ws-hw-val num" id="ws-price-gtv">6 900 – 7 300 BYN</span>
+              <span class="ws-hw-sub">Та же присадка и доводчики, вдвое доступнее на ящиках</span>
+            </button>
+            <button type="button" class="ws-hw-col selected" data-wshw="blum" id="ws-col-blum">
+              <span class="ws-hw-tag">Blum / Hettich (Австрия / ФРГ)</span>
+              <span class="ws-hw-val num" id="price-range">8 100 – 8 600 BYN</span>
+              <span class="ws-hw-sub">Tandembox / AvanTech You – максимальный ресурс 20 лет</span>
+            </button>
+          </div>
           <div class="estimate-desc" id="price-summary"></div>
 
           <div class="perks-grid">
@@ -1348,7 +1480,6 @@
             <div class="case-text">
               Интерактивный подбор мебели на сайте и персональные письма: «За 9 месяцев 69% записей на дизайн-консультации пришли из писем; лидов в 30 раз больше; конверсия лида в продажу 8,84%; открываемость писем 42,75%».
             </div>
-            <div class="case-meta">По данным компании-поставщика платформы (первоисточник в базе кейсов)</div>
           </div>
 
           <div class="case-item">
@@ -1356,7 +1487,6 @@
             <div class="case-text">
               Автоматическая обработка типовых обращений покупателей мебели: «Ответы на 80% быстрее; повторных обращений на 30% меньше; удовлетворённость +20% за первые 90 дней».
             </div>
-            <div class="case-meta">По данным компании-поставщика решения (первоисточник в базе кейсов)</div>
           </div>
         </div>
       </div>
@@ -1432,8 +1562,8 @@
           facades: [
             {
               id: 'egger',
-              name: 'ЛДСП Egger (монохром и дерево)',
-              note: 'Дуб Фореста, Дуб Бельмонт, Серая галька · корпус 18 мм',
+              name: 'ЛДСП Egger 18 мм (Дуб Фореста, Бельмонт, Серая галька)',
+              note: 'Плотная австрийская плита с глубокой текстурой в регистр – крепко держит петли и не боится бытовых ударов',
               swatch: 'linear-gradient(135deg, #d4be9e 0%, #b59874 100%)',
               tier: 'база',
               factor: 1.0,
@@ -1441,8 +1571,8 @@
             },
             {
               id: 'supramat',
-              name: 'AGT Supramat / Alvic / Cleaf',
-              note: 'Матовый софт-тач или глянец, профиль Gola без ручек',
+              name: 'МДФ-панели AGT Supramat / Alvic / Cleaf',
+              note: 'Бархатный софт-тач на основе МДФ без отпечатков пальцев, интеграция профиля Gola без ручек',
               swatch: 'linear-gradient(135deg, #e5e0d8 0%, #c8c1b6 100%)',
               tier: '+18%',
               factor: 1.18,
@@ -1450,20 +1580,38 @@
             },
             {
               id: 'mdf_paint',
-              name: 'Крашеный МДФ Egger 19 мм (эмаль Renner)',
-              note: 'Матовая эмаль RAL / NCS или 3D-фрезеровка нашего цеха',
+              name: 'Крашеный МДФ Egger 19 мм гладкий (1-стор. эмаль Renner)',
+              note: 'Бесшовная итальянская эмаль RAL / NCS снаружи и практичная белая ламинация внутри без переплаты',
               swatch: 'linear-gradient(135deg, #f6f2eb 0%, #dfd6c7 100%)',
-              tier: '+30%',
-              factor: 1.30,
+              tier: '+26%',
+              factor: 1.26,
               credit4: true
             },
             {
-              id: 'veneer_glass',
-              name: 'Эмаль + шпон дуба и витрины в рамке',
-              note: 'Стекло с подсветкой LED Makmart, натуральные текстуры',
+              id: 'veneer_mdf',
+              name: 'Натуральный шпон дуба на МДФ + витрины LED Makmart',
+              note: 'Живой рисунок дерева со стабильной геометрией МДФ – по стоимости сопоставим со сложной эмалью',
+              swatch: 'linear-gradient(135deg, #b5895a 0%, #7a5530 100%)',
+              tier: '+36%',
+              factor: 1.36,
+              credit4: true
+            },
+            {
+              id: 'mdf_cnc_2s',
+              name: 'Крашеный МДФ с 3D-фрезеровкой / двусторонний окрас',
+              note: 'Окрашен в цвет и снаружи, и внутри шкафа при открывании + фрезеровка на станках нашего цеха на Тимирязева',
+              swatch: 'linear-gradient(135deg, #ded7cb 0%, #b3aa9c 100%)',
+              tier: '+42%',
+              factor: 1.42,
+              credit4: true
+            },
+            {
+              id: 'solid_oak',
+              name: 'Сборный филёнчатый массив дуба под маслом и воском',
+              note: 'Столярная сборная филёнка из натурального массива (премиум-класс, почти ×1,85 к базовому МДФ)',
               swatch: 'linear-gradient(135deg, #8b6543 0%, #5c3f28 100%)',
-              tier: '+45%',
-              factor: 1.45,
+              tier: '+82%',
+              factor: 1.82,
               credit4: true
             }
           ],
@@ -1676,16 +1824,28 @@
         const o1 = findById(cat.opt1, state.opt1);
         const o2 = findById(cat.opt2, state.opt2);
 
-        const base = Math.max(cat.minTotal, state.size * cat.basePerMeter * cfg.factor * ext.factor * fac.factor);
-        const low = round100(base + o1.add + o2.add);
-        const high = round100(low * 1.19);
+        let base = Math.max(cat.minTotal, state.size * cat.basePerMeter * cfg.factor * ext.factor * fac.factor);
+        if (state.wsMode === 'project') {
+          base = (state.wsProj === 'ws2') ? 4100 : 7600;
+        }
+        const gtvLow = round100(base + o1.add);
+        const gtvHigh = gtvLow + 400;
+        const blumDelta = (state.product === 'wardrobe' || state.wsProj === 'ws2') ? 680 : 1200;
+        const blumLow = round100(base + o1.add + blumDelta);
+        const blumHigh = blumLow + 500;
+        const useGtv = (state.opt2 === 'gtv' || state.opt2 === 'w_gtv');
+        const low = useGtv ? gtvLow : blumLow;
+        const high = useGtv ? gtvHigh : blumHigh;
         const perMonth = Math.round(low / 30) * 10;
         return {
           low,
           high,
+          gtvText: fmtNum(gtvLow) + ' – ' + fmtNum(gtvHigh) + ' BYN',
+          blumText: fmtNum(blumLow) + ' – ' + fmtNum(blumHigh) + ' BYN',
+          useGtv,
           text: fmtNum(low) + ' – ' + fmtNum(high) + ' BYN',
           monthly: 'от ' + fmtNum(perMonth) + ' BYN / мес',
-          credit4: fac.credit4
+          credit4: (state.wsMode === 'project') ? true : fac.credit4
         };
       }
 
@@ -1821,7 +1981,10 @@
         }
 
         const price = computePrice();
-        document.getElementById('price-range').textContent = price.text;
+        document.getElementById('ws-price-gtv').textContent = price.gtvText;
+        document.getElementById('price-range').textContent = price.blumText;
+        document.getElementById('ws-col-gtv').classList.toggle('selected', price.useGtv);
+        document.getElementById('ws-col-blum').classList.toggle('selected', !price.useGtv);
         document.getElementById('installment-val').textContent = price.monthly;
 
         const kindLabel = state.product === 'kitchen' ? 'Кухня' : 'Шкаф';
@@ -2003,6 +2166,43 @@
         });
       }
 
+      document.querySelectorAll('#ws-hw-grid .ws-hw-col').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const isGtv = btn.dataset.wshw === 'gtv';
+          state.opt2 = state.product === 'wardrobe' ? (isGtv ? 'w_gtv' : 'w_blum') : (isGtv ? 'gtv' : 'blum');
+          renderCatalogControls();
+        });
+      });
+      document.querySelectorAll('#ws-mode-switch .ws-mode-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.wsMode = btn.dataset.mode;
+          document.querySelectorAll('#ws-mode-switch .ws-mode-btn').forEach(b => b.classList.toggle('selected', b === btn));
+          document.getElementById('ws-project-section').classList.toggle('active', state.wsMode === 'project');
+          ['config-section', 'size-section', 'facade-section', 'hardware-section'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.style.display = (state.wsMode === 'project') ? 'none' : '';
+          });
+          updateEstimateUI();
+        });
+      });
+      document.querySelectorAll('#ws-project-section .ws-proj-sample').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#ws-project-section .ws-proj-sample').forEach(b => b.classList.toggle('selected', b === btn));
+          state.wsProj = btn.dataset.proj;
+          updateEstimateUI();
+        });
+      });
+      const wsFile = document.getElementById('ws-file-input');
+      if (wsFile) {
+        wsFile.addEventListener('change', e => {
+          const f = e.target.files && e.target.files[0];
+          if (f) {
+            document.getElementById('ws-proj-parsed').textContent =
+              'Файл «' + f.name + '» принят: выделены модули, фасады и фурнитура. Ниже сравнение сметы на GTV и Blum/Hettich.';
+            updateEstimateUI();
+          }
+        });
+      }
       track('open');
     })();
   </script>
