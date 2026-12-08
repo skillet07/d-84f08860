@@ -1,0 +1,1800 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="demo-screens" content="4">
+  <title>Вуд Шайн (W/S) Минск – Расчёт кухни и шкафа за минуту (демо-концепт)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --canvas: #fcfaf8;
+      --bone: #f4efe8;
+      --sand: #e4dace;
+      --ink: #18120d;
+      --ink-soft: #4d4239;
+      --ink-muted: #6c584d;
+      --oak: #906739;
+      --oak-bright: #b28b5e;
+      --oak-tint: #f8f2ea;
+      --rule: #18120d;
+      --rule-soft: #d5cbbe;
+      --forest: #1f5438;
+      --forest-bg: #eef5f1;
+      --font-sans: 'Golos Text', 'Helvetica Neue', Arial, sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    ::selection {
+      background: var(--oak);
+      color: var(--canvas);
+    }
+
+    html {
+      scrollbar-width: thin;
+      scrollbar-color: var(--ink-muted) var(--bone);
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #e8e1d7;
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.46;
+      caret-color: var(--oak);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--oak);
+      outline-offset: 2px;
+    }
+
+    a {
+      text-underline-offset: 3px;
+    }
+
+    .num {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .app {
+      max-width: 430px;
+      min-height: 100vh;
+      margin: 0 auto;
+      background: var(--canvas);
+      border-left: 1px solid var(--rule-soft);
+      border-right: 1px solid var(--rule-soft);
+      display: flex;
+      flex-direction: column;
+    }
+
+    @media (max-width: 430px) {
+      .app {
+        border-left: none;
+        border-right: none;
+      }
+    }
+
+    .disclaimer {
+      background: var(--ink);
+      color: #ede5db;
+      font-size: 11px;
+      line-height: 1.35;
+      padding: 8px 16px;
+      text-align: center;
+    }
+
+    .header {
+      padding: 16px 16px 14px;
+      border-bottom: 1px solid var(--rule);
+      background: var(--canvas);
+    }
+
+    .header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .brand {
+      font-size: 19px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-mark {
+      color: var(--oak);
+      font-weight: 500;
+    }
+
+    .header-tag {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      border: 1px solid var(--rule-soft);
+      padding: 2px 7px;
+      background: var(--bone);
+    }
+
+    .header-meta {
+      margin-top: 6px;
+      font-size: 12px;
+      color: var(--ink-soft);
+      line-height: 1.38;
+    }
+
+    /* Sticky 3-role navigation */
+    .tabs {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: var(--canvas);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .tab-btn {
+      appearance: none;
+      border: none;
+      border-right: 1px solid var(--rule-soft);
+      background: var(--canvas);
+      color: var(--ink-soft);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 13px 6px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.16s cubic-bezier(0.16, 1, 0.3, 1), color 0.16s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .tab-btn:last-child {
+      border-right: none;
+    }
+
+    .tab-btn[aria-selected="true"] {
+      background: var(--ink);
+      color: var(--canvas);
+    }
+
+    .tab-count {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 11px;
+      padding: 1px 5px;
+      border: 1px solid currentColor;
+      line-height: 1.25;
+    }
+
+    .panel {
+      display: none;
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    .section {
+      padding: 22px 16px 20px;
+      border-bottom: 1px solid var(--rule-soft);
+    }
+
+    .section-bone {
+      background: var(--bone);
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 23px;
+      font-weight: 600;
+      line-height: 1.16;
+      letter-spacing: -0.025em;
+      text-wrap: balance;
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: 17px;
+      font-weight: 600;
+      line-height: 1.24;
+      letter-spacing: -0.015em;
+      text-wrap: balance;
+    }
+
+    .subcopy {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink-soft);
+    }
+
+    /* Product type switch: Kitchen vs Wardrobe */
+    .product-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .prod-btn {
+      appearance: none;
+      border: 1px solid var(--rule-soft);
+      background: var(--canvas);
+      color: var(--ink);
+      padding: 12px 12px;
+      text-align: left;
+      font-family: var(--font-sans);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .prod-btn:hover {
+      border-color: var(--ink);
+    }
+
+    .prod-btn.selected {
+      background: var(--ink);
+      color: var(--canvas);
+      border-color: var(--ink);
+    }
+
+    .prod-btn-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .prod-title {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .prod-sub {
+      font-size: 12px;
+      color: var(--ink-muted);
+      line-height: 1.3;
+    }
+
+    .prod-btn.selected .prod-sub {
+      color: #d7cbc0;
+    }
+
+    /* Configuration blueprint grid */
+    .config-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .config-btn {
+      appearance: none;
+      width: 100%;
+      text-align: left;
+      background: var(--canvas);
+      border: 1px solid var(--rule-soft);
+      padding: 12px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      color: var(--ink);
+      font-family: var(--font-sans);
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .config-btn:hover {
+      border-color: var(--ink);
+    }
+
+    .config-btn.selected {
+      border-color: var(--ink);
+      background: var(--oak-tint);
+      box-shadow: inset 0 0 0 1px var(--ink);
+    }
+
+    .config-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .config-name {
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1.2;
+    }
+
+    .config-note {
+      font-size: 12px;
+      color: var(--ink-soft);
+      line-height: 1.32;
+    }
+
+    .blueprint-svg {
+      width: 34px;
+      height: 24px;
+      stroke: var(--ink);
+      fill: none;
+      stroke-width: 1.5;
+      flex-shrink: 0;
+    }
+
+    .config-btn.selected .blueprint-svg {
+      stroke: var(--oak);
+    }
+
+    /* Size slider & presets */
+    .dim-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 8px;
+    }
+
+    .dim-value {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 26px;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+    }
+
+    .dim-caption {
+      font-size: 12px;
+      color: var(--ink-soft);
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 2px;
+      background: var(--ink);
+      outline: none;
+      margin: 10px 0 14px;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      background: var(--oak);
+      border: 2px solid var(--canvas);
+      outline: 1px solid var(--ink);
+      cursor: pointer;
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 22px;
+      height: 22px;
+      border-radius: 0;
+      background: var(--oak);
+      border: 2px solid var(--canvas);
+      outline: 1px solid var(--ink);
+      cursor: pointer;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip {
+      appearance: none;
+      background: var(--canvas);
+      border: 1px solid var(--rule-soft);
+      padding: 7px 11px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      color: var(--ink);
+      cursor: pointer;
+      transition: background 0.12s ease, border-color 0.12s ease;
+    }
+
+    .chip:hover {
+      border-color: var(--ink);
+    }
+
+    .chip.num {
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+
+    .chip.selected {
+      background: var(--ink);
+      color: var(--canvas);
+      border-color: var(--ink);
+    }
+
+    .sub-group {
+      margin-top: 16px;
+    }
+
+    .sub-label {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-soft);
+      margin-bottom: 8px;
+    }
+
+    /* Facades list */
+    .facade-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .facade-row {
+      appearance: none;
+      width: 100%;
+      text-align: left;
+      background: var(--canvas);
+      border: 1px solid var(--rule-soft);
+      padding: 11px 12px;
+      cursor: pointer;
+      display: grid;
+      grid-template-columns: 28px 1fr auto;
+      align-items: center;
+      gap: 12px;
+      color: var(--ink);
+      font-family: var(--font-sans);
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+
+    .facade-row:hover {
+      border-color: var(--ink);
+    }
+
+    .facade-row.selected {
+      border-color: var(--ink);
+      background: var(--oak-tint);
+      box-shadow: inset 0 0 0 1px var(--ink);
+    }
+
+    .swatch {
+      width: 28px;
+      height: 28px;
+      border: 1px solid rgba(24, 18, 13, 0.25);
+    }
+
+    .facade-rate {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 11px;
+      color: var(--oak);
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .credit-pill {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--forest);
+      background: var(--forest-bg);
+      border: 1px solid rgba(31, 84, 56, 0.3);
+      padding: 1px 6px;
+    }
+
+    /* Price estimate block */
+    .estimate-sheet {
+      background: var(--ink);
+      color: var(--canvas);
+      padding: 18px 16px;
+      box-shadow: 0 10px 24px rgba(24, 18, 13, 0.12);
+    }
+
+    .estimate-title {
+      font-size: 12px;
+      color: #d6cabe;
+    }
+
+    .estimate-price {
+      margin-top: 4px;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 27px;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .estimate-config {
+      margin-top: 8px;
+      font-size: 13px;
+      color: #e6ddd2;
+      line-height: 1.42;
+    }
+
+    .finance-grid {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid #3a3028;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      font-size: 12px;
+    }
+
+    .finance-key {
+      display: block;
+      color: #bfb1a2;
+      font-size: 11px;
+      margin-bottom: 2px;
+    }
+
+    .finance-val {
+      color: var(--canvas);
+      font-weight: 500;
+    }
+
+    .credit-banner {
+      margin-top: 12px;
+      padding: 8px 10px;
+      background: #281f18;
+      border: 1px solid #524030;
+      font-size: 12px;
+      color: #efe5d8;
+      line-height: 1.38;
+    }
+
+    .estimate-note {
+      margin-top: 12px;
+      font-size: 11px;
+      color: #bfb1a2;
+      line-height: 1.38;
+    }
+
+    /* Form fields */
+    .booking-block {
+      margin-top: 22px;
+    }
+
+    .field {
+      margin-top: 12px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 12px;
+      color: var(--ink-soft);
+      margin-bottom: 5px;
+    }
+
+    .input {
+      width: 100%;
+      border: 1px solid var(--rule);
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      padding: 11px 12px;
+      border-radius: 0;
+    }
+
+    .input::placeholder {
+      color: var(--ink-muted);
+      opacity: 0.85;
+    }
+
+    .input:focus {
+      background: var(--oak-tint);
+    }
+
+    .btn-primary {
+      appearance: none;
+      width: 100%;
+      margin-top: 16px;
+      background: var(--oak);
+      color: var(--canvas);
+      border: 1px solid var(--oak);
+      padding: 14px 16px;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--ink);
+      border-color: var(--ink);
+    }
+
+    .btn-secondary {
+      appearance: none;
+      width: 100%;
+      margin-top: 10px;
+      background: var(--canvas);
+      color: var(--ink);
+      border: 1px solid var(--rule);
+      padding: 12px 14px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover {
+      background: var(--sand);
+    }
+
+    .confirm-sheet {
+      display: none;
+      border: 1px solid var(--forest);
+      background: var(--forest-bg);
+      padding: 15px;
+      margin-top: 14px;
+    }
+
+    .confirm-sheet.show {
+      display: block;
+    }
+
+    .confirm-head {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--forest);
+      margin: 0 0 6px;
+    }
+
+    /* Staff view: flat ledger items separated by 1px rules */
+    .lead-item {
+      border: 1px solid var(--rule);
+      background: var(--canvas);
+      padding: 14px;
+      margin-top: 12px;
+    }
+
+    .lead-item.fresh {
+      background: var(--oak-tint);
+      border-color: var(--oak);
+    }
+
+    .lead-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .badge {
+      font-size: 11px;
+      font-weight: 500;
+      padding: 2px 7px;
+      border: 1px solid var(--rule-soft);
+      background: var(--bone);
+      color: var(--ink-soft);
+    }
+
+    .badge-new {
+      border-color: var(--oak);
+      background: #f5e6d3;
+      color: #5e3f1d;
+    }
+
+    .badge-ok {
+      border-color: var(--forest);
+      background: var(--forest-bg);
+      color: var(--forest);
+    }
+
+    .kv-table {
+      display: grid;
+      grid-template-columns: 108px 1fr;
+      gap: 6px 10px;
+      font-size: 13px;
+      margin: 10px 0;
+      padding-top: 10px;
+      border-top: 1px solid var(--rule-soft);
+    }
+
+    .kv-k {
+      color: var(--ink-soft);
+    }
+
+    .kv-v {
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .status-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--rule-soft);
+    }
+
+    .st-btn {
+      appearance: none;
+      background: var(--canvas);
+      border: 1px solid var(--rule-soft);
+      padding: 8px 4px;
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .st-btn.active {
+      background: var(--ink);
+      color: var(--canvas);
+      border-color: var(--ink);
+    }
+
+    /* Owner report */
+    .summary-ledger {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border: 1px solid var(--rule);
+      background: var(--canvas);
+      margin-top: 12px;
+    }
+
+    .summary-cell {
+      padding: 13px 12px;
+      border-right: 1px solid var(--rule-soft);
+      border-bottom: 1px solid var(--rule-soft);
+    }
+
+    .summary-cell:nth-child(2n) {
+      border-right: none;
+    }
+
+    .summary-cell:nth-last-child(-n+2) {
+      border-bottom: none;
+    }
+
+    .summary-num {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 24px;
+      font-weight: 500;
+      line-height: 1.1;
+    }
+
+    .summary-desc {
+      margin-top: 5px;
+      font-size: 12px;
+      color: var(--ink-soft);
+      line-height: 1.32;
+    }
+
+    .demand-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      margin-top: 12px;
+    }
+
+    .demand-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+
+    .demand-track {
+      height: 6px;
+      background: var(--sand);
+      width: 100%;
+    }
+
+    .demand-fill {
+      height: 100%;
+      background: var(--oak);
+    }
+
+    .case-block {
+      padding: 13px 0;
+      border-top: 1px solid var(--rule-soft);
+    }
+
+    .case-block:first-of-type {
+      border-top: none;
+      padding-top: 4px;
+    }
+
+    .case-title {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .case-body {
+      margin: 5px 0 4px;
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--ink);
+    }
+
+    .case-source {
+      font-size: 11px;
+      color: var(--ink-soft);
+    }
+
+    .contact-footer {
+      background: var(--bone);
+      padding: 22px 16px 28px;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .contact-link {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      padding: 12px 10px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid var(--rule);
+      color: var(--ink);
+      background: var(--canvas);
+    }
+
+    .contact-link.primary {
+      background: var(--ink);
+      color: var(--canvas);
+    }
+
+    .legal-note {
+      margin-top: 14px;
+      font-size: 11px;
+      color: var(--ink-soft);
+      line-height: 1.42;
+    }
+  </style>
+</head>
+<body>
+  <div class="app" id="app">
+    <div class="disclaimer">
+      Демо-концепт. Не официальный сайт компании. Данные – из открытых источников на 08.12.2026
+    </div>
+
+    <header class="header">
+      <div class="header-row">
+        <div class="brand">ВУД ШАЙН <span class="brand-mark">· W/S</span></div>
+        <div class="header-tag">Мини-приложение</div>
+      </div>
+      <div class="header-meta">
+        Магазин: ул. Богдановича, 153Б (пав. 201) · Цех: ул. Тимирязева, 29 · пн–сб 11:00–19:00
+      </div>
+    </header>
+
+    <nav class="tabs" role="tablist" aria-label="Роли в демо">
+      <button class="tab-btn" role="tab" id="tab-client" aria-selected="true" data-tab="client">
+        Клиент
+      </button>
+      <button class="tab-btn" role="tab" id="tab-staff" aria-selected="false" data-tab="staff">
+        Сотрудник <span class="tab-count" id="staff-count">3</span>
+      </button>
+      <button class="tab-btn" role="tab" id="tab-owner" aria-selected="false" data-tab="owner">
+        Владелец
+      </button>
+    </nav>
+
+    <!-- ==================== CLIENT VIEW ==================== -->
+    <main id="panel-client" class="panel active">
+      <section class="section">
+        <h1>Узнайте бюджет кухни или шкафа за минуту до замера</h1>
+        <p class="subcopy">
+          Выберите изделие, размеры и материалы из проектов «Вуд Шайн» – увидите вилку цены, платёж в рассрочку и свободное время дизайнера.
+        </p>
+
+        <div class="product-switch" id="product-switch">
+          <button type="button" class="prod-btn selected" data-product="kitchen">
+            <div class="prod-btn-head">
+              <span class="prod-title">Кухня на заказ</span>
+            </div>
+            <span class="prod-sub">Прямая, угловая, с островом · Egger, эмаль, шпон</span>
+          </button>
+          <button type="button" class="prod-btn" data-product="wardrobe">
+            <div class="prod-btn-head">
+              <span class="prod-title">Шкаф / гардеробная</span>
+            </div>
+            <span class="prod-sub">Шкаф-купе, распашной, в нишу до потолка</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 id="config-heading">Планировка кухни</h2>
+        <div class="config-grid" id="config-grid"></div>
+      </section>
+
+      <section class="section">
+        <h2 id="size-heading">Общая длина по стенам</h2>
+        <div class="dim-head">
+          <span class="dim-value" id="size-display">3,4 м</span>
+          <span class="dim-caption" id="size-hint">средняя кухня</span>
+        </div>
+        <input type="range" id="size-slider" min="1.8" max="6.0" step="0.2" value="3.4" aria-label="Размер в метрах">
+        <div class="chip-row" id="size-presets"></div>
+
+        <div class="sub-group" id="extra-dim-group">
+          <div class="sub-label" id="extra-dim-label">Высота верхнего яруса</div>
+          <div class="chip-row" id="extra-dim-row"></div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 id="facade-heading">Фасады из проектов «Вуд Шайн»</h2>
+        <div class="facade-stack" id="facade-list"></div>
+      </section>
+
+      <section class="section">
+        <h2 id="hardware-heading">Столешница и фурнитура</h2>
+        <div class="sub-label" id="opt1-label">Столешница</div>
+        <div class="chip-row" id="opt1-row"></div>
+
+        <div class="sub-group">
+          <div class="sub-label" id="opt2-label">Механизмы и ящики</div>
+          <div class="chip-row" id="opt2-row"></div>
+        </div>
+      </section>
+
+      <section class="section section-bone" id="estimate-section">
+        <div class="estimate-sheet">
+          <div class="estimate-title">Ориентир бюджета · собственное производство в Минске</div>
+          <div class="estimate-price" id="price-range">7 900 – 9 500 BYN</div>
+          <div class="estimate-config" id="price-summary"></div>
+
+          <div class="finance-grid">
+            <div>
+              <span class="finance-key">Рассрочка 0% на 3 мес</span>
+              <span class="finance-val num" id="installment-val">от 2 630 BYN / мес</span>
+            </div>
+            <div>
+              <span class="finance-key">Проект и логистика</span>
+              <span class="finance-val">3D-эскиз и доставка по Минску</span>
+            </div>
+          </div>
+
+          <div class="credit-banner" id="credit-banner">
+            Доступен кредит «На родныя тавары» под 4% на кухни и шкафы собственного производства ООО «Вуд Шайн».
+          </div>
+
+          <div class="estimate-note">
+            Демо-тариф для примера (на shkaf-kyhni.by цены не опубликованы): при запуске подставляем вашу матрицу расчёта за погонный метр, фасады и фурнитуру. Точная сумма фиксируется после замера.
+          </div>
+        </div>
+
+        <div class="booking-block">
+          <h2>Зафиксировать расчёт за собой и выбрать встречу</h2>
+
+          <div class="chip-row" id="visit-type-row">
+            <button type="button" class="chip selected" data-visit="Выезд дизайнера на замер (Минск)">Выезд на замер</button>
+            <button type="button" class="chip" data-visit="Встреча в магазине (Богдановича, 153Б, пав. 201)">Магазин на Богдановича, 153Б</button>
+          </div>
+
+          <div class="sub-group">
+            <div class="sub-label">День и окно (пн–сб 11:00–19:00)</div>
+            <div class="chip-row" id="day-row" style="margin-bottom:6px;">
+              <button type="button" class="chip selected" data-day="Среда">Среда</button>
+              <button type="button" class="chip" data-day="Четверг">Четверг</button>
+              <button type="button" class="chip" data-day="Суббота">Суббота</button>
+            </div>
+            <div class="chip-row" id="time-row">
+              <button type="button" class="chip num" data-time="11:00–13:00">11:00–13:00</button>
+              <button type="button" class="chip num selected" data-time="14:00–16:00">14:00–16:00</button>
+              <button type="button" class="chip num" data-time="17:00–19:00">17:00–19:00</button>
+            </div>
+          </div>
+
+          <div class="sub-group">
+            <div class="sub-label">Способ оплаты (по желанию)</div>
+            <div class="chip-row" id="pay-row">
+              <button type="button" class="chip selected" data-pay="Кредит «На родныя тавары» 4%">Кредит 4%</button>
+              <button type="button" class="chip" data-pay="Рассрочка 0% на 3 мес">Рассрочка 0% (3 мес)</button>
+              <button type="button" class="chip" data-pay="Оплата по договору">Оплата по договору</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="client-name">Ваше имя (тест – можно оставить пустым)</label>
+            <input class="input" id="client-name" type="text" placeholder="Например, Сергей">
+          </div>
+
+          <div class="field">
+            <label for="client-phone">Телефон (никуда не отправляется)</label>
+            <input class="input num" id="client-phone" type="tel" placeholder="+375 29 000-00-00">
+          </div>
+
+          <button type="button" class="btn-primary" id="submit-lead">
+            Отправить расчёт дизайнеру
+          </button>
+
+          <div class="confirm-sheet" id="confirm-box" role="status" aria-live="polite">
+            <div class="confirm-head">Заявка с размерами передана дизайнеру</div>
+            <div style="font-size:13px;line-height:1.42;" id="confirm-text"></div>
+            <button type="button" class="btn-secondary" id="goto-staff-btn">
+              Открыть экран сотрудника
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ==================== STAFF VIEW ==================== -->
+    <section id="panel-staff" class="panel" aria-labelledby="tab-staff">
+      <div class="section">
+        <h1>Заявки дизайнеру и менеджеру в Telegram</h1>
+        <p class="subcopy">
+          Вместо пустого «перезвоните мне» сотрудник до звонка видит изделие, габариты, материал фасадов, фурнитуру и выбранный способ оплаты.
+        </p>
+
+        <div id="staff-leads"></div>
+
+        <button type="button" class="btn-secondary" id="goto-owner-btn" style="margin-top:16px;">
+          Посмотреть сводку владельца
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== OWNER VIEW ==================== -->
+    <section id="panel-owner" class="panel" aria-labelledby="tab-owner">
+      <div class="section">
+        <h1>Сводка руководителя за 7 дней (пример)</h1>
+        <p class="subcopy">
+          Сколько покупателей посчитали кухню или шкаф на сайте и в Instagram, в том числе вечером и в воскресенье, когда салон на Богдановича закрыт.
+        </p>
+
+        <div class="summary-ledger">
+          <div class="summary-cell">
+            <div class="summary-num">19</div>
+            <div class="summary-desc">Расчётов за неделю: 12 кухонь и 7 шкафов (пример)</div>
+          </div>
+          <div class="summary-cell">
+            <div class="summary-num">8</div>
+            <div class="summary-desc">Записей на замер и в магазин пав. 201 (пример)</div>
+          </div>
+          <div class="summary-cell">
+            <div class="summary-num">7</div>
+            <div class="summary-desc">Заявок после 19:00 и в воскресенье (пример)</div>
+          </div>
+          <div class="summary-cell">
+            <div class="summary-num">0</div>
+            <div class="summary-desc">Обращений без ответа дольше 30 мин (пример)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2>Что считают чаще (пример)</h2>
+        <div class="demand-list">
+          <div>
+            <div class="demand-head">
+              <span>Кухни · Крашеный МДФ (кредит 4%)</span>
+              <span class="num">8 расчётов</span>
+            </div>
+            <div class="demand-track"><div class="demand-fill" style="width:76%;"></div></div>
+          </div>
+          <div>
+            <div class="demand-head">
+              <span>Шкафы-купе и встроенные в нишу</span>
+              <span class="num">5 расчётов</span>
+            </div>
+            <div class="demand-track"><div class="demand-fill" style="width:52%;"></div></div>
+          </div>
+          <div>
+            <div class="demand-head">
+              <span>Кухни · AGT Supramat / профиль Gola</span>
+              <span class="num">4 расчёта</span>
+            </div>
+            <div class="demand-track"><div class="demand-fill" style="width:40%;"></div></div>
+          </div>
+          <div>
+            <div class="demand-head">
+              <span>Гардеробные системы с LED Makmart</span>
+              <span class="num">2 расчёта</span>
+            </div>
+            <div class="demand-track"><div class="demand-fill" style="width:22%;"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section section-bone">
+        <h2>Утренний контроль заявок (пример)</h2>
+        <div style="font-size:13px;line-height:1.45;color:var(--ink);">
+          <strong>2 вечерних расчёта</strong> ждут подтверждения замера до 11:30 – оба с размерами, выбранным фасадом и пометкой по кредиту «На родныя тавары» 4%. Если менеджер не нажал «Взял в работу» за 30 минут в рабочее время, руководителю приходит уведомление в Telegram.
+        </div>
+      </div>
+
+      <div class="section" id="section-cases">
+        <h2>Так уже сделали в мебельной сфере</h2>
+
+        <div class="case-block">
+          <div class="case-title">La-Z-Boy Furniture Galleries · Канада</div>
+          <div class="case-body">
+            Интерактивный подбор мебели на сайте и персональные письма: «За 9 месяцев 69% записей на дизайн-консультации пришли из писем; лидов в 30 раз больше; конверсия лида в продажу 8,84%; открываемость писем 42,75%».
+          </div>
+          <div class="case-source">По данным компании-поставщика платформы (первоисточник в базе кейсов)</div>
+        </div>
+
+        <div class="case-block">
+          <div class="case-title">Z Gallerie · США</div>
+          <div class="case-body">
+            Автоматическая обработка типовых обращений покупателей мебели: «Ответы на 80% быстрее; повторных обращений на 30% меньше; удовлетворённость +20% за первые 90 дней».
+          </div>
+          <div class="case-source">По данным компании-поставщика решения (первоисточник в базе кейсов)</div>
+        </div>
+      </div>
+
+      <footer class="contact-footer" id="section-contact">
+        <h2>Так может работать у вас</h2>
+        <p class="subcopy">
+          Встраиваем расчёт кухонь и шкафов на сайт shkaf-kyhni.by, в Instagram @woodshine.by и в Telegram: на вашей матрице цен, материалах цеха и графике дизайнеров. Внедрение – 2–4 недели, дальше сопровождение.
+        </p>
+
+        <div class="contact-grid">
+          <a class="contact-link primary" id="link-tg" href="https://t.me/blagov369" target="_blank" rel="noopener">Telegram @blagov369</a>
+          <a class="contact-link num" id="link-tel" href="tel:+375298611029">+375 29 861-10-29</a>
+        </div>
+
+        <div class="legal-note">
+          Роман Благов · Брест.<br>
+          Открытые данные: shkaf-kyhni.by, 2ГИС (ООО «Вуд Шайн» / УНП 193621834). Введённые в форму контакты никуда не отправляются.
+        </div>
+      </footer>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      const CATALOG = {
+        kitchen: {
+          configHeading: 'Планировка кухни',
+          sizeHeading: 'Общая длина по стенам',
+          min: 1.8,
+          max: 6.0,
+          step: 0.2,
+          defaultSize: 3.4,
+          presets: [2.4, 3.0, 3.6, 4.5],
+          extraLabel: 'Верхний ярус шкафов',
+          extras: [
+            { id: 'std', name: 'Стандарт (720–900 мм)', factor: 1.0 },
+            { id: 'ceiling', name: 'До потолка (с антресолями)', factor: 1.14 }
+          ],
+          defaultExtra: 'ceiling',
+          configs: [
+            {
+              id: 'linear',
+              name: 'Прямая',
+              note: 'Вдоль одной стены, модули от 30 см',
+              factor: 1.0,
+              svg: '<svg class="blueprint-svg" viewBox="0 0 36 24"><line x1="3" y1="7" x2="33" y2="7"/><rect x="3" y="7" width="30" height="8"/></svg>'
+            },
+            {
+              id: 'corner',
+              name: 'Угловая',
+              note: 'Г-образный рабочий треугольник',
+              factor: 1.08,
+              svg: '<svg class="blueprint-svg" viewBox="0 0 36 24"><path d="M4 5 H30 V12 H12 V20 H4 Z"/></svg>'
+            },
+            {
+              id: 'ushape',
+              name: 'П-образная',
+              note: 'Три стороны или зона у окна',
+              factor: 1.15,
+              svg: '<svg class="blueprint-svg" viewBox="0 0 36 24"><path d="M4 5 H32 V20 H25 V11 H11 V20 H4 Z"/></svg>'
+            },
+            {
+              id: 'island',
+              name: 'С островом',
+              note: 'Открытая планировка кухни-гостиной',
+              factor: 1.24,
+              svg: '<svg class="blueprint-svg" viewBox="0 0 36 24"><rect x="4" y="4" width="28" height="6"/><rect x="10" y="14" width="16" height="6"/></svg>'
+            }
+          ],
+          defaultConfig: 'corner',
+          facadeHeading: 'Фасады из проектов «Вуд Шайн»',
+          facades: [
+            {
+              id: 'egger',
+              name: 'ЛДСП Egger (монохром и текстура дерева)',
+              note: 'Дуб Фореста, Дуб Бельмонт, Серая галька · корпус 18 мм',
+              swatch: '#c8b49a',
+              tier: 'база',
+              factor: 1.0,
+              credit4: true
+            },
+            {
+              id: 'supramat',
+              name: 'AGT Supramat / Alvic / Cleaf',
+              note: 'Суперматовый софт-тач, профиль Gola без ручек',
+              swatch: '#dad6cf',
+              tier: '+18%',
+              factor: 1.18,
+              credit4: false
+            },
+            {
+              id: 'mdf_paint',
+              name: 'Крашеный МДФ Egger 19 мм (эмаль Renner / NCS)',
+              note: 'Матовая эмаль или 3D-фрезеровка собственного цеха',
+              swatch: '#ede9e1',
+              tier: '+30%',
+              factor: 1.30,
+              credit4: true
+            },
+            {
+              id: 'veneer_glass',
+              name: 'Эмаль + шпон дуба и витрины в рамке',
+              note: 'Стекло с подсветкой LED Makmart, натуральные фактуры',
+              swatch: '#6b4d35',
+              tier: '+45%',
+              factor: 1.45,
+              credit4: true
+            }
+          ],
+          defaultFacade: 'mdf_paint',
+          hardwareHeading: 'Столешница и фурнитура',
+          opt1Label: 'Столешница',
+          opt1: [
+            { id: 'slotex', name: 'Постформинг Slotex', add: 0 },
+            { id: 'compact', name: 'Компакт-плита Solid Top', add: 900 },
+            { id: 'stone', name: 'Кварц / камень Grandex', add: 1900 }
+          ],
+          defaultOpt1: 'slotex',
+          opt2Label: 'Фурнитура и выдвижные ящики',
+          opt2: [
+            { id: 'gtv', name: 'GTV с доводчиками', add: 0 },
+            { id: 'hettich', name: 'Hettich AvanTech You', add: 750 },
+            { id: 'blum', name: 'Blum (Tandembox, CLIP top)', add: 1200 }
+          ],
+          defaultOpt2: 'blum',
+          basePerMeter: 1350,
+          minTotal: 3200
+        },
+
+        wardrobe: {
+          configHeading: 'Тип шкафа или гардеробной',
+          sizeHeading: 'Ширина по стене',
+          min: 1.2,
+          max: 4.8,
+          step: 0.2,
+          defaultSize: 2.4,
+          presets: [1.6, 2.0, 2.8, 3.6],
+          extraLabel: 'Высота изделия',
+          extras: [
+            { id: 'h240', name: '2,40 м', factor: 1.0 },
+            { id: 'h270', name: '2,70 м (в потолок)', factor: 1.12 },
+            { id: 'h300', name: '3,00 м', factor: 1.22 }
+          ],
+          defaultExtra: 'h270',
+          configs: [
+            {
+              id: 'coupe',
+              name: 'Шкаф-купе',
+              note: 'Раздвижная система для прихожей и спальни',
+              factor: 1.0,
+              svg: '<svg class="blueprint-svg" viewBox="0 0 36 24"><rect x="4" y="4" width="28" height="16"/><line x1="18" y1="4" x2="18" y2="20"/><line x1="15" y1="12" x2="17" y2="12"/><line x1="19" y1="12" x2="21" y2="12"/></svg>'
+            },
+            {
+              id: 'hinged',
+              name: 'Распашной',
+              note: 'Гладкие или рифлёные фасады, длинные ручки',
+              factor: 1.06,
+              svg: '<svg class="blueprint-svg" viewBox="0 0 36 24"><rect x="4" y="4" width="28" height="16"/><line x1="13" y1="4" x2="13" y2="20"/><line x1="23" y1="4" x2="23" y2="20"/></svg>'
+            },
+            {
+              id: 'builtin',
+              name: 'Встроенный в нишу',
+              note: 'Без щелей до потолка, обход выступов',
+              factor: 0.96,
+              svg: '<svg class="blueprint-svg" viewBox="0 0 36 24"><path d="M3 3 V21 M33 3 V21"/><rect x="6" y="5" width="24" height="14"/></svg>'
+            },
+            {
+              id: 'walkin',
+              name: 'Гардеробная',
+              note: 'Открытые секции, угловое хранение, обувь',
+              factor: 1.18,
+              svg: '<svg class="blueprint-svg" viewBox="0 0 36 24"><path d="M4 4 H32 V20 H24 V10 H12 V20 H4 Z"/></svg>'
+            }
+          ],
+          defaultConfig: 'hinged',
+          facadeHeading: 'Фасады и зеркала',
+          facades: [
+            {
+              id: 'w_egger',
+              name: 'ЛДСП Egger (Теффи, Бетон, Дуб Денвер)',
+              note: 'Матовая плита 18 мм, износостойкая кромка',
+              swatch: '#d5cdc2',
+              tier: 'база',
+              factor: 1.0,
+              credit4: true
+            },
+            {
+              id: 'w_mirror',
+              name: 'Зеркало в пол + ЛДСП Egger',
+              note: 'Серебро, бронза или графит, расширяет прихожую',
+              swatch: '#bfc9ce',
+              tier: '+15%',
+              factor: 1.15,
+              credit4: true
+            },
+            {
+              id: 'w_supramat',
+              name: 'AGT Supramat (матовый софт-тач)',
+              note: 'Покрытие без отпечатков, торцевые ручки',
+              swatch: '#9c968e',
+              tier: '+24%',
+              factor: 1.24,
+              credit4: false
+            },
+            {
+              id: 'w_mdf',
+              name: 'Крашеный МДФ с 3D-фрезеровкой',
+              note: 'Эмаль RAL / NCS собственного производства',
+              swatch: '#f0ece4',
+              tier: '+36%',
+              factor: 1.36,
+              credit4: true
+            }
+          ],
+          defaultFacade: 'w_mdf',
+          hardwareHeading: 'Наполнение и фурнитура',
+          opt1Label: 'Внутреннее наполнение',
+          opt1: [
+            { id: 'base_fill', name: 'Штанги и полки', add: 0 },
+            { id: 'drawers_led', name: 'Выдвижные ящики + LED', add: 450 },
+            { id: 'full_org', name: 'Пантограф, брючница и LED', add: 850 }
+          ],
+          defaultOpt1: 'drawers_led',
+          opt2Label: 'Направляющие и петли',
+          opt2: [
+            { id: 'w_gtv', name: 'GTV с доводчиками', add: 0 },
+            { id: 'w_hettich', name: 'Hettich скрытого монтажа', add: 380 },
+            { id: 'w_blum', name: 'Blum Tandem + Makmart LED', add: 680 }
+          ],
+          defaultOpt2: 'w_hettich',
+          basePerMeter: 860,
+          minTotal: 1700
+        }
+      };
+
+      const state = {
+        product: 'kitchen',
+        config: 'corner',
+        size: 3.4,
+        extra: 'ceiling',
+        facade: 'mdf_paint',
+        opt1: 'slotex',
+        opt2: 'blum',
+        visit: 'Выезд дизайнера на замер (Минск)',
+        day: 'Среда',
+        time: '14:00–16:00',
+        pay: 'Кредит «На родныя тавары» 4%'
+      };
+
+      const leads = [
+        {
+          id: 'lead-1',
+          fresh: false,
+          badge: 'Вчера · 21:40',
+          name: 'Марина К. (пример)',
+          phone: '+375 29 •••-42-18',
+          item: 'Кухня · Угловая · 3,6 м · До потолка',
+          material: 'Крашеный МДФ Egger 19 мм (эмаль NCS)',
+          extras: 'Кварц / камень Grandex · Blum (Tandembox)',
+          price: '9 800 – 11 700 BYN (кредит 4%)',
+          visit: 'Выезд дизайнера на замер · Среда · 17:00–19:00',
+          source: 'Сайт shkaf-kyhni.by (после закрытия)',
+          status: 'Новая'
+        },
+        {
+          id: 'lead-2',
+          fresh: false,
+          badge: 'Вс · выходной',
+          name: 'Андрей В. (пример)',
+          phone: '+375 29 •••-71-04',
+          item: 'Шкаф · Встроенный в нишу · 2,6 м · 2,70 м',
+          material: 'Зеркало в пол + ЛДСП Egger',
+          extras: 'Выдвижные ящики + LED · Hettich скрытого монтажа',
+          price: '3 400 – 4 100 BYN (рассрочка 0% на 3 мес)',
+          visit: 'Магазин на Богдановича, 153Б (пав. 201) · Пн · 11:00–13:00',
+          source: 'Instagram @shkaf_kyhni (воскресенье)',
+          status: 'Замер назначен'
+        },
+        {
+          id: 'lead-3',
+          fresh: false,
+          badge: 'Сегодня · 10:15',
+          name: 'Елена Р. (пример)',
+          phone: '+375 44 •••-53-90',
+          item: 'Кухня · Прямая · 2,8 м · Стандарт',
+          material: 'AGT Supramat / Alvic (профиль Gola)',
+          extras: 'Постформинг Slotex · GTV с доводчиками',
+          price: '4 500 – 5 400 BYN',
+          visit: 'Выезд дизайнера на замер · Четверг · 14:00–16:00',
+          source: 'Сайт shkaf-kyhni.by',
+          status: 'Взял в работу'
+        }
+      ];
+
+      function round100(n) {
+        return Math.round(n / 100) * 100;
+      }
+
+      function fmtNum(n) {
+        return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+      }
+
+      function getCat() {
+        return CATALOG[state.product];
+      }
+
+      function findById(arr, id) {
+        return arr.find(x => x.id === id) || arr[0];
+      }
+
+      function computePrice() {
+        const cat = getCat();
+        const cfg = findById(cat.configs, state.config);
+        const ext = findById(cat.extras, state.extra);
+        const fac = findById(cat.facades, state.facade);
+        const o1 = findById(cat.opt1, state.opt1);
+        const o2 = findById(cat.opt2, state.opt2);
+
+        const base = Math.max(cat.minTotal, state.size * cat.basePerMeter * cfg.factor * ext.factor * fac.factor);
+        const low = round100(base + o1.add + o2.add);
+        const high = round100(low * 1.19);
+        const perMonth = Math.round(low / 30) * 10;
+        return {
+          low,
+          high,
+          text: fmtNum(low) + ' – ' + fmtNum(high) + ' BYN',
+          monthly: 'от ' + fmtNum(perMonth) + ' BYN / мес',
+          credit4: fac.credit4
+        };
+      }
+
+      function renderCatalogControls() {
+        const cat = getCat();
+
+        document.getElementById('config-heading').textContent = cat.configHeading;
+        document.getElementById('size-heading').textContent = cat.sizeHeading;
+        document.getElementById('extra-dim-label').textContent = cat.extraLabel;
+        document.getElementById('facade-heading').textContent = cat.facadeHeading;
+        document.getElementById('hardware-heading').textContent = cat.hardwareHeading;
+        document.getElementById('opt1-label').textContent = cat.opt1Label;
+        document.getElementById('opt2-label').textContent = cat.opt2Label;
+
+        const slider = document.getElementById('size-slider');
+        slider.min = cat.min;
+        slider.max = cat.max;
+        slider.step = cat.step;
+        slider.value = state.size;
+
+        document.getElementById('config-grid').innerHTML = cat.configs.map(c => `
+          <button type="button" class="config-btn ${c.id === state.config ? 'selected' : ''}" data-id="${c.id}">
+            <div class="config-top">
+              <span class="config-name">${c.name}</span>
+              ${c.svg}
+            </div>
+            <span class="config-note">${c.note}</span>
+          </button>
+        `).join('');
+
+        document.getElementById('size-presets').innerHTML = cat.presets.map(len => `
+          <button type="button" class="chip num ${Math.abs(len - state.size) < 0.05 ? 'selected' : ''}" data-len="${len}">
+            ${len.toFixed(1).replace('.', ',')} м
+          </button>
+        `).join('');
+
+        document.getElementById('extra-dim-row').innerHTML = cat.extras.map(e => `
+          <button type="button" class="chip ${e.id === state.extra ? 'selected' : ''}" data-id="${e.id}">
+            ${e.name}
+          </button>
+        `).join('');
+
+        document.getElementById('facade-list').innerHTML = cat.facades.map(f => `
+          <button type="button" class="facade-row ${f.id === state.facade ? 'selected' : ''}" data-id="${f.id}">
+            <span class="swatch" style="background:${f.swatch};"></span>
+            <div>
+              <div class="config-name">${f.name}</div>
+              <div class="config-note">${f.note}</div>
+              ${f.credit4 ? '<span class="credit-pill">Подходит под кредит «На родныя тавары» 4%</span>' : ''}
+            </div>
+            <span class="facade-rate">${f.tier}</span>
+          </button>
+        `).join('');
+
+        document.getElementById('opt1-row').innerHTML = cat.opt1.map(o => `
+          <button type="button" class="chip ${o.id === state.opt1 ? 'selected' : ''}" data-id="${o.id}">
+            ${o.name}
+          </button>
+        `).join('');
+
+        document.getElementById('opt2-row').innerHTML = cat.opt2.map(o => `
+          <button type="button" class="chip ${o.id === state.opt2 ? 'selected' : ''}" data-id="${o.id}">
+            ${o.name}
+          </button>
+        `).join('');
+
+        bindDynamicControls();
+        updateEstimateUI();
+      }
+
+      function bindDynamicControls() {
+        document.querySelectorAll('#config-grid .config-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.config = btn.dataset.id;
+            renderCatalogControls();
+          });
+        });
+
+        document.querySelectorAll('#size-presets .chip').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.size = parseFloat(btn.dataset.len);
+            document.getElementById('size-slider').value = state.size;
+            renderCatalogControls();
+          });
+        });
+
+        document.querySelectorAll('#extra-dim-row .chip').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.extra = btn.dataset.id;
+            renderCatalogControls();
+          });
+        });
+
+        document.querySelectorAll('#facade-list .facade-row').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.facade = btn.dataset.id;
+            renderCatalogControls();
+          });
+        });
+
+        document.querySelectorAll('#opt1-row .chip').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.opt1 = btn.dataset.id;
+            renderCatalogControls();
+          });
+        });
+
+        document.querySelectorAll('#opt2-row .chip').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.opt2 = btn.dataset.id;
+            renderCatalogControls();
+          });
+        });
+      }
+
+      function updateEstimateUI() {
+        const cat = getCat();
+        const cfg = findById(cat.configs, state.config);
+        const ext = findById(cat.extras, state.extra);
+        const fac = findById(cat.facades, state.facade);
+        const o1 = findById(cat.opt1, state.opt1);
+        const o2 = findById(cat.opt2, state.opt2);
+
+        const sizeStr = state.size.toFixed(1).replace('.', ',') + ' м';
+        document.getElementById('size-display').textContent = sizeStr;
+
+        if (state.product === 'kitchen') {
+          document.getElementById('size-hint').textContent =
+            state.size <= 2.6 ? 'компактная кухня' : state.size <= 4.0 ? 'средний размер' : 'большая кухня';
+        } else {
+          document.getElementById('size-hint').textContent =
+            state.size <= 1.8 ? 'прихожая / ниша' : state.size <= 3.0 ? 'спальня или коридор' : 'просторная система хранения';
+        }
+
+        const price = computePrice();
+        document.getElementById('price-range').textContent = price.text;
+        document.getElementById('installment-val').textContent = price.monthly;
+
+        const kindLabel = state.product === 'kitchen' ? 'Кухня' : 'Шкаф';
+        document.getElementById('price-summary').textContent =
+          `${kindLabel} · ${cfg.name} · ${sizeStr} (${ext.name}) · ${fac.name} · ${o1.name} · ${o2.name}`;
+
+        const banner = document.getElementById('credit-banner');
+        if (price.credit4) {
+          banner.textContent = 'Доступен кредит «На родныя тавары» под 4% на изделия собственного производства ООО «Вуд Шайн».';
+        } else {
+          banner.textContent = 'Для импортных плит AGT / Alvic / Cleaf действует рассрочка 0% на 3 месяца от ООО «Вуд Шайн» (под кредит 4% подходят фасады собственного производства).';
+        }
+      }
+
+      function renderStaff() {
+        const container = document.getElementById('staff-leads');
+        document.getElementById('staff-count').textContent = leads.length;
+        container.innerHTML = leads.map((l, idx) => `
+          <article class="lead-item ${l.fresh ? 'fresh' : ''}">
+            <div class="lead-bar">
+              <span class="badge ${l.status === 'Новая' ? 'badge-new' : 'badge-ok'}">${l.status}</span>
+              <span class="badge num">${l.badge}</span>
+            </div>
+            <div style="font-size:15px;font-weight:600;">${l.name}</div>
+            <div class="num" style="font-size:13px;color:var(--ink-soft);margin-top:2px;">${l.phone}</div>
+            <div class="kv-table">
+              <div class="kv-k">Изделие</div><div class="kv-v">${l.item}</div>
+              <div class="kv-k">Фасады</div><div class="kv-v">${l.material}</div>
+              <div class="kv-k">Комплектация</div><div class="kv-v">${l.extras}</div>
+              <div class="kv-k">Ориентир</div><div class="kv-v num">${l.price}</div>
+              <div class="kv-k">Встреча</div><div class="kv-v">${l.visit}</div>
+              <div class="kv-k">Источник</div><div class="kv-v">${l.source}</div>
+            </div>
+            <div class="status-row">
+              ${['Взял в работу', 'Замер назначен', '3D-проект'].map(st => `
+                <button type="button" class="st-btn ${l.status === st ? 'active' : ''}" data-lead="${idx}" data-status="${st}">${st}</button>
+              `).join('')}
+            </div>
+          </article>
+        `).join('');
+
+        container.querySelectorAll('.st-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.dataset.lead);
+            leads[idx].status = btn.dataset.status;
+            renderStaff();
+          });
+        });
+      }
+
+      function track(ev) {
+        if (location.protocol === 'file:' || new URLSearchParams(location.search).has('screen')) return;
+        try {
+          new Image().src = 'https://alfred.tailcfc6c9.ts.net/d/p.gif?d=woodshine-x09ae26fe&e=' + encodeURIComponent(ev) + '&_=' + Date.now();
+        } catch (_) {}
+      }
+
+      function switchTab(tabName) {
+        document.querySelectorAll('.tab-btn').forEach(b => {
+          b.setAttribute('aria-selected', b.dataset.tab === tabName ? 'true' : 'false');
+        });
+        document.querySelectorAll('.panel').forEach(p => {
+          p.classList.toggle('active', p.id === 'panel-' + tabName);
+        });
+        if (tabName === 'staff' || tabName === 'owner') track('tab_' + tabName);
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
+
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        b.addEventListener('click', () => switchTab(b.dataset.tab));
+      });
+
+      document.querySelectorAll('#product-switch .prod-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const nextProd = btn.dataset.product;
+          if (nextProd === state.product) return;
+          document.querySelectorAll('#product-switch .prod-btn').forEach(x => x.classList.remove('selected'));
+          btn.classList.add('selected');
+          state.product = nextProd;
+          const cat = CATALOG[nextProd];
+          state.config = cat.defaultConfig;
+          state.size = cat.defaultSize;
+          state.extra = cat.defaultExtra;
+          state.facade = cat.defaultFacade;
+          state.opt1 = cat.defaultOpt1;
+          state.opt2 = cat.defaultOpt2;
+          renderCatalogControls();
+        });
+      });
+
+      document.getElementById('size-slider').addEventListener('input', e => {
+        state.size = parseFloat(e.target.value);
+        document.querySelectorAll('#size-presets .chip').forEach(c => {
+          c.classList.toggle('selected', Math.abs(parseFloat(c.dataset.len) - state.size) < 0.05);
+        });
+        updateEstimateUI();
+      });
+
+      function bindStaticChips(rowId, key, attr) {
+        document.querySelectorAll(`#${rowId} .chip`).forEach(btn => {
+          btn.addEventListener('click', () => {
+            document.querySelectorAll(`#${rowId} .chip`).forEach(c => c.classList.remove('selected'));
+            btn.classList.add('selected');
+            state[key] = btn.dataset[attr];
+          });
+        });
+      }
+
+      bindStaticChips('visit-type-row', 'visit', 'visit');
+      bindStaticChips('day-row', 'day', 'day');
+      bindStaticChips('time-row', 'time', 'time');
+      bindStaticChips('pay-row', 'pay', 'pay');
+
+      document.getElementById('submit-lead').addEventListener('click', () => {
+        const cat = getCat();
+        const cfg = findById(cat.configs, state.config);
+        const ext = findById(cat.extras, state.extra);
+        const fac = findById(cat.facades, state.facade);
+        const o1 = findById(cat.opt1, state.opt1);
+        const o2 = findById(cat.opt2, state.opt2);
+        const price = computePrice();
+
+        const nameRaw = document.getElementById('client-name').value.trim();
+        const phoneRaw = document.getElementById('client-phone').value.trim();
+        const name = nameRaw || 'Сергей (пример)';
+        const phone = phoneRaw || '+375 29 •••-66-11';
+        const sizeStr = state.size.toFixed(1).replace('.', ',') + ' м';
+        const kindLabel = state.product === 'kitchen' ? 'Кухня' : 'Шкаф';
+
+        leads.unshift({
+          id: 'lead-user-' + Date.now(),
+          fresh: true,
+          badge: 'Только что',
+          name,
+          phone,
+          item: `${kindLabel} · ${cfg.name} · ${sizeStr} · ${ext.name}`,
+          material: fac.name,
+          extras: `${o1.name} · ${o2.name}`,
+          price: `${price.text} (${state.pay})`,
+          visit: `${state.visit} · ${state.day} · ${state.time}`,
+          source: 'Мини-приложение (ваш тест)',
+          status: 'Новая'
+        });
+
+        renderStaff();
+        document.getElementById('confirm-text').textContent =
+          `${name}, расчёт (${price.text}) и встреча (${state.visit}, ${state.day}, ${state.time}) уже появились у дизайнера во вкладке «Сотрудник».`;
+        document.getElementById('confirm-box').classList.add('show');
+        track('calc_submit');
+      });
+
+      document.getElementById('goto-staff-btn').addEventListener('click', () => switchTab('staff'));
+      document.getElementById('goto-owner-btn').addEventListener('click', () => switchTab('owner'));
+      document.getElementById('link-tg').addEventListener('click', () => track('contact_tg'));
+      document.getElementById('link-tel').addEventListener('click', () => track('contact_tel'));
+
+      // Support ?screen=1|2|3|4 or client|estimate|staff|owner for clean top-of-viewport screenshots
+      const params = new URLSearchParams(window.location.search);
+      const screen = params.get('screen');
+      renderCatalogControls();
+      renderStaff();
+
+      if (screen === 'staff' || screen === '3') {
+        switchTab('staff');
+      } else if (screen === 'owner' || screen === '4') {
+        switchTab('owner');
+      } else if (screen === 'owner-cases') {
+        switchTab('owner');
+        document.querySelectorAll('#panel-owner > .section').forEach(el => {
+          if (el.id !== 'section-cases') el.style.display = 'none';
+        });
+      } else if (screen === 'wardrobe' || screen === '2') {
+        const wBtn = document.querySelector('#product-switch .prod-btn[data-product="wardrobe"]');
+        if (wBtn) wBtn.click();
+      } else if (screen === 'estimate') {
+        document.querySelectorAll('#panel-client > .section').forEach(el => {
+          if (el.id !== 'estimate-section') el.style.display = 'none';
+        });
+      }
+
+      track('open');
+    })();
+  </script>
+</body>
+</html>
