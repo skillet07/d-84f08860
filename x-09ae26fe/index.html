@@ -1125,21 +1125,26 @@
     .ws-hw-col {
       appearance: none;
       text-align: left;
-      border: 1.5px solid rgba(255, 255, 255, 0.2);
-      background: rgba(255, 255, 255, 0.08);
+      border: 1.5px solid var(--beige-border);
+      background: var(--white);
       border-radius: 13px;
       padding: 10px;
-      color: var(--white);
+      color: var(--charcoal);
       font-family: var(--font-sans);
       cursor: pointer;
+      transition: all 0.15s ease;
     }
     .ws-hw-col.selected {
-      border-color: #f0d5b3;
-      background: rgba(178, 139, 94, 0.34);
+      border-color: var(--charcoal);
+      background: var(--charcoal);
+      color: var(--white);
     }
-    .ws-hw-tag { display: block; font-size: 11px; font-weight: 600; color: #f3dec2; margin-bottom: 3px; }
-    .ws-hw-val { display: block; font-size: 18.5px; font-weight: 600; color: var(--white); line-height: 1.18; }
-    .ws-hw-sub { display: block; font-size: 10.6px; color: rgba(255, 255, 255, 0.78); line-height: 1.3; margin-top: 4px; }
+    .ws-hw-tag { display: block; font-size: 11px; font-weight: 600; color: var(--umber); margin-bottom: 3px; }
+    .ws-hw-col.selected .ws-hw-tag { color: #f0d5b3; }
+    .ws-hw-val { display: block; font-size: 18.5px; font-weight: 600; color: var(--charcoal); line-height: 1.18; }
+    .ws-hw-col.selected .ws-hw-val { color: var(--white); }
+    .ws-hw-sub { display: block; font-size: 10.6px; color: var(--umber); line-height: 1.3; margin-top: 4px; }
+    .ws-hw-col.selected .ws-hw-sub { color: rgba(255, 255, 255, 0.84); }
 
   </style>
 </head>
