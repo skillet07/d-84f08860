@@ -1,0 +1,3224 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="demo-screens" content="3">
+  <title>RitzMebel — Студия заказной мебели — Модульный расчёт и разбор дизайн-проекта (демо-концепт)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-outer: #e5e3de;
+      --bg-app: #f6f5f2;
+      --bg-card: #ffffff;
+      --bg-subtle: #f1efe9;
+      --header-bg: #1c242b;
+      --accent: #c0843e;
+      --accent-dark: #9b6527;
+      --accent-soft: color-mix(in srgb, #c0843e 11%, #ffffff);
+      --dark: #13181d;
+      --text: #1c1917;
+      --text-sec: #57534e;
+      --text-muted: #78716c;
+      --border: #e5e0d8;
+      --ok: #166534;
+      --ok-bg: #ecfdf5;
+      --warn: #92400e;
+      --warn-bg: #fffbeb;
+      --radius: 14px;
+      --radius-sm: 10px;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0;
+      background: var(--bg-outer);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 14px; line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+    .num { font-variant-numeric: tabular-nums; }
+    .app {
+      max-width: 440px; min-height: 100vh; margin: 0 auto;
+      background: var(--bg-app);
+      box-shadow: 0 0 40px rgba(0, 0, 0, 0.12);
+      display: flex; flex-direction: column;
+    }
+    @media (max-width: 440px) { .app { box-shadow: none; } }
+    .disclaimer {
+      background: #141414; color: #d6d3d1; font-size: 11px;
+      padding: 6px 12px; text-align: center;
+    }
+    .brand-header {
+      background: var(--header-bg); color: #fff;
+      padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .brand-name { font-size: 17px; font-weight: 700; letter-spacing: 0.01em; line-height: 1.2; }
+    .brand-sub { font-size: 11.5px; opacity: 0.88; margin-top: 2px; }
+    .brand-badge {
+      background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.28);
+      border-radius: 999px; padding: 4px 10px; font-size: 11px; font-weight: 600; white-space: nowrap;
+    }
+    .prod-strip {
+      background: var(--dark); color: #e7e5e4;
+      padding: 7px 16px; font-size: 11.5px; display: flex; justify-content: space-between; gap: 8px;
+    }
+    .role-tabs {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px;
+      padding: 8px 12px; background: #fff; border-bottom: 1px solid var(--border);
+      position: sticky; top: 0; z-index: 20;
+    }
+    .role-tab {
+      border: 1px solid transparent; background: transparent; color: var(--text-sec);
+      font: inherit; font-size: 12.5px; font-weight: 600; padding: 8px 6px;
+      border-radius: 9px; cursor: pointer; transition: 0.15s;
+    }
+    .role-tab.active {
+      background: var(--accent); color: #fff;
+    }
+    .screen { display: none; padding: 14px 14px 28px; flex-direction: column; gap: 12px; }
+    .screen.active { display: flex; }
+    .card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 14px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.03);
+      min-width: 0; max-width: 100%;
+    }
+    .card-title {
+      font-size: 13.5px; font-weight: 700; margin: 0 0 10px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .hint { font-size: 12px; color: var(--text-sec); margin: 6px 0 0; }
+    .why-box {
+      margin-top: 8px; padding: 8px 10px; border-radius: 8px;
+      background: var(--accent-soft); border-left: 3px solid var(--accent);
+      font-size: 12px; color: var(--text);
+    }
+    .mode-switch {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+      background: var(--bg-subtle); padding: 4px; border-radius: 12px;
+    }
+    .mode-btn {
+      border: none; background: transparent; color: var(--text-sec);
+      font: inherit; font-size: 12.5px; font-weight: 600; padding: 9px 8px;
+      border-radius: 9px; cursor: pointer;
+    }
+    .mode-btn.active {
+      background: #fff; color: var(--text); box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip {
+      border: 1px solid var(--border); background: #fff; color: var(--text);
+      border-radius: 9px; padding: 7px 10px; font: inherit; font-size: 12.5px; font-weight: 500;
+      cursor: pointer; text-align: left;
+    }
+    .chip.active {
+      border-color: var(--accent); background: var(--accent-soft); color: var(--accent-dark); font-weight: 600;
+    }
+    .stack-list { display: flex; flex-direction: column; gap: 6px; }
+    .option-row {
+      border: 1px solid var(--border); background: #fff; border-radius: 10px;
+      padding: 9px 11px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    }
+    .option-row.active { border-color: var(--accent); background: var(--accent-soft); }
+    .option-meta { font-size: 11px; color: var(--text-muted); }
+    .slider-row { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; }
+    .slider-head { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 600; }
+    input[type="range"] { width: 100%; accent-color: var(--accent); }
+    .toggle-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .check-pill {
+      display: flex; align-items: center; gap: 7px; padding: 8px 10px;
+      border: 1px solid var(--border); border-radius: 9px; font-size: 12.5px; cursor: pointer; background: #fff;
+    }
+    .check-pill input { accent-color: var(--accent); margin: 0; }
+    .hw-compare {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px;
+    }
+    .hw-col {
+      border: 1px solid var(--border); border-radius: 12px; padding: 11px; background: #fff;
+      display: flex; flex-direction: column; gap: 4px;
+    }
+    .hw-col.accent { border-color: var(--accent); background: var(--accent-soft); }
+    .hw-tag { font-size: 11px; font-weight: 700; color: var(--text-sec); text-transform: uppercase; letter-spacing: 0.03em; }
+    .hw-price { font-size: 19px; font-weight: 700; color: var(--text); }
+    .hw-range { font-size: 11px; color: var(--text-sec); }
+    .hw-why { font-size: 11px; color: var(--text-muted); margin-top: 4px; line-height: 1.35; }
+    .metrics-strip {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 10px;
+    }
+    .m-pill {
+      background: var(--bg-subtle); border-radius: 9px; padding: 7px 8px; text-align: center;
+    }
+    .m-val { font-size: 13px; font-weight: 700; }
+    .m-lbl { font-size: 10.5px; color: var(--text-muted); }
+    .primary-btn {
+      width: 100%; border: none; background: var(--accent); color: #fff;
+      font: inherit; font-size: 14px; font-weight: 600; padding: 12px 14px;
+      border-radius: 11px; cursor: pointer; margin-top: 10px;
+    }
+    .primary-btn:hover { background: var(--accent-dark); }
+    .secondary-btn {
+      width: 100%; border: 1px solid var(--border); background: #fff; color: var(--text);
+      font: inherit; font-size: 13px; font-weight: 600; padding: 10px 12px;
+      border-radius: 10px; cursor: pointer;
+    }
+    .dropzone {
+      border: 2px dashed var(--accent); background: var(--accent-soft);
+      border-radius: 12px; padding: 16px 12px; text-align: center; cursor: pointer;
+    }
+    .dropzone strong { display: block; font-size: 13.5px; margin-bottom: 4px; }
+    .status-banner {
+      padding: 9px 11px; border-radius: 10px; font-size: 12px; margin-top: 10px;
+      background: var(--ok-bg); color: var(--ok); border: 1px solid #bbf7d0;
+    }
+    .status-banner.warn {
+      background: var(--warn-bg); color: var(--warn); border-color: #fde68a;
+    }
+    .table-scroll {
+      width: 100%; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch;
+    }
+    table.mod-table {
+      width: 100%; border-collapse: collapse; font-size: 11.5px; margin-top: 8px;
+    }
+    table.mod-table.wide-table {
+      min-width: 680px; font-size: 11px;
+    }
+    table.mod-table th, table.mod-table td {
+      border-bottom: 1px solid var(--border); padding: 6px 5px; text-align: left; vertical-align: top;
+    }
+    table.mod-table.wide-table th, table.mod-table.wide-table td {
+      white-space: nowrap; padding: 6px 6px;
+    }
+    table.mod-table.wide-table td.wrap-cell {
+      white-space: normal; min-width: 135px;
+    }
+    table.mod-table th { color: var(--text-muted); font-weight: 600; }
+    table.mod-table tfoot td {
+      border-top: 2px solid var(--border); border-bottom: none; font-weight: 700;
+      background: var(--bg-subtle); padding-top: 7px; padding-bottom: 7px;
+    }
+    .tg-bubble {
+      background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 12px;
+      padding: 12px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px; white-space: pre-wrap; overflow-wrap: anywhere; max-width: 100%;
+      line-height: 1.45; color: #0f172a;
+    }
+    .kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .kpi { background: var(--bg-subtle); border-radius: 10px; padding: 10px; }
+    .kpi-v { font-size: 19px; font-weight: 700; }
+    .kpi-l { font-size: 11.5px; color: var(--text-sec); margin-top: 2px; }
+    .q-list { margin: 6px 0 0; padding-left: 18px; font-size: 12.5px; color: var(--text); }
+    .q-list li { margin-bottom: 4px; }
+    .footer-card {
+      background: var(--dark); color: #f5f5f4; border-radius: var(--radius); padding: 14px;
+    }
+    .footer-card a { color: #fbbf24; text-decoration: none; font-weight: 600; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+<div class="app">
+  <div class="disclaimer">Демо-концепт, не официальный сайт • Расчёт по единому Excel-прайсу модулей</div>
+  <header class="brand-header">
+    <div>
+      <div class="brand-name">RitzMebel — Студия заказной мебели</div>
+      <div class="brand-sub">Кухни и корпусная мебель по дизайн-проектам</div>
+    </div>
+    <div class="brand-badge">РФ</div>
+  </header>
+  <div class="prod-strip">
+    <span>Средний+ / Премиум • Без плёнки ПВХ • Точность ±5%</span>
+    <span class="num">Допуск ±5%</span>
+  </div>
+
+  <nav class="role-tabs" aria-label="Режим просмотра">
+    <button class="role-tab active" data-screen="1">Заказчик</button>
+    <button class="role-tab" data-screen="2">Менеджер</button>
+    <button class="role-tab" data-screen="3">Руководитель</button>
+  </nav>
+
+  <!-- SCREEN 1: CUSTOMER -->
+  <section class="screen active" id="screen-1">
+    <div class="mode-switch">
+      <button class="mode-btn active" id="btn-mode-modular">Собрать по модулям</button>
+      <button class="mode-btn" id="btn-mode-project">Есть дизайн-проект / эскиз</button>
+    </div>
+
+    <!-- MODE A: MODULAR CONSTRUCTOR -->
+    <div id="panel-modular" class="stack-list">
+      <div class="card">
+        <div class="card-title"><span>1. Планировка и ярусы</span><span class="option-meta" id="wall-summary"></span></div>
+        <div class="chips" id="layout-chips">
+          <button class="chip active" data-layout="straight">Прямая</button>
+          <button class="chip" data-layout="l_shape">Угловая</button>
+          <button class="chip" data-layout="u_shape">П-образная</button>
+        </div>
+        <div style="margin-top:12px;">
+          <div class="slider-row">
+            <div class="slider-head"><span>Основная стена</span><span class="num" id="lbl-w1">3000 мм</span></div>
+            <input type="range" id="in-w1" min="1800" max="5400" step="200" value="3000">
+          </div>
+          <div class="slider-row hidden" id="wrap-w2">
+            <div class="slider-head"><span>Вторая стена</span><span class="num" id="lbl-w2">1800 мм</span></div>
+            <input type="range" id="in-w2" min="1200" max="3600" step="200" value="1800">
+          </div>
+          <div class="slider-row">
+            <div class="slider-head"><span>Выдвижных ящиков (ключевой драйвер цены)</span><span class="num" id="lbl-drawers">6 шт.</span></div>
+            <input type="range" id="in-drawers" min="0" max="12" step="3" value="6">
+          </div>
+        </div>
+        <div class="card-title" style="margin-top:8px;"><span>Верхняя база и витрины</span></div>
+        <div class="chips" id="upper-chips">
+          <button class="chip" data-upper="600">600 мм</button>
+          <button class="chip active" data-upper="720">720 мм</button>
+          <button class="chip" data-upper="900">900 мм</button>
+        </div>
+        <div class="toggle-grid" style="margin-top:8px;">
+          <label class="check-pill"><input type="checkbox" id="chk-entresol" checked> Антресоль до потолка</label>
+          <label class="check-pill"><input type="checkbox" id="chk-vitrine"> Витрины (алюм. + стекло)</label>
+          <label class="check-pill"><input type="checkbox" id="chk-fridge" checked> Пенал холодильник</label>
+          <label class="check-pill"><input type="checkbox" id="chk-pmm" checked> Посудомойка 600</label>
+        </div>
+        <div id="wrap-glass" class="hidden" style="margin-top:8px;">
+          <div class="chips" id="glass-chips">
+            <button class="chip" data-glass="clear">Стекло прозрачное</button>
+            <button class="chip active" data-glass="tinted">Тонированное графит</button>
+            <button class="chip" data-glass="frosted">Матированное</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>2. Корпус ЛДСП и крепёж</span><span class="option-meta">Классы раздельно</span></div>
+        <div class="chips" id="corpus-chips"></div>
+        <div class="why-box" id="corpus-why"></div>
+        <div class="chips" id="fastener-chips" style="margin-top:10px;"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>3. Фасады (с модификациями)</span></div>
+        <div class="stack-list" id="facade-list"></div>
+        <div class="why-box" id="facade-why"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>4. Столешница и формат поставки</span></div>
+        <div class="chips" id="ct-chips"></div>
+        <div class="why-box" id="ct-why"></div>
+        <div id="wrap-delivery-mode" style="margin-top:10px;">
+          <div class="chips" id="delivery-chips">
+            <button class="chip active" data-delivery="turnkey">Под ключ с монтажом</button>
+            <button class="chip" data-delivery="cut_and_drill">Комплект: распил + кромка + ЧПУ-присадка</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODE B: DESIGN PROJECT PDF / HAND SKETCH -->
+    <div id="panel-project" class="stack-list hidden">
+      <div class="card">
+        <div class="card-title">
+          <span>Загрузите дизайн-проект (PDF) или эскиз от руки</span>
+          <span class="option-meta" id="live-badge"></span>
+        </div>
+        <label class="dropzone" for="file-upload">
+          <strong>Выбрать PDF развёрток или фото листка с размерами</strong>
+          <span class="option-meta">Авторазбор модулей, материалов, вырезов и черновик КП в 2 фурнитурах</span>
+          <input id="file-upload" type="file" accept=".pdf,image/*" class="hidden">
+        </label>
+        <div id="parse-status" class="status-banner hidden"></div>
+        <div class="hint">Или нажмите готовый пример, чтобы сразу увидеть разбор по модулям:</div>
+        <div class="stack-list" style="margin-top:8px;">
+          <button class="secondary-btn" id="btn-preset-pdf">Пример 1: PDF дизайн-проект (угловая 3,4 x 1,8 м, эмаль + шпон + витрины)</button>
+          <button class="secondary-btn" id="btn-preset-sketch">Пример 2: Фото эскиза от руки (прямая 3,0 м, HPL на МДФ)</button>
+        </div>
+      </div>
+
+      <div class="card hidden" id="parsed-detail-card">
+        <div class="card-title"><span id="parsed-title">Разобранная спецификация</span><span class="option-meta" id="parsed-meta"></span></div>
+        <div class="table-scroll">
+          <table class="mod-table">
+            <thead><tr><th>Код</th><th>Модуль</th><th>Размер, мм</th><th>Ящ.</th></tr></thead>
+            <tbody id="parsed-modules-body"></tbody>
+          </table>
+        </div>
+        <div style="margin-top:10px;">
+          <div style="font-size:12px;font-weight:700;">Что технологу уточнить до договора:</div>
+          <ul class="q-list" id="parsed-questions"></ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- SHARED RESULT CARD: TWO HARDWARE COLUMNS SIDE BY SIDE -->
+    <div class="card" id="result-card">
+      <div class="card-title">
+        <span>Расчёт в 2 фурнитурах рядом</span>
+        <span class="option-meta" id="res-mode-label">Под ключ</span>
+      </div>
+      <div class="hw-compare">
+        <div class="hw-col">
+          <div class="hw-tag" id="hw-low-name">GTV</div>
+          <div class="hw-price num" id="hw-low-price">—</div>
+          <div class="hw-range num" id="hw-low-range"></div>
+          <div class="hw-why" id="hw-low-why"></div>
+        </div>
+        <div class="hw-col accent">
+          <div class="hw-tag" id="hw-high-name">Blum</div>
+          <div class="hw-price num" id="hw-high-price">—</div>
+          <div class="hw-range num" id="hw-high-range"></div>
+          <div class="hw-why" id="hw-high-why"></div>
+        </div>
+      </div>
+      <div class="metrics-strip">
+        <div class="m-pill"><div class="m-val num" id="m-modules">—</div><div class="m-lbl">Модули</div></div>
+        <div class="m-pill"><div class="m-val num" id="m-sheets">—</div><div class="m-lbl">ЛДСП (листы)</div></div>
+        <div class="m-pill"><div class="m-val num" id="m-edge">—</div><div class="m-lbl">Кромка / фасад</div></div>
+      </div>
+      <button class="primary-btn" id="btn-to-manager">Передать черновик КП менеджеру в Telegram</button>
+    </div>
+  </section>
+
+  <!-- SCREEN 2: MANAGER / TECHNOLOGIST -->
+  <section class="screen" id="screen-2">
+    <div class="card">
+      <div class="card-title">
+        <span>Эластичные параметры модулей (v2)</span>
+        <span class="option-meta" id="mgr-elastic-meta">Blum + 3 слоя</span>
+      </div>
+      <div class="table-scroll">
+        <table class="mod-table wide-table" id="mgr-elastic-table">
+          <thead>
+            <tr>
+              <th>Код</th>
+              <th>Модуль и габариты</th>
+              <th>Ств./Ящ.</th>
+              <th>Вес, кг</th>
+              <th>Петли / Подъёмник</th>
+              <th>Полки (просвет)</th>
+              <th>Направляющие</th>
+              <th>Выпрям.</th>
+              <th>Кромка 2/0.4</th>
+              <th>ХДФ, м²</th>
+            </tr>
+          </thead>
+          <tbody id="mgr-elastic-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>Спецификация BOM (агрегированная)</span>
+        <span class="option-meta" id="mgr-bom-meta">GTV / Blum</span>
+      </div>
+      <div class="table-scroll">
+        <table class="mod-table wide-table" id="mgr-bom-table">
+          <thead>
+            <tr>
+              <th>Артикул</th>
+              <th>Категория</th>
+              <th>Наименование</th>
+              <th>Ед.</th>
+              <th>Кол-во</th>
+              <th id="mgr-bom-low-hdr">GTV</th>
+              <th id="mgr-bom-high-hdr">Blum</th>
+            </tr>
+          </thead>
+          <tbody id="mgr-bom-body"></tbody>
+          <tfoot id="mgr-bom-total"></tfoot>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>Карточка менеджеру в Telegram</span>
+        <span class="option-meta">Без ручной перебивки</span>
+      </div>
+      <div class="tg-bubble" id="tg-card-text"></div>
+      <button class="primary-btn" id="btn-copy-tg">Скопировать черновик КП</button>
+      <div class="hint" id="copy-note"></div>
+    </div>
+  </section>
+
+  <!-- SCREEN 3: OWNER DASHBOARD -->
+  <section class="screen" id="screen-3">
+    <div class="card">
+      <div class="card-title"><span>Сводка руководителя за 7 дней</span><span class="option-meta">Демо-данные</span></div>
+      <div class="kpi-grid">
+        <div class="kpi"><div class="kpi-v num">27</div><div class="kpi-l">Расчётов принято</div></div>
+        <div class="kpi"><div class="kpi-v num">14</div><div class="kpi-l">С готовым дизайн-проектом</div></div>
+        <div class="kpi"><div class="kpi-v num">~18 ч</div><div class="kpi-l">Снято ручного обсчёта</div></div>
+        <div class="kpi"><div class="kpi-v num">41%</div><div class="kpi-l">Заявок вечером и в выходные</div></div>
+      </div>
+      <div class="why-box" style="margin-top:12px;">
+        <strong>Единый прайс-костяк в Excel:</strong> все нормы расхода (листы ЛДСП, кромка, конфирмант/скрытая стяжка, 9 типов фасадов, фурнитура GTV и Blum) меняются в одной таблице без программиста — точность держится в коридоре ±5%.
+      </div>
+    </div>
+
+    <div class="footer-card">
+      <div style="font-weight:700;font-size:14px;margin-bottom:6px;">Запуск на вашем прайсе и дизайн-проектах</div>
+      <div style="font-size:12.5px;opacity:0.9;line-height:1.45;">
+        Подставим ваш Excel-прайс модулей и прогоним 2–3 ваших реальных PDF дизайн-проекта на коротком созвоне, чтобы сверить точность сметы с вашим технологом.
+      </div>
+      <div style="margin-top:10px;font-size:12.5px;">
+        Роман Благов • <a href="https://t.me/blagov369" target="_blank" rel="noopener">@blagov369</a> • +375 29 861-10-29
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+const COMPANY = {"name": "RitzMebel — Студия заказной мебели", "city": "РФ", "hardware_pair": ["gtv", "blum"], "enabled_facades": ["hpl_mdf", "mdf_paint_1s", "mdf_paint_2s", "mdf_paint_milled", "mdf_panel_frame", "veneer_mdf", "solid_wood_frame"], "show_cut_and_drill_mode": false, "live_api_base": null};
+const PB = {"meta": {"version": "2.0", "currency": "RUB", "currency_symbol": "₽", "board_thickness_mm": 18, "sheet_area_m2": 5.796, "waste_factor": 1.22, "margin_turnkey_pct": 28, "margin_cut_drill_pct": 18, "delivery_mount_pct": 14, "delivery_mount_min": 11970, "design_engineering_fee": 5130, "accuracy_target_pct": 5, "note": "Замените цены и эластичные пороги в Excel и пересоберите демо одной командой."}, "corpus": {"egger": {"bom_code": "COR-EGGER-18", "name": "ЛДСП Egger 18 мм (Австрия/РФ)", "class_label": "Класс A (премиум-стандарт)", "sheet_price": 4988.0, "edge_1mm_pm": 97.0, "edge_2mm_pm": 140.0, "cut_per_m2": 399.0, "why": "Выше плотность плиты (680+ кг/м3), лучше держит крепёж и самая широкая складская палитра декоров."}, "kronospan": {"bom_code": "COR-KRONO-18", "name": "ЛДСП Kronospan 18 мм", "class_label": "Класс B (рациональный средний)", "sheet_price": 3848.0, "edge_1mm_pm": 83.0, "edge_2mm_pm": 120.0, "cut_per_m2": 370.0, "why": "Оптимальный баланс цены для базовых корпусов, но ниже плотность и уже линейка декоров, чем у Egger."}, "byspan": {"bom_code": "COR-BYSPAN-18", "name": "ЛДСП BYSPAN 18 мм", "class_label": "Класс C (серийный эконом)", "sheet_price": 3078.0, "edge_1mm_pm": 71.0, "edge_2mm_pm": 108.0, "cut_per_m2": 342.0, "why": "Бюджетная плита крупных серийных заводов; беднее складская палитра, берётся только под эконом-серию."}}, "fasteners": {"confirmat": {"bom_code": "FST-CONF", "name": "Конфирмант (евровинт) + стандартная присадка", "price_per_point": 31.0, "drilling_per_module": 513.0, "why": "Проверенная классика с минимальной стоимостью присадки, заглушки видны на боковинах."}, "italian_cam": {"bom_code": "FST-CAM-IT", "name": "Итальянская скрытая стяжка (Minifix/Rafix + ЧПУ)", "price_per_point": 97.0, "drilling_per_module": 969.0, "why": "Скрытый монтаж без заглушек снаружи и точная ЧПУ-присадка, выше жёсткость корпуса."}}, "facades": {"ldsp_egger": {"bom_code": "FAC-LDSP-18", "name": "ЛДСП Egger 18 мм (кромка ПВХ 2 мм / PUR)", "tier": "База", "price_m2": 3848.0, "density_kg_m3": 680, "thickness_mm": 18, "enabled_default": true, "why": "Износостойкая плита с точным попаданием в декор корпуса, без переплаты за окрас."}, "hpl_mdf": {"bom_code": "FAC-HPL-MDF", "name": "HPL-пластик (Arpa / Abet / Fenix) на основе МДФ", "tier": "Средний", "price_m2": 9262.0, "density_kg_m3": 760, "thickness_mm": 18, "enabled_default": true, "why": "Финишный пластик именно на плотном МДФ (не на дешёвом ЛДСП): держит пар, удары и нагрев у плиты."}, "mdf_paint_1s": {"bom_code": "FAC-MDF-1S", "name": "Крашеный МДФ (эмаль), гладкий, 1-сторонний", "tier": "Средний+", "price_m2": 10402.0, "density_kg_m3": 760, "thickness_mm": 18, "enabled_default": true, "why": "Любой цвет по RAL/NCS без стыков и кромки; тыльная сторона — белая ламинация."}, "mdf_paint_2s": {"bom_code": "FAC-MDF-2S", "name": "Крашеный МДФ (эмаль), гладкий, 2-сторонний", "tier": "Средний+", "price_m2": 12968.0, "density_kg_m3": 760, "thickness_mm": 18, "enabled_default": true, "why": "Окраска с обеих сторон: при открывании фасад внутри в цвет кухни, а не белый — выше эстетика."}, "mdf_paint_milled": {"bom_code": "FAC-MDF-MILL", "name": "Крашеный МДФ с ЧПУ-фрезеровкой, 2-сторонний", "tier": "Премиум", "price_m2": 15105.0, "density_kg_m3": 760, "thickness_mm": 18, "enabled_default": true, "why": "Индивидуальная фрезеровка или интегрированная ручка с многослойной эмалью и грунтом."}, "mdf_panel_frame": {"bom_code": "FAC-MDF-FRM", "name": "Сборный филёнчатый фасад МДФ в эмали", "tier": "Премиум", "price_m2": 17670.0, "density_kg_m3": 760, "thickness_mm": 20, "enabled_default": true, "why": "Настоящая сборная рамка и филёнка для неоклассики — не плоская имитация фрезой."}, "veneer_mdf": {"bom_code": "FAC-VEN-MDF", "name": "Натуральный шпон дуба/ясеня на МДФ", "tier": "Средний+ / Премиум", "price_m2": 13822.0, "density_kg_m3": 760, "thickness_mm": 18, "enabled_default": true, "why": "Живая текстура дерева по цене рядом с 2-сторонней эмалью; стабильнее массива на перепадах влажности."}, "solid_wood_frame": {"bom_code": "FAC-WOOD-FRM", "name": "Сборный филёнчатый массив дуба/ясеня (фрезеровка/патина)", "tier": "Люкс", "price_m2": 25365.0, "density_kg_m3": 750, "thickness_mm": 20, "enabled_default": true, "why": "Полноценный сборный массив с брашированием/патиной — отдельный класс, почти вдвое дороже шпона."}, "pvc_film": {"bom_code": "FAC-PVC-MDF", "name": "Плёнка ПВХ на МДФ", "tier": "Эконом", "price_m2": 6128.0, "density_kg_m3": 760, "thickness_mm": 18, "enabled_default": false, "why": "Бюджетная опция; включается только для фабрик, которые работают с ПВХ (боится пара у духовки)."}}, "hardware": {"gtv": {"bom_code": "HW-GTV", "name": "GTV (Польша, аналог Blum)", "short_name": "GTV (Польша)", "hinge_soft": 299.0, "drawer_box": 2223.0, "lift_mech": 2508.0, "dry_rack": 2708.0, "tip_on_mech": 399.0, "why": "Та же карта присадки, что у Blum, но выдвижные ящики и направляющие обходятся почти вдвое дешевле."}, "blum": {"bom_code": "HW-BLUM", "name": "Blum / Hettich (Австрия / Германия)", "short_name": "Blum / Hettich", "hinge_soft": 598.0, "drawer_box": 4788.0, "lift_mech": 7552.0, "dry_rack": 4702.0, "tip_on_mech": 1026.0, "why": "Ресурс 100 000+ циклов, плавный ход тяжёлых ящиков до 40-70 кг и пожизненная гарантия на механизмы."}, "china_basic": {"bom_code": "HW-CHINA", "name": "Базовая фурнитура (Китай, роликовые/эконом)", "short_name": "Базовая (Китай)", "hinge_soft": 157.0, "drawer_box": 969.0, "lift_mech": 1197.0, "dry_rack": 1568.0, "tip_on_mech": 214.0, "why": "Минимальный бюджет для арендных и эконом-проектов; ниже нагрузка и ресурс доводчиков."}}, "countertops": {"postforming_hpl": {"bom_code": "CT-HPL-38", "name": "Постформинг HPL 38 мм (Egger / Кедр)", "price_pm": 6840.0, "cutout_sink": 1568.0, "cutout_hob": 1568.0, "euro_joint": 3990.0, "why": "Влагостойкая столешница 38 мм — практичный стандарт для большинства кухонь."}, "compact_hpl": {"bom_code": "CT-COMP-12", "name": "Компакт-плита HPL 12 мм", "price_pm": 19380.0, "cutout_sink": 3705.0, "cutout_hob": 3135.0, "euro_joint": 6270.0, "why": "Тонкая 12 мм, абсолютно не боится воды — можно ставить мойку подстольного монтажа."}, "acrylic_stone": {"bom_code": "CT-ACRYL", "name": "Искусственный акриловый камень", "price_pm": 26220.0, "cutout_sink": 4560.0, "cutout_hob": 3420.0, "euro_joint": 0.0, "why": "Бесшовная склейка без видимого стыка, ремонтопригодность шлифовкой и тёплая на ощупь поверхность."}, "quartz_stone": {"bom_code": "CT-QUARTZ", "name": "Кварцевый агломерат 20 мм", "price_pm": 33630.0, "cutout_sink": 5985.0, "cutout_hob": 4845.0, "euro_joint": 5130.0, "why": "Максимальная стойкость к царапинам, вину и горячему — премиальный стандарт под дизайн-проекты."}, "none": {"bom_code": "CT-NONE", "name": "Без столешницы", "price_pm": 0.0, "cutout_sink": 0.0, "cutout_hob": 0.0, "euro_joint": 0.0, "why": "Расчёт только мебельной части или шкафа."}}, "glass": {"none": {"bom_code": "GLS-NONE", "name": "Без стекла", "alu_profile_pm": 0.0, "glass_m2": 0.0, "density_kg_m3": 2500, "thickness_mm": 4.0, "alu_profile_kg_pm": 0.45}, "clear": {"bom_code": "GLS-CLEAR", "name": "Прозрачное 4 мм + алюм. профиль", "alu_profile_pm": 1653.0, "glass_m2": 2422.0, "density_kg_m3": 2500, "thickness_mm": 4.0, "alu_profile_kg_pm": 0.45}, "tinted": {"bom_code": "GLS-TINT", "name": "Тонированное графит/бронза + алюм. профиль", "alu_profile_pm": 1824.0, "glass_m2": 3848.0, "density_kg_m3": 2500, "thickness_mm": 4.0, "alu_profile_kg_pm": 0.45}, "frosted": {"bom_code": "GLS-FROST", "name": "Матированное / рифлёное + алюм. профиль", "alu_profile_pm": 1824.0, "glass_m2": 4560.0, "density_kg_m3": 2500, "thickness_mm": 4.0, "alu_profile_kg_pm": 0.45}}, "extras": {"led_strip_pm": {"bom_code": "OPT-LED-PM", "name": "Врезная диодная LED-подсветка (лента + профиль + паз)", "unit": "п.м.", "price": 1767.0, "why": "Врезной алюминиевый профиль, рассеиватель, лента и фрезеровка паза в корпусе/полках."}, "led_driver": {"bom_code": "OPT-LED-DRV", "name": "Блок питания + контроллер/датчик LED (1 шт. на 5 п.м.)", "unit": "шт", "price": 2708.0, "why": "Трансформатор, проводка и сенсорный/дверной выключатель на каждую группу до 5 п.м."}, "mirror_m2": {"bom_code": "OPT-MIR-M2", "name": "Встроенное зеркало 4 мм (серебро/бронза, обработка + монтаж)", "unit": "м2", "price": 8122.0, "why": "Зеркальное полотно с безопасной плёнкой, полировкой кромки и вклейкой в фасад/нишу."}, "milled_handle_m2": {"bom_code": "OPT-MILL-HND", "name": "Фрезерованные / интегрированные ручки (доплата к фасаду)", "unit": "м2", "price": 1852.0, "why": "Дополнительная ЧПУ-выборка ручки и многослойный прокрас углубления."}, "hdf_3mm_m2": {"bom_code": "MAT-HDF-3", "name": "ХДФ 3 мм шлифованный/ламинированный (задняя стенка / дно ящика)", "unit": "м2", "price": 456.0, "why": "Отдельный материал задней стенки в паз/накладной и донышек выдвижных ящиков."}, "facade_straightener": {"bom_code": "HW-STR-FAC", "name": "Выпрямитель высокого фасада (врезной)", "unit": "шт", "price": 1197.0, "why": "Предотвращает коробление высоких фасадов из МДФ/шпона/массива от 1800 мм."}, "shelf_support": {"bom_code": "HW-SHLF-SUP", "name": "Полкодержатель металлический", "unit": "шт", "price": 11.0, "why": "4 полкодержателя на каждую съёмную полку."}, "leg_adjustable": {"bom_code": "HW-LEG-ADJ", "name": "Опора кухонная/корпусная регулируемая + клипса", "unit": "шт", "price": 100.0, "why": "4 опоры при ширине модуля <=900 мм и 6 опор при ширине >900 мм."}, "wardrobe_rod_pm": {"bom_code": "HW-ROD-PM", "name": "Штанга овальная хромированная (гардеробная)", "unit": "п.м.", "price": 513.0, "why": "Штанга в платяную секцию шириной W - 2*t."}, "wardrobe_rod_flange": {"bom_code": "HW-ROD-FLG", "name": "Фланец крепления штанги", "unit": "шт", "price": 71.0, "why": "2 фланца на каждую секцию со штангой."}, "wide_drawer_reinforcement": {"bom_code": "HW-DRW-REINF", "name": "Усиление/синхронизатор широкого ящика (W>=800)", "unit": "шт", "price": 684.0, "why": "Усиление дна и синхронизатор хода для широких ящиков от 800 мм."}, "wall_hanger": {"bom_code": "HW-HANGER-ADJ", "name": "Навес регулируемый кухонный (скрытый/усиленный)", "unit": "шт", "price": 242.0, "why": "2 регулируемых навеса на каждый верхний навесной кухонный модуль."}, "mounting_rail_pm": {"bom_code": "HW-HANGER-RAIL", "name": "Шина монтажная (планка навески верхних модулей)", "unit": "п.м.", "price": 256.0, "why": "Стальная монтажная планка по ширине верхних навесных модулей."}, "gola_l_pm": {"bom_code": "OPT-GOLA-L", "name": "Профиль GOLA L-образный (верхний под столешницей)", "unit": "п.м.", "price": 1197.0, "why": "Алюминиевый L-профиль системы открывания без ручек под столешницей."}, "gola_c_pm": {"bom_code": "OPT-GOLA-C", "name": "Профиль GOLA C-образный (межфасадный / вертикальный)", "unit": "п.м.", "price": 1368.0, "why": "Алюминиевый C-профиль между ящиками и вертикальный профиль пеналов."}, "corner_blend": {"bom_code": "OPT-CORNER-BLEND", "name": "Угловая бленда / фальшпанель в цвет фасада", "unit": "шт", "price": 1568.0, "why": "Угловая доборная планка для свободного открывания смежных фасадов в углу."}, "plinth_pm": {"bom_code": "OPT-PLINTH-PM", "name": "Цоколь кухонный (ПВХ / в цвет, h=100 мм)", "unit": "п.м.", "price": 456.0, "why": "Съёмный кухонный цоколь по длине нижнего ряда и ниши ПММ."}, "plinth_clip": {"bom_code": "HW-PLINTH-CLIP", "name": "Клипса крепления цоколя к опоре", "unit": "шт", "price": 17.0, "why": "2 клипсы на каждый напольный модуль с регулируемыми опорами."}, "plinth_seal_pm": {"bom_code": "OPT-PLINTH-SEAL", "name": "Уплотнитель силиконовый цоколя", "unit": "п.м.", "price": 71.0, "why": "Защита нижнего края цоколя от влаги при уборке пола."}, "backsplash_m2": {"bom_code": "OPT-BACKSPLASH", "name": "Фартук / стеновая панель рабочей зоны", "unit": "м2", "price": 4132.0, "why": "Стеновая панель между нижним и верхним рядом кухни."}, "wall_plinth_pm": {"bom_code": "OPT-WALL-PLINTH", "name": "Пристеночный плинтус столешницы", "unit": "п.м.", "price": 399.0, "why": "Герметизация стыка столешницы со стеной."}, "handle_unit": {"bom_code": "HW-HANDLE", "name": "Ручка мебельная лицевая (скоба / профиль)", "unit": "шт", "price": 314.0, "why": "1 ручка на створку, ящик, подъёмник или фасад ПММ (если не безручечный режим)."}}, "elastic_rules": {"board_thickness_mm": 18, "facade_thickness_mm": 18, "facade_gap_mm": 3, "facade_gap_side_mm": 1.5, "facade_gap_between_mm": 3.0, "facade_damper_mm": 3.0, "handle_weight_kg": 0.2, "shelf_depth_setback_mm": 20, "rail_depth_mm": 100, "plinth_height_mm": 100, "door_width_1_max_mm": 600, "door_width_2_max_mm": 1200, "partition_width_min_mm": 1201, "partition_2_width_min_mm": 1801, "hinges_h_2_max_mm": 1040, "hinges_h_3_max_mm": 1400, "hinges_h_4_max_mm": 1610, "hinges_h_5_max_mm": 2050, "hinges_w_2_max_kg": 6.0, "hinges_w_3_max_kg": 12.0, "hinges_w_4_max_kg": 18.0, "hinges_w_5_max_kg": 22.0, "hinges_w_step_kg": 4.5, "hinge_wide_door_w_mm": 600, "hinge_plate_type": "cruciform", "aventos_lf_20_max": 2000, "aventos_lf_25_max": 5500, "aventos_lf_28_max": 11500, "aventos_20_coeff": 0.9, "aventos_25_coeff": 1.0, "aventos_28_coeff": 1.15, "aventos_29_coeff": 1.3, "aventos_hf_price_mult": 1.35, "hood_shelf_depth_ratio": 0.55, "drawer_load_std_kg": 40, "drawer_load_heavy_kg": 70, "straightener_min_h_mm": 1800, "straightener_double_h_mm": 2400, "shelf_step_h_mm": 380, "shelf_min_module_h_mm": 500, "shelf_supports_per_shelf": 4, "rod_zone_min_h_mm": 1400, "rod_zone_reserve_h_mm": 1000, "runner_lengths_mm": "300,350,400,450,500,550", "runner_depth_clearance_mm": 30, "runner_base_length_mm": 450, "runner_step_50mm_pct": 5.0, "wide_drawer_min_w_mm": 800, "legs_6_min_w_mm": 901, "fasteners_per_joint_shallow": 2, "fasteners_per_joint_deep": 3, "fasteners_deep_d_mm": 450, "drawer_box_side_h_mm": 140}, "module_templates": {"base_door": {"bom_code": "MOD-BASE-DR", "label": "Нижняя база распашная", "ref_w": 600, "ref_h": 800, "ref_d": 560, "has_sides": true, "has_bottom": true, "top_kind": "rails", "back_kind": "hdf_groove", "has_plinth_legs": true, "front_kind": "hinged", "facade_factor": 1.0, "default_shelves_mode": "auto", "default_shelves": 1, "default_drawers": 0, "default_lifts": 0, "has_dry": false, "has_rod": false, "is_vitrine": false, "is_mirror": false, "has_wall_hangers": false, "lift_kind": ""}, "base_drawers_3": {"bom_code": "MOD-BASE-DRW3", "label": "Нижняя база с 3 выдвижными ящиками", "ref_w": 600, "ref_h": 800, "ref_d": 560, "has_sides": true, "has_bottom": true, "top_kind": "rails", "back_kind": "hdf_groove", "has_plinth_legs": true, "front_kind": "drawers", "facade_factor": 1.0, "default_shelves_mode": "none", "default_shelves": 0, "default_drawers": 3, "default_lifts": 0, "has_dry": false, "has_rod": false, "is_vitrine": false, "is_mirror": false, "has_wall_hangers": false, "lift_kind": ""}, "base_drawers_2": {"bom_code": "MOD-BASE-DRW2", "label": "Нижняя база с 2 глубокими ящиками", "ref_w": 800, "ref_h": 800, "ref_d": 560, "has_sides": true, "has_bottom": true, "top_kind": "rails", "back_kind": "hdf_groove", "has_plinth_legs": true, "front_kind": "drawers", "facade_factor": 1.0, "default_shelves_mode": "none", "default_shelves": 0, "default_drawers": 2, "default_lifts": 0, "has_dry": false, "has_rod": false, "is_vitrine": false, "is_mirror": false, "has_wall_hangers": false, "lift_kind": ""}, "base_sink": {"bom_code": "MOD-BASE-SINK", "label": "Нижняя база под мойку (вырез + гигиенический поддон)", "ref_w": 600, "ref_h": 800, "ref_d": 560, "has_sides": true, "has_bottom": true, "top_kind": "rails", "back_kind": "none", "has_plinth_legs": true, "front_kind": "hinged", "facade_factor": 1.0, "default_shelves_mode": "none", "default_shelves": 0, "default_drawers": 0, "default_lifts": 0, "has_dry": false, "has_rod": false, "is_vitrine": false, "is_mirror": false, "has_wall_hangers": false, "lift_kind": ""}, "base_oven": {"bom_code": "MOD-BASE-OVEN", "label": "Нижняя база под духовку и варочную", "ref_w": 600, "ref_h": 800, "ref_d": 560, "has_sides": true, "has_bottom": true, "top_kind": "rear_rail", "back_kind": "none", "has_plinth_legs": true, "front_kind": "drawers", "facade_factor": 0.22, "default_shelves_mode": "fixed", "default_shelves": 1, "default_drawers": 1, "default_lifts": 0, "has_dry": false, "has_rod": false, "is_vitrine": false, "is_mirror": false, "has_wall_hangers": false, "lift_kind": ""}, "base_dishwasher": {"bom_code": "MOD-BASE-DISH", "label": "Фасад и цоколь под встроенную ПММ", "ref_w": 600, "ref_h": 800, "ref_d": 560, "has_sides": false, "has_bottom": false, "top_kind": "none", "back_kind": "none", "has_plinth_legs": false, "front_kind": "dishwasher", "facade_factor": 1.0, "default_shelves_mode": "none", "default_shelves": 0, "default_drawers": 0, "default_lifts": 0, "has_dry": false, "has_rod": false, "is_vitrine": false, "is_mirror": false, "has_wall_hangers": false, "lift_kind": ""}, "base_corner": {"bom_code": "MOD-BASE-CORN", "label": "Нижний угловой модуль", "ref_w": 1000, "ref_h": 800, "ref_d": 560, "has_sides": true, "has_bottom": true, "top_kind": "rails", "back_kind": "hdf_groove", "has_plinth_legs": true, "front_kind": "hinged", "facade_factor": 0.55, "default_shelves_mode": "fixed", "default_shelves": 1, "default_drawers": 0, "default_lifts": 0, "has_dry": false, "has_rod": false, "is_vitrine": false, "is_mirror": false, "has_wall_hangers": false, "lift_kind": ""}, "base_corner_trap": {"bom_code": "MOD-BASE-TRAP", "label": "Нижний угловой модуль трапеция", "ref_w": 900, "ref_h": 800, "ref_d": 900, "has_sides": true, "has_bottom": true, "top_kind": "rails", "back_kind": "hdf_groove", "has_plinth_legs": true, "front_kind": "hinged", "facade_factor": 1.0, "default_shelves_mode": "fixed", "default_shelves": 1, "default_drawers": 0, "default_lifts": 0, "has_dry": false, "has_rod": false, "is_vitrine": false, "is_mirror": false, "has_wall_hangers": false, "lift_kind": ""}, "tall_column": {"bom_code": "MOD-TALL-COL", "label": "Высокий пенал / колонна под технику", "ref_w": 600, "ref_h": 2200, "ref_d": 580, "has_sides": true, "has_bottom": true, "top_kind": "full", "back_kind": "hdf_groove", "has_plinth_legs": true, "front_kind": "hinged", "facade_factor": 0.78, "default_shelves_mode": "auto", "default_shelves": 4, "default_drawers": 2, "default_lifts": 0, "has_dry": false, "has_rod": false, "is_vitrine": false, "is_mirror": false, "has_wall_hangers": false, "lift_kind": ""}, "tall_fridge": {"bom_code": "MOD-TALL-FRG", "label": "Пенал под встроенный холодильник", "ref_w": 600, "ref_h": 2200, "ref_d": 580, "has_sides": true, "has_bottom": true, "top_kind": "full", "back_kind": "none", "has_plinth_legs": true, "front_kind": "hinged", "facade_factor": 1.0, "default_shelves_mode": "fixed", "default_shelves": 1, "default_drawers": 0, "default_lifts": 0, "has_dry": false, "has_rod": false, "is_vitrine": false, "is_mirror": false, "has_wall_hangers": false, "lift_kind": ""}, "tall_storage": {"bom_code": "MOD-TALL-STR", "label": "Высокий пенал-кладовая / хранение", "ref_w": 600, "ref_h": 2200, "ref_d": 580, "has_sides": true, "has_bottom": true, "top_kind": "full", "back_kind": "hdf_groove", "has_plinth_legs": true, "front_kind": "hinged", "facade_factor": 1.0, "default_shelves_mode": "auto", "default_shelves": 5, "default_drawers": 0, "default_lifts": 0, "has_dry": false, "has_rod": false, "is_vitrine": false, "is_mirror": false, "has_wall_hangers": false, "lift_kind": ""}, "upper_door": {"bom_code": "MOD-UP-DR", "label": "Верхний шкаф распашной", "ref_w": 600, "ref_h": 720, "ref_d": 320, "has_sides": true, "has_bottom": true, "top_kind": "full", "back_kind": "hdf_groove", "has_plinth_legs": false, "front_kind": "hinged", "facade_factor": 1.0, "default_shelves_mode": "auto", "default_shelves": 2, "default_drawers": 0, "default_lifts": 0, "has_dry": false, "has_rod": false, "is_vitrine": false, "is_mirror": false, "has_wall_hangers": true, "lift_kind": ""}, "upper_lift": {"bom_code": "MOD-UP-LIFT", "label": "Верхний шкаф с подъёмником", "ref_w": 800, "ref_h": 720, "ref_d": 320, "has_sides": true, "has_bottom": true, "top_kind": "full", "back_kind": "hdf_groove", "has_plinth_legs": false, "front_kind": "lift", "facade_factor": 1.0, "default_shelves_mode": "fixed", "default_shelves": 1, "default_drawers": 0, "default_lifts": 1, "has_dry": false, "has_rod": false, "is_vitrine": false, "is_mirror": false, "has_wall_hangers": true, "lift_kind": "hk"}, "upper_dry": {"bom_code": "MOD-UP-DRY", "label": "Верхний шкаф с сушкой для посуды", "ref_w": 600, "ref_h": 720, "ref_d": 320, "has_sides": true, "has_bottom": false, "top_kind": "full", "back_kind": "hdf_groove", "has_plinth_legs": false, "front_kind": "hinged", "facade_factor": 1.0, "default_shelves_mode": "none", "default_shelves": 0, "default_drawers": 0, "default_lifts": 0, "has_dry": true, "has_rod": false, "is_vitrine": false, "is_mirror": false, "has_wall_hangers": true, "lift_kind": ""}, "upper_corner": {"bom_code": "MOD-UP-CORN", "label": "Верхний навесной угловой шкаф", "ref_w": 600, "ref_h": 720, "ref_d": 600, "has_sides": true, "has_bottom": true, "top_kind": "full", "back_kind": "hdf_groove", "has_plinth_legs": false, "front_kind": "hinged", "facade_factor": 1.0, "default_shelves_mode": "auto", "default_shelves": 2, "default_drawers": 0, "default_lifts": 0, "has_dry": false, "has_rod": false, "is_vitrine": false, "is_mirror": false, "has_wall_hangers": true, "lift_kind": ""}, "wall_over_fridge": {"bom_code": "MOD-WALL-FRG", "label": "Антресоль над холодильником (AVENTOS HK)", "ref_w": 600, "ref_h": 400, "ref_d": 580, "has_sides": true, "has_bottom": true, "top_kind": "full", "back_kind": "hdf_groove", "has_plinth_legs": false, "front_kind": "lift", "facade_factor": 1.0, "default_shelves_mode": "none", "default_shelves": 0, "default_drawers": 0, "default_lifts": 1, "has_dry": false, "has_rod": false, "is_vitrine": false, "is_mirror": false, "has_wall_hangers": true, "lift_kind": "hk"}, "wall_microwave": {"bom_code": "MOD-WALL-MW", "label": "Верхний шкаф под встроенную СВЧ (AVENTOS HK)", "ref_w": 600, "ref_h": 720, "ref_d": 350, "has_sides": true, "has_bottom": true, "top_kind": "full", "back_kind": "hdf_groove", "has_plinth_legs": false, "front_kind": "lift", "facade_factor": 0.45, "default_shelves_mode": "fixed", "default_shelves": 1, "default_drawers": 0, "default_lifts": 1, "has_dry": false, "has_rod": false, "is_vitrine": false, "is_mirror": false, "has_wall_hangers": true, "lift_kind": "hk"}, "wall_hood": {"bom_code": "MOD-WALL-HOOD", "label": "Верхний шкаф под встроенную вытяжку", "ref_w": 600, "ref_h": 720, "ref_d": 320, "has_sides": true, "has_bottom": true, "top_kind": "full", "back_kind": "hdf_groove", "has_plinth_legs": false, "front_kind": "hinged", "facade_factor": 1.0, "default_shelves_mode": "fixed", "default_shelves": 1, "default_drawers": 0, "default_lifts": 0, "has_dry": false, "has_rod": false, "is_vitrine": false, "is_mirror": false, "has_wall_hangers": true, "lift_kind": ""}, "wall_dry_hf": {"bom_code": "MOD-WALL-DRYHF", "label": "Верхний шкаф-сушка со складным фасадом (AVENTOS HF)", "ref_w": 600, "ref_h": 720, "ref_d": 320, "has_sides": true, "has_bottom": false, "top_kind": "full", "back_kind": "hdf_groove", "has_plinth_legs": false, "front_kind": "lift", "facade_factor": 1.0, "default_shelves_mode": "none", "default_shelves": 0, "default_drawers": 0, "default_lifts": 1, "has_dry": true, "has_rod": false, "is_vitrine": false, "is_mirror": false, "has_wall_hangers": true, "lift_kind": "hf"}, "entresol": {"bom_code": "MOD-ENTRESOL", "label": "Антресольный шкаф 2-3 яруса", "ref_w": 600, "ref_h": 400, "ref_d": 560, "has_sides": true, "has_bottom": true, "top_kind": "full", "back_kind": "hdf_groove", "has_plinth_legs": false, "front_kind": "hinged", "facade_factor": 1.0, "default_shelves_mode": "none", "default_shelves": 0, "default_drawers": 0, "default_lifts": 0, "has_dry": false, "has_rod": false, "is_vitrine": false, "is_mirror": false, "has_wall_hangers": true, "lift_kind": ""}, "vitrine_alu": {"bom_code": "MOD-VITRINE", "label": "Витрина / антресоль в алюминиевом профиле со стеклом", "ref_w": 600, "ref_h": 720, "ref_d": 320, "has_sides": true, "has_bottom": true, "top_kind": "full", "back_kind": "ldsp", "has_plinth_legs": false, "front_kind": "vitrine", "facade_factor": 0.0, "default_shelves_mode": "auto", "default_shelves": 2, "default_drawers": 0, "default_lifts": 0, "has_dry": false, "has_rod": false, "is_vitrine": true, "is_mirror": false, "has_wall_hangers": true, "lift_kind": ""}, "wardrobe_section": {"bom_code": "MOD-WARDROBE", "label": "Секция шкафа / гардеробной (корпус + полки + штанга)", "ref_w": 800, "ref_h": 2400, "ref_d": 600, "has_sides": true, "has_bottom": true, "top_kind": "full", "back_kind": "hdf_groove", "has_plinth_legs": true, "front_kind": "hinged", "facade_factor": 1.0, "default_shelves_mode": "auto", "default_shelves": 3, "default_drawers": 2, "default_lifts": 0, "has_dry": false, "has_rod": true, "is_vitrine": false, "is_mirror": false, "has_wall_hangers": false, "lift_kind": ""}, "wall_panel_niche": {"bom_code": "MOD-WPN", "label": "Стеновая панель / ниша из МДФ или шпона", "ref_w": 1000, "ref_h": 2400, "ref_d": 40, "has_sides": false, "has_bottom": false, "top_kind": "none", "back_kind": "none", "has_plinth_legs": false, "front_kind": "panel", "facade_factor": 1.0, "default_shelves_mode": "none", "default_shelves": 0, "default_drawers": 0, "default_lifts": 0, "has_dry": false, "has_rod": false, "is_vitrine": false, "is_mirror": false, "has_wall_hangers": false, "lift_kind": ""}, "mirror_panel": {"bom_code": "MOD-MIRROR", "label": "Встроенное зеркало в мебели", "ref_w": 800, "ref_h": 2200, "ref_d": 20, "has_sides": false, "has_bottom": false, "top_kind": "none", "back_kind": "hdf_overlay", "has_plinth_legs": false, "front_kind": "mirror", "facade_factor": 0.0, "default_shelves_mode": "none", "default_shelves": 0, "default_drawers": 0, "default_lifts": 0, "has_dry": false, "has_rod": false, "is_vitrine": false, "is_mirror": true, "has_wall_hangers": false, "lift_kind": ""}, "vanity_unit": {"bom_code": "MOD-VANITY", "label": "Тумба в санузел / под раковину", "ref_w": 800, "ref_h": 600, "ref_d": 500, "has_sides": true, "has_bottom": true, "top_kind": "rails", "back_kind": "none", "has_plinth_legs": false, "front_kind": "drawers", "facade_factor": 1.0, "default_shelves_mode": "none", "default_shelves": 0, "default_drawers": 2, "default_lifts": 0, "has_dry": false, "has_rod": false, "is_vitrine": false, "is_mirror": false, "has_wall_hangers": false, "lift_kind": ""}, "tv_console": {"bom_code": "MOD-TV", "label": "ТВ-тумба / подвесная консоль", "ref_w": 1600, "ref_h": 450, "ref_d": 420, "has_sides": true, "has_bottom": true, "top_kind": "full", "back_kind": "hdf_groove", "has_plinth_legs": false, "front_kind": "hinged", "facade_factor": 1.0, "default_shelves_mode": "fixed", "default_shelves": 1, "default_drawers": 2, "default_lifts": 0, "has_dry": false, "has_rod": false, "is_vitrine": false, "is_mirror": false, "has_wall_hangers": false, "lift_kind": ""}, "shelf_unit": {"bom_code": "MOD-SHELF", "label": "Открытый стеллаж / секция с полками", "ref_w": 800, "ref_h": 2200, "ref_d": 350, "has_sides": true, "has_bottom": true, "top_kind": "full", "back_kind": "ldsp", "has_plinth_legs": true, "front_kind": "open", "facade_factor": 0.0, "default_shelves_mode": "auto", "default_shelves": 5, "default_drawers": 0, "default_lifts": 0, "has_dry": false, "has_rod": false, "is_vitrine": false, "is_mirror": false, "has_wall_hangers": false, "lift_kind": ""}}, "module_norms": {"base_door": {"bom_code": "MOD-BASE-DR", "label": "Нижняя база распашная", "ref_w": 600, "ref_h": 800, "ref_d": 560, "ldsp_m2": 1.65, "edge_m": 8.4, "fasteners": 16, "facade_factor": 1.0, "hinges": 2, "drawers": 0, "lifts": 0, "has_dry": false, "is_vitrine": false, "is_mirror": false}, "base_drawers_3": {"bom_code": "MOD-BASE-DRW3", "label": "Нижняя база с 3 выдвижными ящиками", "ref_w": 600, "ref_h": 800, "ref_d": 560, "ldsp_m2": 2.35, "edge_m": 12.8, "fasteners": 24, "facade_factor": 1.0, "hinges": 0, "drawers": 3, "lifts": 0, "has_dry": false, "is_vitrine": false, "is_mirror": false}, "base_drawers_2": {"bom_code": "MOD-BASE-DRW2", "label": "Нижняя база с 2 глубокими ящиками", "ref_w": 800, "ref_h": 800, "ref_d": 560, "ldsp_m2": 2.45, "edge_m": 13.0, "fasteners": 22, "facade_factor": 1.0, "hinges": 0, "drawers": 2, "lifts": 0, "has_dry": false, "is_vitrine": false, "is_mirror": false}, "base_sink": {"bom_code": "MOD-BASE-SINK", "label": "Нижняя база под мойку (вырез + гигиенический поддон)", "ref_w": 600, "ref_h": 800, "ref_d": 560, "ldsp_m2": 1.35, "edge_m": 7.6, "fasteners": 14, "facade_factor": 1.0, "hinges": 2, "drawers": 0, "lifts": 0, "has_dry": false, "is_vitrine": false, "is_mirror": false}, "base_oven": {"bom_code": "MOD-BASE-OVEN", "label": "Нижняя база под духовку и варочную", "ref_w": 600, "ref_h": 800, "ref_d": 560, "ldsp_m2": 1.4, "edge_m": 7.2, "fasteners": 14, "facade_factor": 0.22, "hinges": 0, "drawers": 1, "lifts": 0, "has_dry": false, "is_vitrine": false, "is_mirror": false}, "base_dishwasher": {"bom_code": "MOD-BASE-DISH", "label": "Фасад и цоколь под встроенную ПММ", "ref_w": 600, "ref_h": 800, "ref_d": 560, "ldsp_m2": 0.15, "edge_m": 1.2, "fasteners": 4, "facade_factor": 1.0, "hinges": 0, "drawers": 0, "lifts": 0, "has_dry": false, "is_vitrine": false, "is_mirror": false}, "base_corner": {"bom_code": "MOD-BASE-CORN", "label": "Нижний угловой модуль", "ref_w": 1000, "ref_h": 800, "ref_d": 560, "ldsp_m2": 2.4, "edge_m": 11.5, "fasteners": 22, "facade_factor": 0.55, "hinges": 2, "drawers": 0, "lifts": 0, "has_dry": false, "is_vitrine": false, "is_mirror": false}, "base_corner_trap": {"bom_code": "MOD-BASE-TRAP", "label": "Нижний угловой модуль трапеция", "ref_w": 900, "ref_h": 800, "ref_d": 900, "ldsp_m2": 3.1, "edge_m": 13.5, "fasteners": 24, "facade_factor": 1.0, "hinges": 2, "drawers": 0, "lifts": 0, "has_dry": false, "is_vitrine": false, "is_mirror": false}, "tall_column": {"bom_code": "MOD-TALL-COL", "label": "Высокий пенал / колонна под технику", "ref_w": 600, "ref_h": 2200, "ref_d": 580, "ldsp_m2": 4.2, "edge_m": 20.0, "fasteners": 36, "facade_factor": 0.78, "hinges": 5, "drawers": 2, "lifts": 0, "has_dry": false, "is_vitrine": false, "is_mirror": false}, "tall_fridge": {"bom_code": "MOD-TALL-FRG", "label": "Пенал под встроенный холодильник", "ref_w": 600, "ref_h": 2200, "ref_d": 580, "ldsp_m2": 3.85, "edge_m": 17.5, "fasteners": 32, "facade_factor": 1.0, "hinges": 6, "drawers": 0, "lifts": 0, "has_dry": false, "is_vitrine": false, "is_mirror": false}, "tall_storage": {"bom_code": "MOD-TALL-STR", "label": "Высокий пенал-кладовая / хранение", "ref_w": 600, "ref_h": 2200, "ref_d": 580, "ldsp_m2": 4.4, "edge_m": 21.0, "fasteners": 36, "facade_factor": 1.0, "hinges": 6, "drawers": 0, "lifts": 0, "has_dry": false, "is_vitrine": false, "is_mirror": false}, "upper_door": {"bom_code": "MOD-UP-DR", "label": "Верхний шкаф распашной", "ref_w": 600, "ref_h": 720, "ref_d": 320, "ldsp_m2": 1.25, "edge_m": 6.8, "fasteners": 14, "facade_factor": 1.0, "hinges": 2, "drawers": 0, "lifts": 0, "has_dry": false, "is_vitrine": false, "is_mirror": false}, "upper_lift": {"bom_code": "MOD-UP-LIFT", "label": "Верхний шкаф с подъёмником", "ref_w": 800, "ref_h": 720, "ref_d": 320, "ldsp_m2": 1.5, "edge_m": 8.0, "fasteners": 16, "facade_factor": 1.0, "hinges": 0, "drawers": 0, "lifts": 1, "has_dry": false, "is_vitrine": false, "is_mirror": false}, "upper_dry": {"bom_code": "MOD-UP-DRY", "label": "Верхний шкаф с сушкой для посуды", "ref_w": 600, "ref_h": 720, "ref_d": 320, "ldsp_m2": 1.15, "edge_m": 6.4, "fasteners": 14, "facade_factor": 1.0, "hinges": 2, "drawers": 0, "lifts": 0, "has_dry": true, "is_vitrine": false, "is_mirror": false}, "upper_corner": {"bom_code": "MOD-UP-CORN", "label": "Верхний навесной угловой шкаф", "ref_w": 600, "ref_h": 720, "ref_d": 600, "ldsp_m2": 1.85, "edge_m": 9.2, "fasteners": 16, "facade_factor": 1.0, "hinges": 2, "drawers": 0, "lifts": 0, "has_dry": false, "is_vitrine": false, "is_mirror": false}, "wall_over_fridge": {"bom_code": "MOD-WALL-FRG", "label": "Антресоль над холодильником (AVENTOS HK)", "ref_w": 600, "ref_h": 400, "ref_d": 580, "ldsp_m2": 1.25, "edge_m": 6.2, "fasteners": 12, "facade_factor": 1.0, "hinges": 0, "drawers": 0, "lifts": 1, "has_dry": false, "is_vitrine": false, "is_mirror": false}, "wall_microwave": {"bom_code": "MOD-WALL-MW", "label": "Верхний шкаф под встроенную СВЧ (AVENTOS HK)", "ref_w": 600, "ref_h": 720, "ref_d": 350, "ldsp_m2": 1.35, "edge_m": 7.0, "fasteners": 14, "facade_factor": 0.45, "hinges": 0, "drawers": 0, "lifts": 1, "has_dry": false, "is_vitrine": false, "is_mirror": false}, "wall_hood": {"bom_code": "MOD-WALL-HOOD", "label": "Верхний шкаф под встроенную вытяжку", "ref_w": 600, "ref_h": 720, "ref_d": 320, "ldsp_m2": 1.1, "edge_m": 6.2, "fasteners": 14, "facade_factor": 1.0, "hinges": 2, "drawers": 0, "lifts": 0, "has_dry": false, "is_vitrine": false, "is_mirror": false}, "wall_dry_hf": {"bom_code": "MOD-WALL-DRYHF", "label": "Верхний шкаф-сушка со складным фасадом (AVENTOS HF)", "ref_w": 600, "ref_h": 720, "ref_d": 320, "ldsp_m2": 1.15, "edge_m": 6.4, "fasteners": 14, "facade_factor": 1.0, "hinges": 2, "drawers": 0, "lifts": 1, "has_dry": true, "is_vitrine": false, "is_mirror": false}, "entresol": {"bom_code": "MOD-ENTRESOL", "label": "Антресольный шкаф 2-3 яруса", "ref_w": 600, "ref_h": 400, "ref_d": 560, "ldsp_m2": 1.2, "edge_m": 6.0, "fasteners": 12, "facade_factor": 1.0, "hinges": 2, "drawers": 0, "lifts": 0, "has_dry": false, "is_vitrine": false, "is_mirror": false}, "vitrine_alu": {"bom_code": "MOD-VITRINE", "label": "Витрина / антресоль в алюминиевом профиле со стеклом", "ref_w": 600, "ref_h": 720, "ref_d": 320, "ldsp_m2": 1.25, "edge_m": 6.8, "fasteners": 14, "facade_factor": 0.0, "hinges": 2, "drawers": 0, "lifts": 0, "has_dry": false, "is_vitrine": true, "is_mirror": false}, "wardrobe_section": {"bom_code": "MOD-WARDROBE", "label": "Секция шкафа / гардеробной (корпус + полки + штанга)", "ref_w": 800, "ref_h": 2400, "ref_d": 600, "ldsp_m2": 5.2, "edge_m": 24.0, "fasteners": 40, "facade_factor": 1.0, "hinges": 4, "drawers": 2, "lifts": 0, "has_dry": false, "is_vitrine": false, "is_mirror": false}, "wall_panel_niche": {"bom_code": "MOD-WPN", "label": "Стеновая панель / ниша из МДФ или шпона", "ref_w": 1000, "ref_h": 2400, "ref_d": 40, "ldsp_m2": 0.45, "edge_m": 4.5, "fasteners": 8, "facade_factor": 1.0, "hinges": 0, "drawers": 0, "lifts": 0, "has_dry": false, "is_vitrine": false, "is_mirror": false}, "mirror_panel": {"bom_code": "MOD-MIRROR", "label": "Встроенное зеркало в мебели", "ref_w": 800, "ref_h": 2200, "ref_d": 20, "ldsp_m2": 0.35, "edge_m": 3.5, "fasteners": 6, "facade_factor": 0.0, "hinges": 0, "drawers": 0, "lifts": 0, "has_dry": false, "is_vitrine": false, "is_mirror": true}, "vanity_unit": {"bom_code": "MOD-VANITY", "label": "Тумба в санузел / под раковину", "ref_w": 800, "ref_h": 600, "ref_d": 500, "ldsp_m2": 1.65, "edge_m": 8.8, "fasteners": 18, "facade_factor": 1.0, "hinges": 0, "drawers": 2, "lifts": 0, "has_dry": false, "is_vitrine": false, "is_mirror": false}, "tv_console": {"bom_code": "MOD-TV", "label": "ТВ-тумба / подвесная консоль", "ref_w": 1600, "ref_h": 450, "ref_d": 420, "ldsp_m2": 2.35, "edge_m": 11.8, "fasteners": 22, "facade_factor": 1.0, "hinges": 2, "drawers": 2, "lifts": 0, "has_dry": false, "is_vitrine": false, "is_mirror": false}, "shelf_unit": {"bom_code": "MOD-SHELF", "label": "Открытый стеллаж / секция с полками", "ref_w": 800, "ref_h": 2200, "ref_d": 350, "ldsp_m2": 3.4, "edge_m": 16.0, "fasteners": 28, "facade_factor": 0.0, "hinges": 0, "drawers": 0, "lifts": 0, "has_dry": false, "is_vitrine": false, "is_mirror": false}}};
+const PRESETS = {"design_pdf": {"source_kind": "design_project_pdf", "confidence": "high", "project_title": "Дизайн-проект ЖК Левада (угловая 3400 x 1800 мм)", "layout": "l_shape", "wall_lengths_mm": [3400, 1800], "lower_height_mm": 800, "upper_height_mm": 720, "has_entresol": true, "corpus_class": "egger", "fastener_type": "italian_cam", "primary_facade": "mdf_paint_2s", "accent_facade": "veneer_mdf", "countertop_type": "quartz_stone", "countertop_length_mm": 3800, "cutouts": {"sink": 1, "hob": 1, "euro_joints": 1}, "led_m": 3.4, "tip_on_count": 4, "milled_handles": false, "modules": [{"code": "П1", "room": "Кухня", "module_type": "tall_fridge", "label": "Пенал под встроенный холодильник", "qty": 1, "width_mm": 600, "height_mm": 2300, "depth_mm": 580, "drawers": 0, "glass_type": "none", "use_accent_facade": false}, {"code": "П2", "room": "Кухня", "module_type": "tall_column", "label": "Колонна под духовку и СВЧ", "qty": 1, "width_mm": 600, "height_mm": 2300, "depth_mm": 580, "drawers": 2, "glass_type": "none", "use_accent_facade": false}, {"code": "Н1", "room": "Кухня", "module_type": "base_drawers_3", "label": "Нижняя база с 3 ящиками", "qty": 2, "width_mm": 800, "height_mm": 800, "depth_mm": 560, "drawers": 3, "glass_type": "none", "use_accent_facade": false}, {"code": "Н2", "room": "Кухня", "module_type": "base_oven", "label": "База под варочную панель", "qty": 1, "width_mm": 600, "height_mm": 800, "depth_mm": 560, "drawers": 1, "glass_type": "none", "use_accent_facade": false}, {"code": "Н3", "room": "Кухня", "module_type": "base_corner", "label": "Угловой модуль", "qty": 1, "width_mm": 1000, "height_mm": 800, "depth_mm": 560, "drawers": 0, "glass_type": "none", "use_accent_facade": false}, {"code": "Н4", "room": "Кухня", "module_type": "base_sink", "label": "База под мойку подстольного монтажа", "qty": 1, "width_mm": 600, "height_mm": 800, "depth_mm": 560, "drawers": 0, "glass_type": "none", "use_accent_facade": false}, {"code": "Н5", "room": "Кухня", "module_type": "base_dishwasher", "label": "Фасад ПММ 600 мм", "qty": 1, "width_mm": 600, "height_mm": 800, "depth_mm": 560, "drawers": 0, "glass_type": "none", "use_accent_facade": false}, {"code": "В1", "room": "Кухня", "module_type": "upper_dry", "label": "Верхний шкаф с сушкой", "qty": 1, "width_mm": 600, "height_mm": 720, "depth_mm": 320, "drawers": 0, "glass_type": "none", "use_accent_facade": true}, {"code": "В2", "room": "Кухня", "module_type": "upper_lift", "label": "Верхний шкаф с подъемником", "qty": 2, "width_mm": 800, "height_mm": 720, "depth_mm": 320, "drawers": 0, "glass_type": "none", "use_accent_facade": true}, {"code": "А1", "room": "Кухня", "module_type": "vitrine_alu", "label": "Антресоль-витрина в алюминиевом профиле", "qty": 2, "width_mm": 800, "height_mm": 420, "depth_mm": 560, "drawers": 0, "glass_type": "tinted", "use_accent_facade": false}, {"code": "А2", "room": "Кухня", "module_type": "entresol", "label": "Глухая антресоль до потолка", "qty": 2, "width_mm": 600, "height_mm": 420, "depth_mm": 560, "drawers": 0, "glass_type": "none", "use_accent_facade": false}], "appliances": ["Встроенный холодильник", "Духовой шкаф + СВЧ", "Варочная индукция", "ПММ 600", "Мойка подстольного монтажа"], "notes": "Развертка 2 листа + таблица материалов дизайнера.", "questions_to_clarify": ["Подтвердить тип стекла в антресолях-витринах: тонированное графит или рифленое.", "Нужна ли врезная LED-подсветка внутри алюминиевых витрин и рабочей зоны.", "Уточнить высоту потолка после чистовой отделки для зазора антресолей."]}, "hand_sketch": {"source_kind": "hand_sketch", "confidence": "medium", "project_title": "Эскиз от руки: прямая кухня 3000 мм", "layout": "straight", "wall_lengths_mm": [3000], "lower_height_mm": 800, "upper_height_mm": 720, "has_entresol": true, "corpus_class": "egger", "fastener_type": "confirmat", "primary_facade": "hpl_mdf", "accent_facade": "none", "countertop_type": "postforming_hpl", "countertop_length_mm": 2400, "cutouts": {"sink": 1, "hob": 1, "euro_joints": 0}, "led_m": 0.0, "tip_on_count": 0, "milled_handles": false, "modules": [{"code": "М1", "room": "Кухня", "module_type": "base_sink", "label": "Мойка 600 мм", "qty": 1, "width_mm": 600, "height_mm": 800, "depth_mm": 560, "drawers": 0, "glass_type": "none", "use_accent_facade": false}, {"code": "М2", "room": "Кухня", "module_type": "base_dishwasher", "label": "ПММ 600 мм", "qty": 1, "width_mm": 600, "height_mm": 800, "depth_mm": 560, "drawers": 0, "glass_type": "none", "use_accent_facade": false}, {"code": "М3", "room": "Кухня", "module_type": "base_oven", "label": "Духовка + варочная 600 мм", "qty": 1, "width_mm": 600, "height_mm": 800, "depth_mm": 560, "drawers": 1, "glass_type": "none", "use_accent_facade": false}, {"code": "М4", "room": "Кухня", "module_type": "base_drawers_3", "label": "3 выдвижных ящика 600 мм", "qty": 1, "width_mm": 600, "height_mm": 800, "depth_mm": 560, "drawers": 3, "glass_type": "none", "use_accent_facade": false}, {"code": "М5", "room": "Кухня", "module_type": "tall_fridge", "label": "Пенал холодильник 600 мм", "qty": 1, "width_mm": 600, "height_mm": 2200, "depth_mm": 580, "drawers": 0, "glass_type": "none", "use_accent_facade": false}, {"code": "В1", "room": "Кухня", "module_type": "upper_dry", "label": "Верх сушка 600 x 720 мм", "qty": 1, "width_mm": 600, "height_mm": 720, "depth_mm": 320, "drawers": 0, "glass_type": "none", "use_accent_facade": false}, {"code": "В2", "room": "Кухня", "module_type": "upper_door", "label": "Верх распашной 600 x 720 мм", "qty": 3, "width_mm": 600, "height_mm": 720, "depth_mm": 320, "drawers": 0, "glass_type": "none", "use_accent_facade": false}, {"code": "А1", "room": "Кухня", "module_type": "entresol", "label": "Антресоль 600 x 360 мм", "qty": 4, "width_mm": 600, "height_mm": 360, "depth_mm": 560, "drawers": 0, "glass_type": "none", "use_accent_facade": false}], "appliances": ["Мойка", "ПММ 600", "Духовка + варочная", "Встроенный холодильник"], "notes": "Размеры сняты с рукописного эскиза на листке.", "questions_to_clarify": ["Уточнить глубину верхних антресолей: 320 мм или 560 мм вровень с пеналом.", "На эскизе не указана вытяжка: встроенная в верхний шкаф или наклонная?", "Подтвердить основу пластика HPL (в расчете заложен МДФ, а не ЛДСП)."]}};
+
+const state = {
+  screen: 1,
+  mode: "modular", // modular | project
+  delivery: "turnkey", // turnkey | cut_and_drill
+  layout: "straight",
+  w1: 3000,
+  w2: 1800,
+  drawers: 6,
+  upperH: 720,
+  entresol: true,
+  vitrine: false,
+  glass: "tinted",
+  fridge: true,
+  pmm: true,
+  corpus: "egger",
+  fastener: "confirmat",
+  facade: "mdf_paint_2s",
+  countertop: "postforming_hpl",
+  activeProjectSpec: null,
+  lastEstimate: null,
+  lastManagerCard: ""
+};
+
+
+const STRAIGHTENER_FACADE_KEYS = new Set([
+  "mdf_paint_1s",
+  "mdf_paint_2s",
+  "mdf_paint_milled",
+  "mdf_panel_frame",
+  "veneer_mdf",
+  "solid_wood_frame",
+  "hpl_mdf",
+  "pvc_film"
+]);
+
+const GOLA_L_TYPES = new Set([
+  "base_door",
+  "base_drawers_2",
+  "base_drawers_3",
+  "base_sink",
+  "base_corner",
+  "base_corner_trap",
+  "base_dishwasher"
+]);
+const GOLA_C_DRAWER_TYPES = new Set(["base_drawers_2", "base_drawers_3"]);
+const GOLA_C_TALL_TYPES = new Set(["tall_column", "tall_fridge", "tall_storage"]);
+
+function fmtNum(v) {
+  return Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+}
+function fmtMoney(v) {
+  const num = Number(v || 0);
+  const parts = num.toFixed(2).split(".");
+  parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+  return parts[1] === "00" ? parts[0] : parts[0] + "." + parts[1];
+}
+function isSet(v) { return v !== undefined && v !== null; }
+function hasOwn(obj, key) { return obj != null && Object.prototype.hasOwnProperty.call(obj, key); }
+function pyInt(v) { return Math.trunc(Number(v)); }
+function roundInt(v) { return Math.floor(v + 0.5); }
+function round10(v) { return Math.floor(v / 10 + 0.5) * 10; }
+function r3(v) { return Math.floor(v * 1000 + 0.5) / 1000; }
+function r2(v) { return Math.floor(v * 100 + 0.5) / 100; }
+function r1(v) { return Math.floor(v * 10 + 0.5) / 10; }
+function float64ToMantExp(ax) {
+  const buf = new ArrayBuffer(8);
+  const dv = new DataView(buf);
+  dv.setFloat64(0, ax, false);
+  const bits = dv.getBigUint64(0, false);
+  const expBits = Number((bits >> 52n) & 0x7ffn);
+  const fracBits = bits & 0xfffffffffffffn;
+  if (expBits === 0) return { m: fracBits, e: -1074 };
+  return { m: (1n << 52n) | fracBits, e: expBits - 1075 };
+}
+
+function pyRound2(val) {
+  const x = Number(val);
+  if (!Number.isFinite(x) || x === 0) return 0;
+  const { m, e } = float64ToMantExp(Math.abs(x));
+  let res;
+  if (e >= 0) {
+    res = (m * 100n) << BigInt(e);
+  } else {
+    const num = m * 100n;
+    const shift = BigInt(-e);
+    const den = 1n << shift;
+    const q = num >> shift;
+    const rem = num & (den - 1n);
+    const half = den >> 1n;
+    if (rem > half) res = q + 1n;
+    else if (rem < half) res = q;
+    else res = (q & 1n) === 0n ? q : q + 1n;
+  }
+  if (res === 0n) return 0;
+  return bigIntToDecNum(x < 0 ? -res : res, 2);
+}
+
+function pyFormatG(val) {
+  const x = Number(val);
+  if (!Number.isFinite(x)) return String(x);
+  if (x === 0) return "0";
+  const neg = x < 0;
+  const ax = Math.abs(x);
+  if (Number.isInteger(ax) && ax < 1e6) return (neg ? "-" : "") + String(ax);
+  const { m, e } = float64ToMantExp(ax);
+  let k = Math.floor(Math.log10(ax));
+  const scaledRatio = (kVal) => {
+    const p10 = 5 - kVal;
+    const num = m * (p10 >= 0 ? (10n ** BigInt(p10)) : 1n) * (e >= 0 ? (1n << BigInt(e)) : 1n);
+    const den = (p10 < 0 ? (10n ** BigInt(-p10)) : 1n) * (e < 0 ? (1n << BigInt(-e)) : 1n);
+    return { num, den };
+  };
+  let { num, den } = scaledRatio(k);
+  while (num < 100000n * den) {
+    k -= 1;
+    ({ num, den } = scaledRatio(k));
+  }
+  while (num >= 1000000n * den) {
+    k += 1;
+    ({ num, den } = scaledRatio(k));
+  }
+  let q = num / den;
+  const rem = num % den;
+  const cmp = rem * 2n;
+  if (cmp > den || (cmp === den && (q & 1n) === 1n)) q += 1n;
+  if (q === 1000000n) {
+    q = 100000n;
+    k += 1;
+  }
+  const d = q.toString();
+  const sign = neg ? "-" : "";
+  if (k >= -4 && k < 6) {
+    if (k >= 0) {
+      const intLen = k + 1;
+      const intPart = d.slice(0, intLen);
+      const fracPart = d.slice(intLen).replace(/0+$/, "");
+      return fracPart ? `${sign}${intPart}.${fracPart}` : `${sign}${intPart}`;
+    }
+    const fracPart = ("0".repeat(-k - 1) + d).replace(/0+$/, "");
+    return `${sign}0.${fracPart}`;
+  }
+  const mStr = (d[0] + "." + d.slice(1)).replace(/\.?0+$/, "");
+  const eSign = k >= 0 ? "+" : "-";
+  const eDigits = String(Math.abs(k)).padStart(2, "0");
+  return `${sign}${mStr}e${eSign}${eDigits}`;
+}
+
+function parseRunnerLengths(raw) {
+  let vals = [];
+  if (Array.isArray(raw)) {
+    for (const x of raw) {
+      const v = pyInt(x);
+      if (v > 0) vals.push(v);
+    }
+  } else {
+    const sRaw = String(raw || "300,350,400,450,500,550");
+    for (const part of sRaw.split(",")) {
+      const s = part.trim();
+      if (s) {
+        const f = Number(s);
+        if (!Number.isNaN(f)) {
+          const v = pyInt(f);
+          if (v > 0) vals.push(v);
+        }
+      }
+    }
+  }
+  vals.sort((a, b) => a - b);
+  return vals.length > 0 ? vals : [300, 350, 400, 450, 500, 550];
+}
+
+function pickRunnerLength(depthMm, lengths, clearanceMm, modCode) {
+  const maxAllowed = depthMm - clearanceMm;
+  const fitting = lengths.filter(ln => ln <= maxAllowed);
+  if (fitting.length === 0) {
+    throw new Error(
+      `Модуль ${modCode}: ни одна направляющая из каталога ${JSON.stringify(lengths)} мм не помещается ` +
+      `в доступную глубину ${maxAllowed} мм (глубина ${depthMm} мм, запас ${clearanceMm} мм)`
+    );
+  }
+  return fitting[fitting.length - 1];
+}
+
+function parseDecimal(val) {
+  const s = String(val).trim().toLowerCase();
+  let sign = 1n;
+  let body = s;
+  if (body.startsWith("-")) { sign = -1n; body = body.slice(1); }
+  else if (body.startsWith("+")) { body = body.slice(1); }
+  let exp = 0;
+  const eIdx = body.indexOf("e");
+  if (eIdx !== -1) {
+    exp = parseInt(body.slice(eIdx + 1), 10);
+    body = body.slice(0, eIdx);
+  }
+  const dotIdx = body.indexOf(".");
+  if (dotIdx !== -1) {
+    const fracLen = body.length - dotIdx - 1;
+    exp -= fracLen;
+    body = body.slice(0, dotIdx) + body.slice(dotIdx + 1);
+  }
+  body = body.replace(/^0+/, "") || "0";
+  return { intVal: sign * BigInt(body), exp };
+}
+
+function bigIntToDecNum(bi, places) {
+  if (places <= 0) return Number(bi);
+  const neg = bi < 0n;
+  const s = (neg ? -bi : bi).toString().padStart(places + 1, "0");
+  const intPart = s.slice(0, s.length - places);
+  const fracPart = s.slice(s.length - places);
+  return Number((neg ? "-" : "") + intPart + "." + fracPart);
+}
+
+function decRoundPrec(intVal, exp, prec = 28) {
+  if (intVal === 0n) return { intVal: 0n, exp: 0 };
+  const neg = intVal < 0n;
+  let absVal = neg ? -intVal : intVal;
+  let s = absVal.toString();
+  let curExp = exp;
+  if (s.length > prec) {
+    const drop = s.length - prec;
+    const div = 10n ** BigInt(drop);
+    let q = absVal / div;
+    const rem = absVal % div;
+    const half = div / 2n;
+    if (rem > half || (rem === half && (q & 1n) === 1n)) q += 1n;
+    curExp += drop;
+    if (q.toString().length > prec) {
+      q /= 10n;
+      curExp += 1;
+    }
+    absVal = q;
+  }
+  return { intVal: neg ? -absVal : absVal, exp: curExp };
+}
+
+function decAdd(a, b, prec = 28) {
+  const minExp = Math.min(a.exp, b.exp);
+  const aScaled = a.intVal * (10n ** BigInt(a.exp - minExp));
+  const bScaled = b.intVal * (10n ** BigInt(b.exp - minExp));
+  return decRoundPrec(aScaled + bScaled, minExp, prec);
+}
+
+function decSub(a, b, prec = 28) {
+  return decAdd(a, { intVal: -b.intVal, exp: b.exp }, prec);
+}
+
+function decMulInt(a, k, prec = 28) {
+  return decRoundPrec(a.intVal * BigInt(k), a.exp, prec);
+}
+
+function distributeCuts(zoneMm, count, gapStart, gapEnd, gapBetween, modCode, axisLabel) {
+  if (count <= 0) return [];
+  const dZone = parseDecimal(zoneMm);
+  const dStart = parseDecimal(gapStart);
+  const dEnd = parseDecimal(gapEnd);
+  const dBetween = parseDecimal(gapBetween);
+  const totalGaps = decAdd(decAdd(dStart, dEnd), decMulInt(dBetween, count - 1));
+  const avail = decSub(dZone, totalGaps);
+
+  const availScaleExp = Math.max(0, -avail.exp);
+  const availScaled = avail.intVal * (10n ** BigInt(avail.exp + availScaleExp));
+  const scaleBI = 10n ** BigInt(availScaleExp);
+  const countBI = BigInt(count);
+
+  if (availScaled < BigInt(count * 40) * scaleBI) {
+    const tgExp = Math.max(0, -totalGaps.exp);
+    const tgScaled = totalGaps.intVal * (10n ** BigInt(totalGaps.exp + tgExp));
+    throw new Error(
+      `Модуль ${modCode}: зона ${axisLabel}=${zoneMm} мм недостаточна для ${count} деталей ` +
+      `с суммарным зазором ${bigIntToDecNum(tgScaled, tgExp)} мм`
+    );
+  }
+  if (availScaled % scaleBI === 0n) {
+    const availInt = availScaled / scaleBI;
+    const base = availInt / countBI;
+    const rem = availInt % countBI;
+    const out = [];
+    for (let i = 0; i < count; i++) out.push(Number(base + (BigInt(i) < rem ? 1n : 0n)));
+    return out;
+  }
+  let normBI = availScaled;
+  let normExp = availScaleExp;
+  while (normExp > 0 && normBI % 10n === 0n) {
+    normBI /= 10n;
+    normExp -= 1;
+  }
+  const places = Math.max(2, normExp);
+  const availP = places >= normExp
+    ? normBI * (10n ** BigInt(places - normExp))
+    : normBI / (10n ** BigInt(normExp - places));
+  const base = availP / countBI;
+  const rem = availP % countBI;
+  const out = [];
+  for (let i = 0; i < count; i++) {
+    out.push(bigIntToDecNum(base + (BigInt(i) < rem ? 1n : 0n), places));
+  }
+  return out;
+}
+
+function distributeBays(totalInnerMm, bays) {
+  const base = Math.floor(totalInnerMm / bays);
+  const rem = totalInnerMm % bays;
+  const out = [];
+  for (let i = 0; i < bays; i++) {
+    out.push(Math.max(50, base + (i < rem ? 1 : 0)));
+  }
+  return out;
+}
+
+function groupCounts(values) {
+  const m = new Map();
+  for (const v of values) {
+    m.set(v, (m.get(v) || 0) + 1);
+  }
+  return Array.from(m.entries());
+}
+
+function resolveCorpusLayer(mod, tpl, rules, meta, mtype, w, h) {
+  const clOv = (mod.corpus_layer && typeof mod.corpus_layer === "object") ? mod.corpus_layer : {};
+  const tRaw = isSet(clOv.corpus_thickness_mm)
+    ? clOv.corpus_thickness_mm
+    : (isSet(mod.corpus_thickness_mm)
+      ? mod.corpus_thickness_mm
+      : (rules.board_thickness_mm || meta.board_thickness_mm || 18));
+  const t = Math.max(10, pyInt(tRaw));
+
+  if (mtype === "base_dishwasher") {
+    const innerW = Math.max(50, w - 2 * t);
+    return {
+      corpus_thickness_mm: t,
+      has_sides: false,
+      has_bottom: false,
+      top_kind: "none",
+      back_kind: "none",
+      has_plinth_legs: false,
+      has_wall_hangers: false,
+      partitions_per_unit: 0,
+      bays: 1,
+      inner_w: innerW,
+      bay_widths: [innerW],
+      h_body: h,
+      legs_per_unit: 0
+    };
+  }
+
+  const hasSides = isSet(clOv.has_sides) ? Boolean(clOv.has_sides) : Boolean(tpl.has_sides);
+  const hasBottom = isSet(clOv.has_bottom) ? Boolean(clOv.has_bottom) : Boolean(tpl.has_bottom);
+  const topKind = String(clOv.top_kind || tpl.top_kind);
+  const backKind = String(clOv.back_kind || tpl.back_kind);
+  const hasPlinthLegs = isSet(clOv.has_plinth_legs) ? Boolean(clOv.has_plinth_legs) : Boolean(tpl.has_plinth_legs);
+  const hasWallHangers = isSet(clOv.has_wall_hangers)
+    ? Boolean(clOv.has_wall_hangers)
+    : (isSet(mod.has_wall_hangers) ? Boolean(mod.has_wall_hangers) : Boolean(tpl.has_wall_hangers));
+
+  const partW1Min = pyInt(isSet(rules.partition_width_min_mm) ? rules.partition_width_min_mm : 1201);
+  const partW2Min = pyInt(isSet(rules.partition_2_width_min_mm) ? rules.partition_2_width_min_mm : 1801);
+  const legs6MinW = pyInt(isSet(rules.legs_6_min_w_mm) ? rules.legs_6_min_w_mm : 901);
+
+  let partitionsPerUnit = 0;
+  if (hasSides && mtype !== "base_corner" && mtype !== "base_corner_trap" && mtype !== "upper_corner") {
+    if (w >= partW2Min) partitionsPerUnit = 2;
+    else if (w >= partW1Min) partitionsPerUnit = 1;
+  }
+
+  const bays = partitionsPerUnit + 1;
+  const innerW = Math.max(50, w - 2 * t);
+  const netBaysW = Math.max(50 * bays, w - (bays + 1) * t);
+  const bayWidths = distributeBays(netBaysW, bays);
+  const legsPerUnit = (hasPlinthLegs && hasSides) ? (w >= legs6MinW ? 6 : 4) : 0;
+
+  return {
+    corpus_thickness_mm: t,
+    has_sides: hasSides,
+    has_bottom: hasBottom,
+    top_kind: topKind,
+    back_kind: backKind,
+    has_plinth_legs: hasPlinthLegs,
+    has_wall_hangers: hasWallHangers,
+    partitions_per_unit: partitionsPerUnit,
+    bays: bays,
+    inner_w: innerW,
+    bay_widths: bayWidths,
+    h_body: h,
+    legs_per_unit: legsPerUnit
+  };
+}
+
+function resolveFillingLayer(mod, tpl, rules, corpusLayer, modCode, w, d, runnerLengths) {
+  const flOv = (mod.filling_layer && typeof mod.filling_layer === "object") ? mod.filling_layer : {};
+  const t = pyInt(corpusLayer.corpus_thickness_mm);
+  const hBody = pyInt(corpusLayer.h_body);
+  const hasSides = Boolean(corpusLayer.has_sides);
+  const partitionsPerUnit = pyInt(corpusLayer.partitions_per_unit);
+  const bays = pyInt(corpusLayer.bays);
+  const bayWidths = corpusLayer.bay_widths.slice();
+
+  const runnerClearance = Math.max(0, pyInt(isSet(rules.runner_depth_clearance_mm) ? rules.runner_depth_clearance_mm : 30));
+  const runnerBaseLen = pyInt(isSet(rules.runner_base_length_mm) ? rules.runner_base_length_mm : 450);
+  const runnerStepPct = Number(isSet(rules.runner_step_50mm_pct) ? rules.runner_step_50mm_pct : 5.0);
+  const wideDrawerMinW = pyInt(isSet(rules.wide_drawer_min_w_mm) ? rules.wide_drawer_min_w_mm : 800);
+  const loadStdKg = pyInt(isSet(rules.drawer_load_std_kg) ? rules.drawer_load_std_kg : 40);
+  const loadHeavyKg = pyInt(isSet(rules.drawer_load_heavy_kg) ? rules.drawer_load_heavy_kg : 70);
+  const drawerSideH = Math.max(60, pyInt(isSet(rules.drawer_box_side_h_mm) ? rules.drawer_box_side_h_mm : 140));
+  const shelfStepH = Math.max(100, pyInt(isSet(rules.shelf_step_h_mm) ? rules.shelf_step_h_mm : 380));
+  const shelfMinModH = Math.max(0, pyInt(isSet(rules.shelf_min_module_h_mm) ? rules.shelf_min_module_h_mm : 500));
+  const shelfSupPer = Math.max(1, pyInt(isSet(rules.shelf_supports_per_shelf) ? rules.shelf_supports_per_shelf : 4));
+  const rodMinH = Math.max(0, pyInt(isSet(rules.rod_zone_min_h_mm) ? rules.rod_zone_min_h_mm : 1400));
+  const rodReserveH = Math.max(0, pyInt(isSet(rules.rod_zone_reserve_h_mm) ? rules.rod_zone_reserve_h_mm : 1000));
+
+  if (String(mod.module_type || "") === "base_dishwasher") {
+    return {
+      drawers_per_unit: 0,
+      drawers_by_bay: new Array(bays).fill(0),
+      drawers_by_load_class: new Map(),
+      drawer_load_class_kg: 0,
+      runner_length_mm: 0,
+      runner_mult: 1.0,
+      wide_reinf_per_unit: 0,
+      has_rod: false,
+      rod_length_mm: 0,
+      rod_flanges_per_unit: 0,
+      shelves_per_unit: 0,
+      shelves_by_bay: new Array(bays).fill(0),
+      shelf_supports_per_unit: 0,
+      shelf_clear_gaps_mm: new Array(bays).fill(0.0),
+      shelf_clear_gap_mm: 0.0,
+      has_dry: false
+    };
+  }
+
+  const drawersRaw = isSet(flOv.drawers) ? flOv.drawers : mod.drawers;
+  const drawersPerUnit = Math.max(0, isSet(drawersRaw) ? pyInt(drawersRaw) : pyInt(tpl.default_drawers));
+  let drawersByBay = new Array(bays).fill(0);
+  const drawersByLoadClass = new Map();
+  let wideReinfPerUnit = 0;
+  let runnerLengthMm = 0;
+  let runnerMult = 1.0;
+  let drawerLoadClassKg = 0;
+
+  if (drawersPerUnit > 0) {
+    runnerLengthMm = pickRunnerLength(d, runnerLengths, runnerClearance, modCode);
+    runnerMult = Math.max(
+      0.5,
+      1.0 + ((runnerLengthMm - runnerBaseLen) / 50.0) * (runnerStepPct / 100.0)
+    );
+    const qD = Math.floor(drawersPerUnit / bays);
+    const rD = drawersPerUnit % bays;
+    drawersByBay = [];
+    for (let i = 0; i < bays; i++) drawersByBay.push(qD + (i < rD ? 1 : 0));
+    for (let i = 0; i < bays; i++) {
+      const dc = drawersByBay[i];
+      if (dc <= 0) continue;
+      const bw = bayWidths[i];
+      if (bw - 26 <= 0) {
+        throw new Error(`Модуль ${modCode}: секция #${i + 1} шириной ${bw} мм слишком узка для выдвижного ящика`);
+      }
+      const baySpanW = bays === 1 ? w : (bw + 2 * t);
+      let bayLoad;
+      if (baySpanW >= wideDrawerMinW) {
+        wideReinfPerUnit += dc;
+        bayLoad = loadHeavyKg;
+      } else {
+        bayLoad = loadStdKg;
+      }
+      drawersByLoadClass.set(bayLoad, (drawersByLoadClass.get(bayLoad) || 0) + dc);
+    }
+    drawerLoadClassKg = drawersByLoadClass.size > 0 ? Math.max(...Array.from(drawersByLoadClass.keys())) : loadStdKg;
+  }
+
+  const rodRaw = isSet(flOv.has_rod) ? flOv.has_rod : mod.has_rod;
+  const hasRod = isSet(rodRaw) ? Boolean(rodRaw) : Boolean(tpl.has_rod);
+  let rodLengthMm = 0;
+  let rodFlangesPerUnit = 0;
+  if (hasRod && hasSides) {
+    rodLengthMm = Math.max(0, w - (partitionsPerUnit + 2) * t);
+    rodFlangesPerUnit = 2 * bays;
+  }
+
+  const rodDeduct = (hasRod && hBody >= rodMinH) ? rodReserveH : 0;
+  const usableHByBay = [];
+  for (let i = 0; i < bays; i++) {
+    usableHByBay.push(Math.max(0, hBody - 2 * t - drawersByBay[i] * (drawerSideH + 60) - rodDeduct));
+  }
+
+  const shelvesRaw = isSet(flOv.shelves) ? flOv.shelves : mod.shelves;
+  let shelvesByBay;
+  let shelvesPerUnit;
+  if (isSet(shelvesRaw)) {
+    shelvesPerUnit = Math.max(0, pyInt(shelvesRaw));
+    const qS = Math.floor(shelvesPerUnit / bays);
+    const rS = shelvesPerUnit % bays;
+    shelvesByBay = [];
+    for (let i = 0; i < bays; i++) shelvesByBay.push(qS + (i < rS ? 1 : 0));
+  } else {
+    const smode = String(tpl.default_shelves_mode || "none");
+    if (smode === "none") {
+      shelvesByBay = new Array(bays).fill(0);
+    } else if (smode === "fixed") {
+      const fixedCnt = Math.max(0, pyInt(tpl.default_shelves || 0));
+      const qS = Math.floor(fixedCnt / bays);
+      const rS = fixedCnt % bays;
+      shelvesByBay = [];
+      for (let i = 0; i < bays; i++) shelvesByBay.push(qS + (i < rS ? 1 : 0));
+    } else {
+      shelvesByBay = [];
+      for (let i = 0; i < bays; i++) {
+        const uh = usableHByBay[i];
+        if (uh >= shelfStepH) {
+          shelvesByBay.push(Math.max(1, Math.floor(uh / shelfStepH)));
+        } else if (shelfMinModH > 0 && hBody >= shelfMinModH && uh > t) {
+          shelvesByBay.push(1);
+        } else {
+          shelvesByBay.push(0);
+        }
+      }
+    }
+    shelvesPerUnit = shelvesByBay.reduce((a, b) => a + b, 0);
+  }
+
+  const shelfClearGapsMm = [];
+  const gapsWithShelves = [];
+  for (let i = 0; i < bays; i++) {
+    const nSh = shelvesByBay[i];
+    if (nSh > 0) {
+      const availH = usableHByBay[i];
+      const g = r1(Math.max(0.0, (availH - nSh * t) / (nSh + 1)));
+      shelfClearGapsMm.push(g);
+      gapsWithShelves.push(g);
+    } else {
+      shelfClearGapsMm.push(0.0);
+    }
+  }
+  const shelfClearGapMm = gapsWithShelves.length > 0 ? Math.min(...gapsWithShelves) : 0.0;
+  const hasDry = isSet(flOv.has_dry) ? Boolean(flOv.has_dry) : Boolean(tpl.has_dry);
+
+  return {
+    drawers_per_unit: drawersPerUnit,
+    drawers_by_bay: drawersByBay,
+    drawers_by_load_class: drawersByLoadClass,
+    drawer_load_class_kg: drawerLoadClassKg,
+    runner_length_mm: runnerLengthMm,
+    runner_mult: runnerMult,
+    wide_reinf_per_unit: wideReinfPerUnit,
+    has_rod: hasRod,
+    rod_length_mm: rodLengthMm,
+    rod_flanges_per_unit: rodFlangesPerUnit,
+    shelves_per_unit: shelvesPerUnit,
+    shelves_by_bay: shelvesByBay,
+    shelf_supports_per_unit: shelvesPerUnit * shelfSupPer,
+    shelf_clear_gaps_mm: shelfClearGapsMm,
+    shelf_clear_gap_mm: shelfClearGapMm,
+    has_dry: hasDry
+  };
+}
+
+function resolveFacadeLayer(
+  mod, tpl, rules, modCode, mtype, w, h, facadeKey, facadeInfo, glassInfo,
+  isVitrine, isMirror, drawersPerUnit, liftsPerUnit, hasHandle
+) {
+  const faOv = (mod.facade_layer && typeof mod.facade_layer === "object") ? mod.facade_layer : {};
+  const ftRaw = isSet(faOv.facade_thickness_mm)
+    ? faOv.facade_thickness_mm
+    : (isSet(mod.facade_thickness_mm)
+      ? mod.facade_thickness_mm
+      : (isSet(facadeInfo.thickness_mm) ? facadeInfo.thickness_mm : (isSet(rules.facade_thickness_mm) ? rules.facade_thickness_mm : 18)));
+  const facadeThicknessMm = Math.max(10, pyInt(ftRaw));
+
+  const gapSide = Number(isSet(rules.facade_gap_side_mm) ? rules.facade_gap_side_mm : 1.5);
+  const gapLeft = Number(isSet(faOv.gap_left) ? faOv.gap_left : gapSide);
+  const gapRight = Number(isSet(faOv.gap_right) ? faOv.gap_right : gapSide);
+  const gapTop = Number(isSet(faOv.gap_top) ? faOv.gap_top : gapSide);
+  const gapBottom = Number(isSet(faOv.gap_bottom) ? faOv.gap_bottom : gapSide);
+  const gapBetween = Number(
+    isSet(faOv.gap_between)
+      ? faOv.gap_between
+      : (isSet(rules.facade_gap_between_mm) ? rules.facade_gap_between_mm : (isSet(rules.facade_gap_mm) ? rules.facade_gap_mm : 3.0))
+  );
+  const facadeDamperMm = Number(
+    isSet(faOv.facade_damper_mm)
+      ? faOv.facade_damper_mm
+      : (isSet(mod.facade_damper_mm) ? mod.facade_damper_mm : (isSet(rules.facade_damper_mm) ? rules.facade_damper_mm : 3.0))
+  );
+
+  const doorW1Max = pyInt(isSet(rules.door_width_1_max_mm) ? rules.door_width_1_max_mm : 600);
+  const doorW2Max = pyInt(isSet(rules.door_width_2_max_mm) ? rules.door_width_2_max_mm : 1200);
+  const hingesH2Max = pyInt(isSet(rules.hinges_h_2_max_mm) ? rules.hinges_h_2_max_mm : 1040);
+  const hingesH3Max = pyInt(isSet(rules.hinges_h_3_max_mm) ? rules.hinges_h_3_max_mm : 1400);
+  const hingesH4Max = pyInt(isSet(rules.hinges_h_4_max_mm) ? rules.hinges_h_4_max_mm : 1610);
+  const hingesH5Max = pyInt(isSet(rules.hinges_h_5_max_mm) ? rules.hinges_h_5_max_mm : 2050);
+  const hingesW2Max = Number(isSet(rules.hinges_w_2_max_kg) ? rules.hinges_w_2_max_kg : 6.0);
+  const hingesW3Max = Number(isSet(rules.hinges_w_3_max_kg) ? rules.hinges_w_3_max_kg : 12.0);
+  const hingesW4Max = Number(isSet(rules.hinges_w_4_max_kg) ? rules.hinges_w_4_max_kg : 18.0);
+  const hingesW5Max = Number(isSet(rules.hinges_w_5_max_kg) ? rules.hinges_w_5_max_kg : 22.0);
+  const hingesWStep = Math.max(1.0, Number(isSet(rules.hinges_w_step_kg) ? rules.hinges_w_step_kg : 4.5));
+  const hingeWideW = pyInt(isSet(rules.hinge_wide_door_w_mm) ? rules.hinge_wide_door_w_mm : 600);
+  const strMinH = pyInt(isSet(rules.straightener_min_h_mm) ? rules.straightener_min_h_mm : 1800);
+  const strDoubleH = pyInt(isSet(rules.straightener_double_h_mm) ? rules.straightener_double_h_mm : 2400);
+  const handleW = hasHandle ? Number(isSet(rules.handle_weight_kg) ? rules.handle_weight_kg : 0.2) : 0.0;
+
+  const facadeDensity = Number(isSet(facadeInfo.density_kg_m3) ? facadeInfo.density_kg_m3 : 760);
+  const glassDensity = Number(isSet(glassInfo.density_kg_m3) ? glassInfo.density_kg_m3 : 2500);
+  const glassT = Math.max(1.0, Number(isSet(glassInfo.thickness_mm) ? glassInfo.thickness_mm : 4.0));
+  const aluKgPm = Number(isSet(glassInfo.alu_profile_kg_pm) ? glassInfo.alu_profile_kg_pm : 0.45);
+
+  const baseFrontKind = mtype === "base_dishwasher" ? "dishwasher" : String(tpl.front_kind);
+  let frontKind;
+  if (mtype === "base_dishwasher") frontKind = "dishwasher";
+  else if (isMirror) frontKind = "mirror";
+  else if (baseFrontKind === "lift") frontKind = "lift";
+  else if (isVitrine) frontKind = "vitrine";
+  else frontKind = baseFrontKind;
+
+  const liftKindRaw = String(faOv.lift_kind || mod.lift_kind || tpl.lift_kind || "").trim().toLowerCase();
+  const facadeFactor = Number(tpl.facade_factor);
+  const hFront = roundInt(h * ((isVitrine && baseFrontKind !== "lift") ? 1.0 : facadeFactor));
+
+  const doorsOv = isSet(faOv.hinge_door_count) ? faOv.hinge_door_count : mod.hinge_door_count;
+  let doorsPerUnit = 0;
+  if (frontKind === "hinged" || frontKind === "vitrine") {
+    if (isSet(doorsOv)) doorsPerUnit = Math.max(0, pyInt(doorsOv));
+    else if (mtype === "base_corner") doorsPerUnit = w <= doorW2Max ? 1 : 2;
+    else if (w <= doorW1Max) doorsPerUnit = 1;
+    else if (w <= doorW2Max) doorsPerUnit = 2;
+    else doorsPerUnit = 3;
+  }
+
+  const dthOv = isSet(faOv.double_top_hinge) ? faOv.double_top_hinge : mod.double_top_hinge;
+  const plateOv = faOv.hinge_plate_type || mod.hinge_plate_type || rules.hinge_plate_type || "cruciform";
+  const hingePlateType = String(plateOv).trim() || "cruciform";
+
+  let doorWeightKg = 0.0;
+  let aventosType = "";
+  let aventosLf = 0.0;
+  let aventosModel = "";
+  let aventosCoeff = 1.0;
+  let liftFw = 0;
+  let liftLeafHeights = [];
+  let doorWidths = [];
+  let hDoor = 0;
+  let doubleTopHinge = false;
+  let hingesPerUnit = 0;
+
+  if (doorsPerUnit > 0) {
+    doorWidths = distributeCuts(w, doorsPerUnit, gapLeft, gapRight, gapBetween, modCode, "ширина створок");
+    hDoor = distributeCuts(hFront, 1, gapTop, gapBottom, 0.0, modCode, "высота створки")[0];
+
+    let byHeight;
+    if (hDoor <= hingesH2Max) byHeight = 2;
+    else if (hDoor <= hingesH3Max) byHeight = 3;
+    else if (hDoor <= hingesH4Max) byHeight = 4;
+    else if (hDoor <= hingesH5Max) byHeight = 5;
+    else byHeight = 6;
+
+    let anyDoubleTop = false;
+    const doorWeights = [];
+    for (const dw of doorWidths) {
+      let wKg;
+      if (isVitrine) {
+        const glW = Math.max(40, dw - 40);
+        const glH = Math.max(40, hDoor - 40);
+        const glArea = (glW / 1000.0) * (glH / 1000.0);
+        const aluPerim = 2.0 * (dw + hDoor) / 1000.0;
+        wKg = r2(glArea * (glassT / 1000.0) * glassDensity + aluPerim * aluKgPm + handleW);
+      } else {
+        const dArea = (dw / 1000.0) * (hDoor / 1000.0);
+        wKg = r2(dArea * (facadeThicknessMm / 1000.0) * facadeDensity + handleW);
+      }
+      doorWeights.push(wKg);
+
+      let byWeight;
+      if (wKg <= hingesW2Max) byWeight = 2;
+      else if (wKg <= hingesW3Max) byWeight = 3;
+      else if (wKg <= hingesW4Max) byWeight = 4;
+      else if (wKg <= hingesW5Max) byWeight = 5;
+      else byWeight = Math.max(6, Math.ceil(wKg / hingesWStep));
+
+      const baseHingesPerDoor = Math.max(byHeight, byWeight);
+      const dDth = isSet(dthOv) ? Boolean(dthOv) : (dw > hingeWideW);
+      if (dDth) anyDoubleTop = true;
+      hingesPerUnit += baseHingesPerDoor + (dDth ? 1 : 0);
+    }
+    doorWeightKg = doorWeights.length > 0 ? Math.max(...doorWeights) : 0.0;
+    doubleTopHinge = anyDoubleTop;
+  } else if (frontKind === "lift" && facadeFactor > 0) {
+    aventosType = liftKindRaw === "hf" ? "HF" : "HK";
+    liftFw = distributeCuts(w, 1, gapLeft, gapRight, 0.0, modCode, "ширина фасада")[0];
+
+    const leafWeight = (lw, lh, withHandle) => {
+      const hwAdd = withHandle ? handleW : 0.0;
+      if (isVitrine) {
+        const glW = Math.max(40, lw - 40);
+        const glH = Math.max(40, lh - 40);
+        const glArea = (glW / 1000.0) * (glH / 1000.0);
+        const aluPerim = 2.0 * (lw + lh) / 1000.0;
+        return r2(glArea * (glassT / 1000.0) * glassDensity + aluPerim * aluKgPm + hwAdd);
+      }
+      const lArea = (lw / 1000.0) * (lh / 1000.0);
+      return r2(lArea * (facadeThicknessMm / 1000.0) * facadeDensity + hwAdd);
+    };
+
+    let lfH;
+    if (aventosType === "HF") {
+      liftLeafHeights = distributeCuts(hFront, 2, gapTop, gapBottom, gapBetween, modCode, "высота складных фасадов");
+      const wTop = leafWeight(liftFw, liftLeafHeights[0], false);
+      const wBot = leafWeight(liftFw, liftLeafHeights[1], true);
+      doorWeightKg = r2(wTop + wBot);
+      lfH = liftLeafHeights.reduce((a, b) => a + b, 0) + gapBetween;
+      hingesPerUnit = 2;
+    } else {
+      const liftFh = distributeCuts(hFront, 1, gapTop, gapBottom, 0.0, modCode, "высота фасада")[0];
+      liftLeafHeights = [liftFh];
+      doorWeightKg = leafWeight(liftFw, liftFh, true);
+      lfH = Number(liftFh);
+    }
+
+    if (liftsPerUnit > 0) {
+      aventosLf = r1(lfH * doorWeightKg);
+      const lf20 = Number(isSet(rules.aventos_lf_20_max) ? rules.aventos_lf_20_max : 2000);
+      const lf25 = Number(isSet(rules.aventos_lf_25_max) ? rules.aventos_lf_25_max : 5500);
+      const lf28 = Number(isSet(rules.aventos_lf_28_max) ? rules.aventos_lf_28_max : 11500);
+      let cat, baseCoeff;
+      if (aventosLf <= lf20) {
+        cat = "20";
+        baseCoeff = Number(isSet(rules.aventos_20_coeff) ? rules.aventos_20_coeff : 0.90);
+      } else if (aventosLf <= lf25) {
+        cat = "25";
+        baseCoeff = Number(isSet(rules.aventos_25_coeff) ? rules.aventos_25_coeff : 1.00);
+      } else if (aventosLf <= lf28) {
+        cat = "28";
+        baseCoeff = Number(isSet(rules.aventos_28_coeff) ? rules.aventos_28_coeff : 1.15);
+      } else {
+        cat = "29";
+        baseCoeff = Number(isSet(rules.aventos_29_coeff) ? rules.aventos_29_coeff : 1.30);
+      }
+      aventosModel = `AVENTOS-${aventosType}-${cat}`;
+      const hfMult = aventosType === "HF" ? Number(isSet(rules.aventos_hf_price_mult) ? rules.aventos_hf_price_mult : 1.35) : 1.0;
+      aventosCoeff = baseCoeff * hfMult;
+    }
+  }
+
+  let handlesPerUnit = 0;
+  if (hasHandle) {
+    if (frontKind === "hinged" || frontKind === "vitrine") handlesPerUnit = doorsPerUnit;
+    else if (frontKind === "drawers") handlesPerUnit = drawersPerUnit;
+    else if (frontKind === "lift") handlesPerUnit = liftsPerUnit;
+    else if (frontKind === "dishwasher" || frontKind === "fixed_front") handlesPerUnit = 1;
+  }
+
+  let straightenersPerUnit = 0;
+  if (doorsPerUnit > 0 && !isVitrine && !isMirror && STRAIGHTENER_FACADE_KEYS.has(facadeKey)) {
+    let strPerDoor = 0;
+    if (hDoor >= strDoubleH) strPerDoor = 2;
+    else if (hDoor >= strMinH) strPerDoor = 1;
+    straightenersPerUnit = doorsPerUnit * strPerDoor;
+  }
+
+  const visRaw = isSet(faOv.visible_sides) ? faOv.visible_sides : mod.visible_sides;
+  const visibleSides = mtype === "base_dishwasher" ? 0 : Math.max(0, Math.min(2, pyInt(visRaw || 0)));
+
+  return {
+    front_kind: frontKind,
+    facade_factor: facadeFactor,
+    facade_thickness_mm: facadeThicknessMm,
+    gap_left: gapLeft,
+    gap_right: gapRight,
+    gap_top: gapTop,
+    gap_bottom: gapBottom,
+    gap_between: gapBetween,
+    facade_damper_mm: facadeDamperMm,
+    h_front: hFront,
+    doors_per_unit: doorsPerUnit,
+    door_widths: doorWidths,
+    h_door: hDoor,
+    door_weight_kg: doorWeightKg,
+    aventos_type: aventosType,
+    aventos_lf: aventosLf,
+    aventos_model: aventosModel,
+    aventos_coeff: aventosCoeff,
+    lift_fw: liftFw,
+    lift_leaf_heights: liftLeafHeights,
+    glass_thickness_mm: glassT,
+    handles_per_unit: handlesPerUnit,
+    double_top_hinge: doubleTopHinge,
+    hinge_plate_type: hingePlateType,
+    hinges_per_unit: hingesPerUnit,
+    straighteners_per_unit: straightenersPerUnit,
+    visible_sides: visibleSides,
+    drawers_per_unit: drawersPerUnit
+  };
+}
+
+function buildSpecFromQuizJS(quizAnswers) {
+  const qa = quizAnswers || {};
+  let layout = String(qa.layout || "straight").trim();
+  if (layout !== "straight" && layout !== "l_shape" && layout !== "u_shape") {
+    layout = "straight";
+  }
+
+  let walls;
+  const rawWalls = qa.wall_lengths_mm;
+  if (Array.isArray(rawWalls) && rawWalls.length > 0) {
+    walls = rawWalls.map(x => Math.max(300, pyInt(x)));
+  } else {
+    const w1 = Math.max(300, pyInt(qa.w1 || 3000));
+    const w2 = Math.max(300, pyInt(qa.w2 || 1800));
+    const w3 = Math.max(300, pyInt(qa.w3 || 2400));
+    if (layout === "l_shape") walls = [w1, w2];
+    else if (layout === "u_shape") walls = [w1, w2, w3];
+    else walls = [w1];
+  }
+
+  let expectedCorners;
+  if (layout === "straight") {
+    walls = [walls[0]];
+    expectedCorners = 0;
+  } else if (layout === "l_shape") {
+    if (walls.length < 2) walls.push(1800);
+    walls = walls.slice(0, 2);
+    expectedCorners = 1;
+  } else {
+    while (walls.length < 3) walls.push(2400);
+    walls = walls.slice(0, 3);
+    expectedCorners = 2;
+  }
+
+  const lowerH = Math.max(600, pyInt(qa.lower_height_mm || 800));
+  const upperH = Math.max(0, pyInt(isSet(qa.upper_height_mm) ? qa.upper_height_mm : 720));
+  const hasEntresol = Boolean(qa.has_entresol);
+  const hasVitrine = Boolean(qa.has_vitrine);
+  let glassType = String(qa.glass_type || (hasVitrine ? "tinted" : "none")).trim();
+  if (glassType !== "none" && glassType !== "clear" && glassType !== "tinted" && glassType !== "frosted") {
+    glassType = hasVitrine ? "tinted" : "none";
+  }
+  if (hasVitrine && glassType === "none") glassType = "tinted";
+
+  const hasFridge = qa.has_fridge !== undefined ? Boolean(qa.has_fridge) : true;
+  const hasDishwasher = qa.has_dishwasher !== undefined ? Boolean(qa.has_dishwasher) : true;
+  const hasTallOven = Boolean(qa.has_tall_oven);
+  const drawersTarget = Math.max(0, pyInt(isSet(qa.drawers) ? qa.drawers : 6));
+
+  const corpusClass = String(qa.corpus_class || "egger").trim();
+  const fastenerType = String(qa.fastener_type || "confirmat").trim();
+  const primaryFacade = String(qa.primary_facade || "mdf_paint_2s").trim();
+  const accentFacade = String(qa.accent_facade || "none").trim();
+  const countertopType = String(qa.countertop_type || "postforming_hpl").trim();
+  const ledM = pyRound2(Math.max(0.0, Number(qa.led_m || 0.0)));
+  const tipOnCount = Math.max(0, pyInt(qa.tip_on_count || 0));
+  const milledHandles = Boolean(qa.milled_handles);
+  const golaProfile = Boolean(qa.gola_profile);
+  const backsplashM2 = pyRound2(Math.max(0.0, Number(qa.backsplash_m2 || 0.0)));
+  const wallPlinthM = pyRound2(Math.max(0.0, Number(qa.wall_plinth_m || 0.0)));
+  const cornerBlendsOv = qa.corner_blends_count;
+  const roomName = String(qa.room || "Кухня").trim() || "Кухня";
+
+  const corpusT = qa.corpus_thickness_mm;
+  const facadeT = qa.facade_thickness_mm;
+
+  const modules = [];
+  const questions = ["Подтвердить точные габариты стен и привязку коммуникаций на замере."];
+  const appliances = [];
+  let idxCounter = 0;
+
+  function addMod(mtype, label, w, h, d, qty = 1, drawers = 0, glass = "none", accent = false) {
+    idxCounter += 1;
+    const item = {
+      code: "Q" + String(idxCounter).padStart(2, "0"),
+      room: roomName,
+      module_type: mtype,
+      label: label,
+      qty: qty,
+      width_mm: pyInt(w),
+      height_mm: pyInt(h),
+      depth_mm: pyInt(d),
+      drawers: pyInt(drawers),
+      glass_type: glass,
+      use_accent_facade: Boolean(accent)
+    };
+    if (isSet(corpusT)) item.corpus_thickness_mm = pyInt(corpusT);
+    if (isSet(facadeT)) item.facade_thickness_mm = pyInt(facadeT);
+    modules.push(item);
+  }
+
+  const wallRem = walls.slice();
+  const wallCtMm = new Array(walls.length).fill(0);
+  const wallUpperMm = walls.slice();
+
+  function takeFromBestWall(widthMm, isTall = false) {
+    let bestI = null;
+    let bestRem = -1;
+    for (let i = 0; i < wallRem.length; i++) {
+      if (wallRem[i] >= widthMm && wallRem[i] > bestRem) {
+        bestRem = wallRem[i];
+        bestI = i;
+      }
+    }
+    if (bestI === null) return null;
+    wallRem[bestI] -= widthMm;
+    if (isTall) {
+      wallUpperMm[bestI] = Math.max(0, wallUpperMm[bestI] - widthMm);
+    } else {
+      wallCtMm[bestI] += widthMm;
+    }
+    return bestI;
+  }
+
+  const tallH = hasEntresol ? 2600 : 2200;
+
+  let placedCorners = 0;
+  const cornerPairs = [];
+  for (let cIdx = 0; cIdx < expectedCorners; cIdx++) {
+    const a = cIdx;
+    const b = cIdx + 1;
+    let mainW, adjW;
+    if (wallRem[a] >= 1000 && wallRem[b] >= 600 && wallRem[a] >= wallRem[b]) {
+      mainW = a; adjW = b;
+    } else if (wallRem[b] >= 1000 && wallRem[a] >= 600) {
+      mainW = b; adjW = a;
+    } else {
+      questions.push(
+        `Угловой стык #${cIdx + 1} (стены ${walls[a]} и ${walls[b]} мм) не помещается: ` +
+        "требуется минимум 1000 мм по одной стене и 600 мм по смежной."
+      );
+      continue;
+    }
+    wallRem[mainW] -= 1000;
+    wallRem[adjW] -= 600;
+    wallCtMm[mainW] += 1000;
+    wallUpperMm[adjW] = Math.max(0, wallUpperMm[adjW] - 600);
+    placedCorners += 1;
+    cornerPairs.push([mainW, adjW]);
+  }
+
+  if (placedCorners > 0) {
+    addMod("base_corner", "Нижний угловой модуль", 1000, lowerH, 560, placedCorners);
+  }
+
+  if (hasFridge) {
+    if (takeFromBestWall(600, true) !== null) {
+      addMod("tall_fridge", "Пенал под встроенный холодильник", 600, tallH, 580);
+      appliances.push("Встроенный холодильник");
+    } else {
+      questions.push("Встроенный холодильник (600 мм) не поместился в заданные длины стен.");
+    }
+  }
+
+  let placedTallOven = false;
+  if (hasTallOven) {
+    if (takeFromBestWall(600, true) !== null) {
+      addMod("tall_column", "Колонна под духовку и СВЧ", 600, tallH, 580, 1, 2);
+      appliances.push("Духовой шкаф и СВЧ в пенале");
+      placedTallOven = true;
+    } else {
+      questions.push("Колонна под духовку и СВЧ (600 мм) не поместилась в заданные длины стен.");
+    }
+  }
+
+  let placedSink = false;
+  if (takeFromBestWall(600, false) !== null) {
+    addMod("base_sink", "Нижняя база под мойку", 600, lowerH, 560);
+    placedSink = true;
+  } else {
+    questions.push("База под мойку (600 мм) не поместилась в заданные длины стен.");
+  }
+
+  if (hasDishwasher) {
+    if (takeFromBestWall(600, false) !== null) {
+      addMod("base_dishwasher", "Фасад и цоколь под встроенную ПММ", 600, lowerH, 560);
+      appliances.push("Встроенная посудомоечная машина 600 мм");
+    } else {
+      questions.push("Посудомоечная машина (ПММ, 600 мм) не поместилась в заданные длины стен.");
+    }
+  }
+
+  let placedHob = false;
+  if (!hasTallOven) {
+    if (takeFromBestWall(600, false) !== null) {
+      addMod("base_oven", "Нижняя база под духовку и варочную", 600, lowerH, 560, 1, 1);
+      appliances.push("Варочная панель + духовой шкаф");
+      placedHob = true;
+    } else {
+      questions.push("База под духовку и варочную панель (600 мм) не поместилась в заданные длины стен.");
+    }
+  }
+
+  if (hasTallOven && countertopType !== "none") {
+    const maxRem = wallRem.length > 0 ? Math.max(...wallRem) : 0;
+    placedHob = placedTallOven && maxRem >= 600;
+    if (placedHob) {
+      appliances.push("Варочная панель");
+    } else {
+      questions.push("Варочная панель не поместилась: нужен свободный участок столешницы от 600 мм на одной стене.");
+    }
+  }
+
+  let remDrawers = drawersTarget;
+  while (remDrawers >= 3) {
+    const bestRem = wallRem.length > 0 ? Math.max(...wallRem) : 0;
+    if (bestRem < 600) break;
+    const wDrw = (bestRem >= 1400 || bestRem === 800) ? 800 : 600;
+    if (takeFromBestWall(wDrw, false) === null) break;
+    addMod("base_drawers_3", "Нижняя база с 3 ящиками", wDrw, lowerH, 560, 1, 3);
+    remDrawers -= 3;
+  }
+
+  const maxRemAfter3 = wallRem.length > 0 ? Math.max(...wallRem) : 0;
+  if (remDrawers > 0 && maxRemAfter3 >= 600) {
+    const cnt = remDrawers <= 3 ? Math.max(2, remDrawers) : 2;
+    const wDrw = maxRemAfter3 >= 800 ? 800 : 600;
+    if (takeFromBestWall(wDrw, false) !== null) {
+      addMod("base_drawers_2", `Нижняя база с ${cnt} глубокими ящиками`, wDrw, lowerH, 560, 1, cnt);
+      remDrawers = Math.max(0, remDrawers - cnt);
+    }
+  }
+
+  if (remDrawers > 0) {
+    questions.push(`Не все запрошенные выдвижные ящики поместились в заданные стены (не размещено: ${remDrawers} шт.).`);
+  }
+
+  for (let i = 0; i < wallRem.length; i++) {
+    while (wallRem[i] >= 300) {
+      const rem = wallRem[i];
+      let wMod;
+      if (rem <= 900) wMod = rem;
+      else if (rem - 600 < 300) wMod = Math.floor(rem / 2);
+      else wMod = 600;
+      addMod("base_door", "Нижняя база распашная", wMod, lowerH, 560);
+      wallRem[i] -= wMod;
+      wallCtMm[i] += wMod;
+    }
+  }
+
+  let placedVitrine = false;
+  if (upperH > 0) {
+    let placedDry = false;
+    for (let i = 0; i < wallUpperMm.length; i++) {
+      let remUp = wallUpperMm[i];
+      if (!placedDry && remUp >= 600) {
+        addMod("upper_dry", "Верхний шкаф с сушкой", 600, upperH, 320);
+        remUp -= 600;
+        placedDry = true;
+      }
+      if (hasVitrine && !placedVitrine && remUp >= 600) {
+        const wVit = remUp >= 800 ? 800 : 600;
+        addMod("vitrine_alu", "Витрина в алюминиевом профиле", wVit, upperH, 320, 1, 0, glassType);
+        remUp -= wVit;
+        placedVitrine = true;
+      }
+      while (remUp >= 300) {
+        let wUp;
+        if (remUp <= 800) wUp = remUp;
+        else if (remUp - 600 < 300) wUp = Math.floor(remUp / 2);
+        else wUp = 600;
+        addMod("upper_door", "Верхний шкаф распашной", wUp, upperH, 320);
+        remUp -= wUp;
+      }
+    }
+  }
+
+  if (hasVitrine && !placedVitrine) {
+    questions.push("Витрина в верхнем ряду не поместилась (или верхний ряд отключён при upper_height_mm=0).");
+  }
+
+  if (hasEntresol) {
+    for (let i = 0; i < wallUpperMm.length; i++) {
+      let remEnt = wallUpperMm[i];
+      while (remEnt >= 300) {
+        let wEnt;
+        if (remEnt <= 800) wEnt = remEnt;
+        else if (remEnt - 600 < 300) wEnt = Math.floor(remEnt / 2);
+        else wEnt = 600;
+        addMod("entresol", "Антресольный шкаф", wEnt, 400, 560, 1, 0, "none", accentFacade !== "none");
+        remEnt -= wEnt;
+      }
+    }
+  }
+
+  const ctLenMm = countertopType === "none" ? 0 : wallCtMm.reduce((a, b) => a + b, 0);
+  let cutouts;
+  if (countertopType === "none" || ctLenMm === 0) {
+    cutouts = { sink: 0, hob: 0, euro_joints: 0 };
+  } else {
+    let euroJoints = 0;
+    for (const [a, b] of cornerPairs) {
+      if (wallCtMm[a] > 0 && wallCtMm[b] > 0) euroJoints += 1;
+    }
+    cutouts = {
+      sink: placedSink ? 1 : 0,
+      hob: placedHob ? 1 : 0,
+      euro_joints: euroJoints
+    };
+  }
+
+  const layoutTitles = { straight: "Прямая кухня", l_shape: "Угловая кухня", u_shape: "П-образная кухня" };
+  const wallsStr = walls.map(w => String(w)).join(" × ") + " мм";
+  const title = String(qa.project_title || `${layoutTitles[layout]} ${wallsStr}`);
+
+  return {
+    source_kind: "quiz",
+    confidence: "high",
+    project_title: title,
+    layout: layout,
+    wall_lengths_mm: walls,
+    lower_height_mm: lowerH,
+    upper_height_mm: upperH,
+    has_entresol: hasEntresol,
+    corpus_class: corpusClass,
+    fastener_type: fastenerType,
+    primary_facade: primaryFacade,
+    accent_facade: accentFacade,
+    countertop_type: countertopType,
+    countertop_length_mm: ctLenMm,
+    cutouts: cutouts,
+    led_m: ledM,
+    tip_on_count: tipOnCount,
+    milled_handles: milledHandles,
+    gola_profile: golaProfile,
+    corner_blends_count: isSet(cornerBlendsOv) ? Math.max(0, pyInt(cornerBlendsOv)) : placedCorners,
+    backsplash_m2: backsplashM2,
+    wall_plinth_m: wallPlinthM,
+    modules: modules,
+    appliances: appliances,
+    notes: "Сформировано автоматически параметрическим конструктором квиза.",
+    questions_to_clarify: questions
+  };
+}
+
+function buildSpecFromModular() {
+  const walls = state.layout === "straight" ? [state.w1]
+    : state.layout === "l_shape" ? [state.w1, state.w2]
+    : [state.w1, state.w2, Math.max(1200, state.w2 - 400)];
+  return buildSpecFromQuizJS({
+    layout: state.layout,
+    wall_lengths_mm: walls,
+    lower_height_mm: 800,
+    upper_height_mm: state.upperH,
+    has_entresol: state.entresol,
+    has_vitrine: state.vitrine,
+    glass_type: state.glass,
+    has_fridge: state.fridge,
+    has_dishwasher: state.pmm,
+    drawers: state.drawers,
+    corpus_class: state.corpus,
+    fastener_type: state.fastener,
+    primary_facade: state.facade,
+    accent_facade: "none",
+    countertop_type: state.countertop,
+    led_m: 0,
+    tip_on_count: 0,
+    milled_handles: false
+  });
+}
+
+function calcEstimateJS(spec) {
+  const meta = PB.meta;
+  const rules = PB.elastic_rules || {};
+  const templates = PB.module_templates || {};
+  const extras = PB.extras || {};
+
+  const setback = Math.max(0, pyInt(isSet(rules.shelf_depth_setback_mm) ? rules.shelf_depth_setback_mm : 20));
+  const railD = Math.max(40, pyInt(isSet(rules.rail_depth_mm) ? rules.rail_depth_mm : 100));
+  const plinthH = Math.max(40, pyInt(isSet(rules.plinth_height_mm) ? rules.plinth_height_mm : 100));
+  const runnerLengths = parseRunnerLengths(rules.runner_lengths_mm);
+  const fastShallow = Math.max(1, pyInt(isSet(rules.fasteners_per_joint_shallow) ? rules.fasteners_per_joint_shallow : 2));
+  const fastDeep = Math.max(1, pyInt(isSet(rules.fasteners_per_joint_deep) ? rules.fasteners_per_joint_deep : 3));
+  const fastDeepD = pyInt(isSet(rules.fasteners_deep_d_mm) ? rules.fasteners_deep_d_mm : 450);
+  const drawerSideH = Math.max(60, pyInt(isSet(rules.drawer_box_side_h_mm) ? rules.drawer_box_side_h_mm : 140));
+
+  const corpusKey = (spec.corpus_class && hasOwn(PB.corpus, spec.corpus_class)) ? spec.corpus_class : "egger";
+  const corpus = PB.corpus[corpusKey];
+  const corpusBom = corpus.bom_code || `COR-${corpusKey.toUpperCase()}`;
+
+  const fastenerKey = (spec.fastener_type && hasOwn(PB.fasteners, spec.fastener_type)) ? spec.fastener_type : "confirmat";
+  const fastener = PB.fasteners[fastenerKey];
+  const fastenerConf = PB.fasteners.confirmat || fastener;
+  const fastenerCam = PB.fasteners.italian_cam || fastener;
+
+  const milledHandles = Boolean(spec.milled_handles);
+  const golaProfile = Boolean(spec.gola_profile);
+  const specHasGola = golaProfile
+    || (isSet(spec.gola_l_m) && Number(spec.gola_l_m || 0) > 0)
+    || (isSet(spec.gola_c_m) && Number(spec.gola_c_m || 0) > 0);
+  const specTipOn = Math.max(0, pyInt(spec.tip_on_count || 0));
+
+  const primaryFacadeKey = (spec.primary_facade && hasOwn(PB.facades, spec.primary_facade)) ? spec.primary_facade : "mdf_paint_2s";
+  const primaryFacade = PB.facades[primaryFacadeKey];
+  const accentFacadeKey = spec.accent_facade || "none";
+  const accentFacade = (accentFacadeKey && hasOwn(PB.facades, accentFacadeKey)) ? PB.facades[accentFacadeKey] : null;
+
+  const ctKey = (spec.countertop_type && hasOwn(PB.countertops, spec.countertop_type)) ? spec.countertop_type : "postforming_hpl";
+  const ct = PB.countertops[ctKey];
+
+  const [hwLKey, hwHKey] = COMPANY.hardware_pair || ["gtv", "blum"];
+  const hwLow = PB.hardware[hwLKey] || PB.hardware.gtv;
+  const hwHigh = PB.hardware[hwHKey] || PB.hardware.blum;
+
+  const exLedPm = extras.led_strip_pm;
+  const exLedDrv = extras.led_driver;
+  const exMirror = extras.mirror_m2;
+  const exMilled = extras.milled_handle_m2;
+  const exHdf = extras.hdf_3mm_m2;
+  const exStr = extras.facade_straightener;
+  const exShlfSup = extras.shelf_support;
+  const exLeg = extras.leg_adjustable;
+  const exRodPm = extras.wardrobe_rod_pm;
+  const exRodFlg = extras.wardrobe_rod_flange;
+  const exDrwReinf = extras.wide_drawer_reinforcement;
+  const exWallHanger = extras.wall_hanger;
+  const exMountRail = extras.mounting_rail_pm;
+  const exGolaL = extras.gola_l_pm;
+  const exGolaC = extras.gola_c_pm;
+  const exCornerBlend = extras.corner_blend;
+  const exPlinth = extras.plinth_pm;
+  const exPlinthClip = extras.plinth_clip;
+  const exPlinthSeal = extras.plinth_seal_pm;
+  const exBacksplash = extras.backsplash_m2;
+  const exWallPlinth = extras.wall_plinth_pm;
+  const exHandle = extras.handle_unit;
+
+  const sheetArea = Number(meta.sheet_area_m2);
+  const wasteFactor = Number(meta.waste_factor);
+  const ldspPriceM2 = (Number(corpus.sheet_price) / sheetArea) * wasteFactor;
+
+  const lines = [];
+  const cutlist = [];
+  const roomsAcc = new Map();
+  const roomOrder = [];
+
+  const runnerCountsByLength = new Map();
+  const runnerBomAcc = new Map();
+  const aventosBomAcc = new Map();
+  let fallbackLiftsCnt = 0;
+  let fallbackLiftsLow = 0.0;
+  let fallbackLiftsHigh = 0.0;
+  let autoGolaLM = 0.0;
+  let autoGolaCM = 0.0;
+  let sumModTipOn = 0;
+  let hasKitchenModules = false;
+  let plinthMAcc = 0.0;
+  let plinthClipsAcc = 0;
+
+  const glassBomAcc = new Map();
+  let aluProfileCostTotal = 0.0;
+
+  const totals = {
+    ldsp_m2: 0.0, hdf_m2: 0.0, edge_2mm_m: 0.0, edge_04mm_m: 0.0, edge_m: 0.0,
+    facade_m2: 0.0, glass_m2: 0.0, alu_profile_m: 0.0, mirror_m2: 0.0,
+    fastener_points: 0, confirmat_points: 0, cam_points: 0, custom_fastener_points: 0,
+    doors: 0, partitions: 0, shelves: 0, hinges: 0, handles: 0, drawers: 0, lifts: 0,
+    dry_racks: 0, straighteners: 0, shelf_supports: 0, legs: 0, wall_hangers: 0,
+    mounting_rail_m: 0.0, rods_m: 0.0, rod_flanges: 0, wide_drawer_reinforcements: 0,
+    modules_count: 0, drilled_modules_count: 0,
+    ldsp_mat_cost: 0.0, cut_cost: 0.0, hdf_cost: 0.0, edge_2mm_cost: 0.0, edge_04mm_cost: 0.0,
+    fastener_pts_cost: 0.0, confirmat_pts_cost: 0.0, cam_pts_cost: 0.0, custom_fastener_pts_cost: 0.0,
+    drilling_cost: 0.0, handles_cost: 0.0,
+    facade_cost_primary: 0.0, facade_m2_primary: 0.0,
+    facade_cost_accent: 0.0, facade_m2_accent: 0.0,
+    mirror_cost: 0.0, straightener_cost: 0.0, shelf_support_cost: 0.0, legs_cost: 0.0,
+    wall_hanger_cost: 0.0, mounting_rail_cost: 0.0, rod_cost: 0.0, rod_flange_cost: 0.0,
+    wide_reinf_cost: 0.0, hinge_low_cost: 0.0, hinge_high_cost: 0.0,
+    lift_low_cost: 0.0, lift_high_cost: 0.0, dry_low_cost: 0.0, dry_high_cost: 0.0
+  };
+
+  const mods = spec.modules || [];
+  for (let mIdx = 0; mIdx < mods.length; mIdx++) {
+    const idx = mIdx + 1;
+    const mod = mods[mIdx];
+    const mtype = mod.module_type || "base_door";
+    const tpl = hasOwn(templates, mtype) ? templates[mtype] : templates.base_door;
+
+    const modCode = String(mod.code || ("M" + String(idx).padStart(2, "0")));
+    const qty = Math.max(1, pyInt(isSet(mod.qty) ? mod.qty : 1));
+    const w = Math.max(100, pyInt(mod.width_mm || tpl.ref_w));
+    const h = Math.max(100, pyInt(mod.height_mm || tpl.ref_h));
+    const d = Math.max(16, pyInt(mod.depth_mm || tpl.ref_d));
+    const roomName = String(mod.room || "Основное помещение").trim() || "Основное помещение";
+
+    const useAccent = Boolean(mod.use_accent_facade) && accentFacade !== null;
+    const facadeInfo = useAccent ? accentFacade : primaryFacade;
+    const facadeKey = useAccent ? accentFacadeKey : primaryFacadeKey;
+    const facadeBom = facadeInfo.bom_code || `FAC-${facadeKey.toUpperCase()}`;
+
+    const isMirror = (mtype !== "base_dishwasher") && Boolean(tpl.is_mirror);
+    let glassKey = mtype === "base_dishwasher" ? "none" : (mod.glass_type || (tpl.is_vitrine ? "tinted" : "none"));
+    if (!hasOwn(PB.glass, glassKey)) glassKey = "none";
+    const isVitrine = (mtype !== "base_dishwasher") && (!isMirror) && (Boolean(tpl.is_vitrine) || glassKey !== "none");
+    const gl = PB.glass[glassKey];
+
+    const corpusLayer = resolveCorpusLayer(mod, tpl, rules, meta, mtype, w, h);
+    const t = pyInt(corpusLayer.corpus_thickness_mm);
+    const hasSides = Boolean(corpusLayer.has_sides);
+    const hasBottom = Boolean(corpusLayer.has_bottom);
+    const topKind = String(corpusLayer.top_kind);
+    const backKind = String(corpusLayer.back_kind);
+    const hasPlinthLegs = Boolean(corpusLayer.has_plinth_legs);
+    const hasWallHangers = Boolean(corpusLayer.has_wall_hangers);
+    const partitionsPerUnit = pyInt(corpusLayer.partitions_per_unit);
+    const bays = pyInt(corpusLayer.bays);
+    const innerW = pyInt(corpusLayer.inner_w);
+    const bayWidths = corpusLayer.bay_widths.slice();
+    const hBody = pyInt(corpusLayer.h_body);
+    const legs = pyInt(corpusLayer.legs_per_unit) * qty;
+    const wallHangers = hasWallHangers ? (2 * qty) : 0;
+    const mountingRailM = hasWallHangers ? r3((w / 1000.0) * qty) : 0.0;
+
+    const fillingLayer = resolveFillingLayer(mod, tpl, rules, corpusLayer, modCode, w, d, runnerLengths);
+    const drawersPerUnit = pyInt(fillingLayer.drawers_per_unit);
+    const drawersByBay = fillingLayer.drawers_by_bay.slice();
+    const drawersByLoadClass = fillingLayer.drawers_by_load_class;
+    const drawerLoadClassKg = pyInt(fillingLayer.drawer_load_class_kg);
+    const drawers = drawersPerUnit * qty;
+    const runnerLengthMm = pyInt(fillingLayer.runner_length_mm);
+    const runnerMult = Number(fillingLayer.runner_mult);
+    const wideReinf = pyInt(fillingLayer.wide_reinf_per_unit) * qty;
+    const rodLengthMm = pyInt(fillingLayer.rod_length_mm);
+    const rodsM = rodLengthMm > 0 ? r3((rodLengthMm / 1000.0) * qty) : 0.0;
+    const rodFlanges = pyInt(fillingLayer.rod_flanges_per_unit) * qty;
+    const shelvesByBay = fillingLayer.shelves_by_bay.slice();
+    const shelves = pyInt(fillingLayer.shelves_per_unit) * qty;
+    const shelfSupports = pyInt(fillingLayer.shelf_supports_per_unit) * qty;
+    const shelfClearGapsMm = fillingLayer.shelf_clear_gaps_mm.slice();
+    const shelfClearGapMm = Number(fillingLayer.shelf_clear_gap_mm);
+    const hasDry = Boolean(fillingLayer.has_dry);
+
+    const liftsPerUnit = mtype === "base_dishwasher" ? 0 : Math.max(0, pyInt(tpl.default_lifts || 0));
+    const lifts = liftsPerUnit * qty;
+
+    const modTipOn = Math.max(0, pyInt(mod.tip_on_count || 0));
+    sumModTipOn += modTipOn * qty;
+    const hasHandle = !(milledHandles || specHasGola || modTipOn > 0);
+
+    if (mtype.startsWith("base_") || mtype.startsWith("upper_") || mtype.startsWith("wall_") || mtype.startsWith("tall_")) {
+      hasKitchenModules = true;
+    }
+
+    const facadeLayer = resolveFacadeLayer(
+      mod, tpl, rules, modCode, mtype, w, h, facadeKey, facadeInfo, gl,
+      isVitrine, isMirror, drawersPerUnit, liftsPerUnit, hasHandle
+    );
+    const frontKind = String(facadeLayer.front_kind);
+    const facadeFactor = Number(facadeLayer.facade_factor);
+    const facadeT = pyInt(facadeLayer.facade_thickness_mm);
+    const gapLeft = Number(facadeLayer.gap_left);
+    const gapRight = Number(facadeLayer.gap_right);
+    const gapTop = Number(facadeLayer.gap_top);
+    const gapBottom = Number(facadeLayer.gap_bottom);
+    const gapBetween = Number(facadeLayer.gap_between);
+    const facadeDamperMm = Number(facadeLayer.facade_damper_mm);
+    const hFront = pyInt(facadeLayer.h_front);
+    const doorsPerUnit = pyInt(facadeLayer.doors_per_unit);
+    const doors = doorsPerUnit * qty;
+    const doorWidths = facadeLayer.door_widths.slice();
+    const hDoor = facadeLayer.h_door;
+    const doorWeightKg = Number(facadeLayer.door_weight_kg);
+    const aventosType = String(facadeLayer.aventos_type);
+    const aventosLf = Number(facadeLayer.aventos_lf);
+    const aventosModel = String(facadeLayer.aventos_model);
+    const aventosCoeff = Number(facadeLayer.aventos_coeff);
+    const liftFw = facadeLayer.lift_fw;
+    const liftLeafHeights = facadeLayer.lift_leaf_heights.slice();
+    const glassT = Number(facadeLayer.glass_thickness_mm);
+    const glassTLbl = pyFormatG(glassT);
+    const handles = pyInt(facadeLayer.handles_per_unit) * qty;
+    const doubleTopHinge = Boolean(facadeLayer.double_top_hinge);
+    const hingePlateType = String(facadeLayer.hinge_plate_type);
+    const hinges = pyInt(facadeLayer.hinges_per_unit) * qty;
+    const straighteners = pyInt(facadeLayer.straighteners_per_unit) * qty;
+    const visibleSides = pyInt(facadeLayer.visible_sides);
+
+    const isKitchenFloor = mtype.startsWith("base_") || mtype.startsWith("tall_");
+    const usesKitchenPlinth = isKitchenFloor && (hasPlinthLegs || frontKind === "dishwasher");
+    if (usesKitchenPlinth) plinthMAcc += (w / 1000.0) * qty;
+    if (isKitchenFloor && hasPlinthLegs && hasSides) plinthClipsAcc += 2 * qty;
+
+    if (GOLA_L_TYPES.has(mtype)) autoGolaLM += (w / 1000.0) * qty;
+    if (GOLA_C_DRAWER_TYPES.has(mtype) && drawersPerUnit >= 2) autoGolaCM += (w / 1000.0) * qty;
+    if (GOLA_C_TALL_TYPES.has(mtype)) autoGolaCM += (h / 1000.0) * qty;
+
+    let modLdspM2 = 0.0, modHdfM2 = 0.0, modEdge2mmM = 0.0, modEdge04mmM = 0.0;
+    let modFacadeM2 = 0.0, modGlassM2 = 0.0, modMirrorM2 = 0.0, modAluProfileM = 0.0;
+
+    function addPanel(partName, materialRole, materialName, bomCode, pw, ph, pt, pqty, e2Mm = 0, e04Mm = 0) {
+      if (pqty <= 0 || pw <= 0 || ph <= 0) return [0.0, 0.0, 0.0];
+      const area = r3((pw / 1000.0) * (ph / 1000.0) * pqty);
+      const e2 = r3((e2Mm / 1000.0) * pqty);
+      const e04 = r3((e04Mm / 1000.0) * pqty);
+      const ptVal = Number.isInteger(Number(pt)) ? pyInt(pt) : Number(pt);
+      cutlist.push({
+        module_code: modCode,
+        room: roomName,
+        module_type: mtype,
+        part_name: partName,
+        material_role: materialRole,
+        material_name: materialName,
+        bom_code: bomCode,
+        width_mm: pw,
+        height_mm: ph,
+        thickness_mm: ptVal,
+        qty: pyInt(pqty),
+        area_m2: area,
+        edge_2mm_m: e2,
+        edge_04mm_m: e04
+      });
+      return [area, e2, e04];
+    }
+
+    if (hasSides) {
+      const [a, e2, e04] = addPanel(
+        "Боковина корпуса", "corpus_ldsp", corpus.name, corpusBom,
+        d, hBody, t, 2 * qty, hBody, 2 * d + hBody
+      );
+      modLdspM2 += a; modEdge2mmM += e2; modEdge04mmM += e04;
+    }
+
+    if (hasBottom) {
+      const [a, e2, e04] = addPanel(
+        "Дно корпуса", "corpus_ldsp", corpus.name, corpusBom,
+        innerW, d, t, qty, innerW, innerW
+      );
+      modLdspM2 += a; modEdge2mmM += e2; modEdge04mmM += e04;
+    }
+
+    if (topKind === "full") {
+      const [a, e2, e04] = addPanel(
+        "Крыша корпуса", "corpus_ldsp", corpus.name, corpusBom,
+        innerW, d, t, qty, innerW, innerW
+      );
+      modLdspM2 += a; modEdge2mmM += e2; modEdge04mmM += e04;
+    } else if (topKind === "rails") {
+      const [a, e2, e04] = addPanel(
+        "Царга верхняя", "corpus_ldsp", corpus.name, corpusBom,
+        innerW, railD, t, 2 * qty, 0, 2 * innerW
+      );
+      modLdspM2 += a; modEdge2mmM += e2; modEdge04mmM += e04;
+    } else if (topKind === "rear_rail") {
+      const [a, e2, e04] = addPanel(
+        "Царга задняя верхняя", "corpus_ldsp", corpus.name, corpusBom,
+        innerW, railD, t, qty, 0, 2 * innerW
+      );
+      modLdspM2 += a; modEdge2mmM += e2; modEdge04mmM += e04;
+    }
+
+    if (partitionsPerUnit > 0) {
+      const partD = Math.max(50, d - setback);
+      const topSub = (topKind === "full" || topKind === "rails" || topKind === "rear_rail") ? t : 0;
+      const partH = Math.max(50, hBody - (hasBottom ? t : 0) - topSub);
+      const [a, e2, e04] = addPanel(
+        "Перегородка вертикальная", "corpus_ldsp", corpus.name, corpusBom,
+        partD, partH, t, partitionsPerUnit * qty, partH, partH
+      );
+      modLdspM2 += a; modEdge2mmM += e2; modEdge04mmM += e04;
+    }
+
+    if (shelves > 0) {
+      const shelfD = mtype === "wall_hood"
+        ? Math.max(50, roundInt(d * Number(isSet(rules.hood_shelf_depth_ratio) ? rules.hood_shelf_depth_ratio : 0.55)))
+        : Math.max(50, d - setback);
+      const shelfWCounts = new Map();
+      for (let i = 0; i < bays; i++) {
+        if (shelvesByBay[i] > 0) {
+          const bw = bayWidths[i];
+          shelfWCounts.set(bw, (shelfWCounts.get(bw) || 0) + shelvesByBay[i] * qty);
+        }
+      }
+      for (const [bw, scnt] of shelfWCounts.entries()) {
+        const [a, e2, e04] = addPanel(
+          "Полка внутренняя", "corpus_ldsp", corpus.name, corpusBom,
+          bw, shelfD, t, scnt, bw, bw + 2 * shelfD
+        );
+        modLdspM2 += a; modEdge2mmM += e2; modEdge04mmM += e04;
+      }
+    }
+
+    if (backKind === "hdf_groove" || backKind === "hdf_overlay") {
+      const bw = Math.max(50, w - 4);
+      const bh = Math.max(50, hBody - 4);
+      const [a] = addPanel(
+        "Задняя стенка ХДФ 3 мм", "back_hdf", exHdf.name, exHdf.bom_code,
+        bw, bh, 3, qty
+      );
+      modHdfM2 += a;
+    } else if (backKind === "ldsp") {
+      const bw = Math.max(50, w - 2 * t);
+      const bh = Math.max(50, hBody - 2 * t);
+      const [a, e2, e04] = addPanel(
+        "Задняя стенка ЛДСП", "corpus_ldsp", corpus.name, corpusBom,
+        bw, bh, t, qty
+      );
+      modLdspM2 += a; modEdge2mmM += e2; modEdge04mmM += e04;
+    }
+
+    if (hasPlinthLegs) {
+      if (usesKitchenPlinth) {
+        addPanel("Цоколь кухонный", "plinth", exPlinth.name, exPlinth.bom_code, w, plinthH, t, qty);
+      } else {
+        const [a, e2, e04] = addPanel(
+          "Цоколь", "corpus_ldsp", corpus.name, corpusBom,
+          w, plinthH, t, qty, w, w + 2 * plinthH
+        );
+        modLdspM2 += a; modEdge2mmM += e2; modEdge04mmM += e04;
+      }
+    }
+
+    if (drawers > 0) {
+      const [a1, e21, e041] = addPanel(
+        "Боковина короба ящика", "drawer_ldsp", corpus.name, corpusBom,
+        runnerLengthMm, drawerSideH, t, 2 * drawers, runnerLengthMm, runnerLengthMm + 2 * drawerSideH
+      );
+      modLdspM2 += a1; modEdge2mmM += e21; modEdge04mmM += e041;
+
+      const drwWCounts = new Map();
+      for (let i = 0; i < bays; i++) {
+        if (drawersByBay[i] > 0) {
+          const diw = bayWidths[i] - 26;
+          drwWCounts.set(diw, (drwWCounts.get(diw) || 0) + drawersByBay[i] * qty);
+        }
+      }
+      for (const [diw, dcnt] of drwWCounts.entries()) {
+        const [a2, e22, e042] = addPanel(
+          "Задняя стенка ящика", "drawer_ldsp", corpus.name, corpusBom,
+          diw, drawerSideH, t, dcnt, diw, diw + 2 * drawerSideH
+        );
+        modLdspM2 += a2; modEdge2mmM += e22; modEdge04mmM += e042;
+
+        const [a3] = addPanel(
+          "Дно ящика ХДФ 3 мм", "drawer_hdf", exHdf.name, exHdf.bom_code,
+          diw, runnerLengthMm, 3, dcnt
+        );
+        modHdfM2 += a3;
+      }
+    }
+
+    if (isMirror) {
+      const [a] = addPanel(
+        "Зеркальное полотно 4 мм", "mirror", exMirror.name, exMirror.bom_code,
+        w, h, 4, qty
+      );
+      modMirrorM2 += a;
+    } else if (frontKind === "lift" && facadeFactor > 0) {
+      if (isVitrine) {
+        let profAcc = 0.0;
+        for (const [fh, fcnt] of groupCounts(liftLeafHeights)) {
+          const glW = Math.max(40, liftFw - 40);
+          const glH = Math.max(40, fh - 40);
+          const [a] = addPanel(
+            `Стекло витрины ${glassTLbl} мм`, "glass", gl.name, gl.bom_code || "GLS-VITRINE",
+            glW, glH, glassT, fcnt * qty
+          );
+          modGlassM2 += a;
+          profAcc += (2.0 * (liftFw + fh) / 1000.0) * fcnt * qty;
+        }
+        modAluProfileM = r2(profAcc);
+      } else {
+        const partTitle = aventosType === "HF" ? "Фасад подъёмный (складной HF)" : "Фасад подъёмный";
+        for (const [fh, fcnt] of groupCounts(liftLeafHeights)) {
+          const [a] = addPanel(
+            partTitle, "facade", facadeInfo.name, facadeBom,
+            liftFw, fh, facadeT, fcnt * qty
+          );
+          modFacadeM2 += a;
+        }
+      }
+    } else if (isVitrine) {
+      if (doorsPerUnit > 0) {
+        let profAcc = 0.0;
+        for (const [dw, dcnt] of groupCounts(doorWidths)) {
+          const glW = Math.max(40, dw - 40);
+          const glH = Math.max(40, hDoor - 40);
+          const [a] = addPanel(
+            `Стекло витрины ${glassTLbl} мм`, "glass", gl.name, gl.bom_code || "GLS-VITRINE",
+            glW, glH, glassT, dcnt * qty
+          );
+          modGlassM2 += a;
+          profAcc += (2.0 * (dw + hDoor) / 1000.0) * dcnt * qty;
+        }
+        modAluProfileM = r2(profAcc);
+      }
+    } else if (frontKind === "hinged" && doors > 0) {
+      for (const [dw, dcnt] of groupCounts(doorWidths)) {
+        const [a] = addPanel(
+          "Фасад распашной", "facade", facadeInfo.name, facadeBom,
+          dw, hDoor, facadeT, dcnt * qty
+        );
+        modFacadeM2 += a;
+      }
+    } else if (frontKind === "drawers" && drawers > 0 && facadeFactor > 0) {
+      const bayFws = distributeCuts(w, bays, gapLeft, gapRight, gapBetween, modCode, "ширина фасадов ящиков");
+      const drwFacCounts = new Map();
+      for (let i = 0; i < bays; i++) {
+        const dc = drawersByBay[i];
+        if (dc <= 0) continue;
+        const fw = bayFws[i];
+        const drwHeights = distributeCuts(hFront, dc, gapTop, gapBottom, gapBetween, modCode, "высота фасадов ящиков");
+        for (const fh of drwHeights) {
+          const keyWh = `${fw}|${fh}`;
+          const prev = drwFacCounts.get(keyWh);
+          if (prev) prev.cnt += qty;
+          else drwFacCounts.set(keyWh, { fw, fh, cnt: qty });
+        }
+      }
+      for (const entry of drwFacCounts.values()) {
+        const [a] = addPanel(
+          "Фасад ящика", "facade", facadeInfo.name, facadeBom,
+          entry.fw, entry.fh, facadeT, entry.cnt
+        );
+        modFacadeM2 += a;
+      }
+    } else if (frontKind === "panel" && facadeFactor > 0) {
+      const [a] = addPanel(
+        "Стеновая панель / ниша", "facade", facadeInfo.name, facadeBom,
+        w, hFront, facadeT, qty
+      );
+      modFacadeM2 += a;
+    } else if (frontKind === "dishwasher" && facadeFactor > 0) {
+      const fw = distributeCuts(w, 1, gapLeft, gapRight, 0.0, modCode, "ширина фасада ПММ")[0];
+      const fh = distributeCuts(hFront, 1, gapTop, gapBottom, 0.0, modCode, "высота фасада ПММ")[0];
+      const [a] = addPanel(
+        "Фасад ПММ", "facade", facadeInfo.name, facadeBom,
+        fw, fh, facadeT, qty
+      );
+      modFacadeM2 += a;
+      addPanel("Цоколь (участок ПММ)", "plinth", exPlinth.name, exPlinth.bom_code, w, plinthH, t, qty);
+    } else if (frontKind === "fixed_front" && facadeFactor > 0) {
+      const fw = distributeCuts(w, 1, gapLeft, gapRight, 0.0, modCode, "ширина фасада")[0];
+      const fh = distributeCuts(hFront, 1, gapTop, gapBottom, 0.0, modCode, "высота фасада")[0];
+      const [a] = addPanel(
+        "Фасад", "facade", facadeInfo.name, facadeBom,
+        fw, fh, facadeT, qty
+      );
+      modFacadeM2 += a;
+    }
+
+    if (visibleSides > 0) {
+      const [a, e2] = addPanel(
+        "Видимая боковина (в цвет фасада)", "facade", facadeInfo.name, facadeBom,
+        d, h, facadeT, visibleSides * qty, 2 * (d + h)
+      );
+      modFacadeM2 += a;
+      modEdge2mmM += e2;
+    }
+
+    modLdspM2 = r3(modLdspM2);
+    modHdfM2 = r3(modHdfM2);
+    modEdge2mmM = r2(modEdge2mmM);
+    modEdge04mmM = r2(modEdge04mmM);
+    const modEdgeTotalM = r2(modEdge2mmM + modEdge04mmM);
+    modFacadeM2 = r3(modFacadeM2);
+    modGlassM2 = r3(modGlassM2);
+    modMirrorM2 = r3(modMirrorM2);
+
+    const fastPerJoint = d > fastDeepD ? fastDeep : fastShallow;
+    let jointsPerUnit = 0;
+    let sideJointsPerSide = 0;
+    if (frontKind === "dishwasher" && !hasSides) {
+      jointsPerUnit = 0;
+      sideJointsPerSide = 0;
+    } else if (hasSides) {
+      if (hasBottom) jointsPerUnit += 2;
+      if (topKind === "full") jointsPerUnit += 2;
+      else if (topKind === "rails") jointsPerUnit += 4;
+      else if (topKind === "rear_rail") jointsPerUnit += 2;
+      if (partitionsPerUnit > 0) {
+        const topPartJoints = topKind === "rails" ? 2 : ((topKind === "full" || topKind === "rear_rail") ? 1 : 0);
+        const partJointsEach = (hasBottom ? 1 : 0) + topPartJoints;
+        jointsPerUnit += partJointsEach * partitionsPerUnit;
+      }
+      if (backKind === "ldsp") jointsPerUnit += 4;
+      sideJointsPerSide = (hasBottom ? 1 : 0)
+        + ((topKind === "full" || topKind === "rear_rail") ? 1 : (topKind === "rails" ? 2 : 0))
+        + (backKind === "ldsp" ? 1 : 0);
+    } else {
+      jointsPerUnit = 2;
+      sideJointsPerSide = 0;
+    }
+    jointsPerUnit += 2 * visibleSides;
+    jointsPerUnit += 2 * drawersPerUnit;
+    const fastenersCnt = jointsPerUnit * fastPerJoint * qty;
+
+    let confirmatPoints = 0;
+    let camPoints = 0;
+    let customFastenerPoints = 0;
+    if (fastenerKey === "italian_cam") {
+      camPoints = fastenersCnt;
+    } else if (fastenerKey === "confirmat") {
+      if (visibleSides > 0 && PB.fasteners.italian_cam) {
+        const camJointsPerUnit = Math.min(jointsPerUnit, visibleSides * (sideJointsPerSide + 2));
+        camPoints = camJointsPerUnit * fastPerJoint * qty;
+        confirmatPoints = fastenersCnt - camPoints;
+      } else {
+        confirmatPoints = fastenersCnt;
+      }
+    } else {
+      customFastenerPoints = fastenersCnt;
+    }
+
+    const ldspMatCost = modLdspM2 * ldspPriceM2;
+    const cutCost = modLdspM2 * Number(corpus.cut_per_m2);
+    const hdfCost = modHdfM2 * Number(exHdf.price);
+    const edge2mmCost = modEdge2mmM * Number(corpus.edge_2mm_pm);
+    const edge04mmCost = modEdge04mmM * Number(corpus.edge_1mm_pm);
+    const confirmatPtsCost = confirmatPoints * Number(fastenerConf.price_per_point);
+    const camPtsCost = camPoints * Number(fastenerCam.price_per_point);
+    const customFastenerPtsCost = customFastenerPoints * Number(fastener.price_per_point);
+    const fastenerPtsCost = confirmatPtsCost + camPtsCost + customFastenerPtsCost;
+
+    let drillPerMod;
+    if (fastenersCnt === 0 && !hasSides) {
+      drillPerMod = 0.0;
+    } else if (fastenerKey === "confirmat" && fastenersCnt > 0 && camPoints > 0) {
+      const camShare = camPoints / fastenersCnt;
+      drillPerMod = Number(fastenerConf.drilling_per_module) * (1.0 - camShare) + Number(fastenerCam.drilling_per_module) * camShare;
+    } else {
+      drillPerMod = Number(fastener.drilling_per_module);
+    }
+    const drillingCost = drillPerMod * qty;
+    const facadeCost = modFacadeM2 * Number(facadeInfo.price_m2);
+    const modAluCost = modAluProfileM * Number(gl.alu_profile_pm);
+    const modGlassCost = modGlassM2 * Number(gl.glass_m2);
+    const vitrineCost = modAluCost + modGlassCost;
+    const mirrorCost = modMirrorM2 * Number(exMirror.price);
+
+    const strCost = straighteners * Number(exStr.price);
+    const shlfSupCost = shelfSupports * Number(exShlfSup.price);
+    const legsCost = legs * Number(exLeg.price);
+    const wallHangerCost = wallHangers * Number(exWallHanger.price);
+    const mountingRailCost = mountingRailM * Number(exMountRail.price);
+    const rodCost = rodsM * Number(exRodPm.price);
+    const rodFlgCost = rodFlanges * Number(exRodFlg.price);
+    const wideReinfCost = wideReinf * Number(exDrwReinf.price);
+    const handlesCost = handles * Number(exHandle.price);
+
+    const hingeL = hinges * Number(hwLow.hinge_soft);
+    const hingeH = hinges * Number(hwHigh.hinge_soft);
+    const drwL = drawers * Number(hwLow.drawer_box) * runnerMult;
+    const drwH = drawers * Number(hwHigh.drawer_box) * runnerMult;
+    const liftL = lifts * Number(hwLow.lift_mech) * aventosCoeff;
+    const liftH = lifts * Number(hwHigh.lift_mech) * aventosCoeff;
+    const dryL = hasDry ? (qty * Number(hwLow.dry_rack)) : 0.0;
+    const dryH = hasDry ? (qty * Number(hwHigh.dry_rack)) : 0.0;
+
+    const hwL = hingeL + drwL + liftL + dryL;
+    const hwH = hingeH + drwH + liftH + dryH;
+    const nonHw = ldspMatCost + cutCost + hdfCost + edge2mmCost + edge04mmCost
+      + fastenerPtsCost + drillingCost + facadeCost + vitrineCost + mirrorCost
+      + strCost + shlfSupCost + legsCost + wallHangerCost + mountingRailCost
+      + rodCost + rodFlgCost + wideReinfCost + handlesCost;
+
+    if (drawers > 0 && runnerLengthMm > 0) {
+      runnerCountsByLength.set(runnerLengthMm, (runnerCountsByLength.get(runnerLengthMm) || 0) + drawers);
+      for (const [loadKg, cntU] of drawersByLoadClass.entries()) {
+        const cntTot = cntU * qty;
+        const rk = `${runnerLengthMm}|${loadKg}`;
+        let racc = runnerBomAcc.get(rk);
+        if (!racc) {
+          racc = { rlen: runnerLengthMm, loadKg: loadKg, qty: 0, low: 0.0, high: 0.0 };
+          runnerBomAcc.set(rk, racc);
+        }
+        racc.qty += cntTot;
+        racc.low += cntTot * Number(hwLow.drawer_box) * runnerMult;
+        racc.high += cntTot * Number(hwHigh.drawer_box) * runnerMult;
+      }
+    }
+
+    if (lifts > 0) {
+      if (aventosModel) {
+        let avAcc = aventosBomAcc.get(aventosModel);
+        if (!avAcc) {
+          avAcc = { qty: 0, low: 0.0, high: 0.0 };
+          aventosBomAcc.set(aventosModel, avAcc);
+        }
+        avAcc.qty += lifts;
+        avAcc.low += liftL;
+        avAcc.high += liftH;
+      } else {
+        fallbackLiftsCnt += lifts;
+        fallbackLiftsLow += liftL;
+        fallbackLiftsHigh += liftH;
+      }
+    }
+
+    if (modGlassM2 > 0) {
+      const gBom = gl.bom_code || `GLS-${glassKey.toUpperCase()}`;
+      let gAcc = glassBomAcc.get(gBom);
+      if (!gAcc) {
+        gAcc = { name: gl.name, m2: 0.0, cost: 0.0 };
+        glassBomAcc.set(gBom, gAcc);
+      }
+      gAcc.m2 += modGlassM2;
+      gAcc.cost += modGlassCost;
+    }
+    if (modAluProfileM > 0) aluProfileCostTotal += modAluCost;
+
+    totals.ldsp_m2 += modLdspM2;
+    totals.hdf_m2 += modHdfM2;
+    totals.edge_2mm_m += modEdge2mmM;
+    totals.edge_04mm_m += modEdge04mmM;
+    totals.edge_m += modEdgeTotalM;
+    totals.facade_m2 += modFacadeM2;
+    totals.glass_m2 += modGlassM2;
+    totals.alu_profile_m += modAluProfileM;
+    totals.mirror_m2 += modMirrorM2;
+    totals.fastener_points += fastenersCnt;
+    totals.confirmat_points += confirmatPoints;
+    totals.cam_points += camPoints;
+    totals.custom_fastener_points += customFastenerPoints;
+    totals.doors += doors;
+    totals.partitions += partitionsPerUnit * qty;
+    totals.shelves += shelves;
+    totals.hinges += hinges;
+    totals.handles += handles;
+    totals.drawers += drawers;
+    totals.lifts += lifts;
+    totals.dry_racks += hasDry ? qty : 0;
+    totals.straighteners += straighteners;
+    totals.shelf_supports += shelfSupports;
+    totals.legs += legs;
+    totals.wall_hangers += wallHangers;
+    totals.mounting_rail_m += mountingRailM;
+    totals.rods_m += rodsM;
+    totals.rod_flanges += rodFlanges;
+    totals.wide_drawer_reinforcements += wideReinf;
+    totals.modules_count += qty;
+    if (drillingCost > 0) totals.drilled_modules_count += qty;
+
+    totals.ldsp_mat_cost += ldspMatCost;
+    totals.cut_cost += cutCost;
+    totals.hdf_cost += hdfCost;
+    totals.edge_2mm_cost += edge2mmCost;
+    totals.edge_04mm_cost += edge04mmCost;
+    totals.fastener_pts_cost += fastenerPtsCost;
+    totals.confirmat_pts_cost += confirmatPtsCost;
+    totals.cam_pts_cost += camPtsCost;
+    totals.custom_fastener_pts_cost += customFastenerPtsCost;
+    totals.drilling_cost += drillingCost;
+    totals.handles_cost += handlesCost;
+    if (useAccent) {
+      totals.facade_cost_accent += facadeCost;
+      totals.facade_m2_accent += modFacadeM2;
+    } else {
+      totals.facade_cost_primary += facadeCost;
+      totals.facade_m2_primary += modFacadeM2;
+    }
+    totals.mirror_cost += mirrorCost;
+    totals.straightener_cost += strCost;
+    totals.shelf_support_cost += shlfSupCost;
+    totals.legs_cost += legsCost;
+    totals.wall_hanger_cost += wallHangerCost;
+    totals.mounting_rail_cost += mountingRailCost;
+    totals.rod_cost += rodCost;
+    totals.rod_flange_cost += rodFlgCost;
+    totals.wide_reinf_cost += wideReinfCost;
+    totals.hinge_low_cost += hingeL;
+    totals.hinge_high_cost += hingeH;
+    totals.lift_low_cost += liftL;
+    totals.lift_high_cost += liftH;
+    totals.dry_low_cost += dryL;
+    totals.dry_high_cost += dryH;
+
+    if (!roomsAcc.has(roomName)) {
+      roomOrder.push(roomName);
+      roomsAcc.set(roomName, {
+        room: roomName, modules_count: 0, ldsp_m2: 0.0, facade_m2: 0.0, mirror_m2: 0.0,
+        drawers: 0, hinges: 0, cost_low_raw: 0.0, cost_high_raw: 0.0
+      });
+    }
+    const ra = roomsAcc.get(roomName);
+    ra.modules_count += qty;
+    ra.ldsp_m2 += modLdspM2;
+    ra.facade_m2 += modFacadeM2;
+    ra.mirror_m2 += modMirrorM2;
+    ra.drawers += drawers;
+    ra.hinges += hinges;
+    ra.cost_low_raw += nonHw + hwL;
+    ra.cost_high_raw += nonHw + hwH;
+
+    let doorSizeStr = "";
+    if (doorWidths.length > 0) {
+      const minDw = Math.min(...doorWidths);
+      const maxDw = Math.max(...doorWidths);
+      doorSizeStr = minDw === maxDw ? `${doorWidths[0]}x${hDoor}` : `${maxDw}/${minDw}x${hDoor}`;
+    }
+
+    const bomCode = tpl.bom_code || `MOD-${mtype.toUpperCase()}`;
+    lines.push({
+      index: idx,
+      code: modCode,
+      bom_code: bomCode,
+      room: roomName,
+      module_type: mtype,
+      label: mod.label || tpl.label,
+      qty: qty,
+      size_mm: `${w}x${h}x${d}`,
+      width_mm: w,
+      height_mm: h,
+      depth_mm: d,
+      facade_code: isMirror ? "mirror_panel" : (isVitrine ? "vitrine_alu" : facadeKey),
+      facade_name: isMirror ? exMirror.name : (isVitrine ? gl.name : facadeInfo.name),
+      doors: doors,
+      door_size_mm: doorSizeStr,
+      door_weight_kg: doorWeightKg,
+      aventos_type: aventosType,
+      aventos_lf: aventosLf,
+      aventos_model: aventosModel,
+      corpus_thickness_mm: t,
+      facade_thickness_mm: facadeT,
+      facade_damper_mm: facadeDamperMm,
+      double_top_hinge: doubleTopHinge,
+      hinge_plate_type: hingePlateType,
+      partitions: partitionsPerUnit * qty,
+      shelves: shelves,
+      shelves_by_bay: shelvesByBay,
+      shelf_clear_gaps_mm: shelfClearGapsMm,
+      shelf_clear_gap_mm: shelfClearGapMm,
+      shelf_supports: shelfSupports,
+      straighteners: straighteners,
+      legs: legs,
+      wall_hangers: wallHangers,
+      mounting_rail_m: r3(mountingRailM),
+      runner_length_mm: runnerLengthMm,
+      drawer_load_class_kg: drawerLoadClassKg,
+      wide_drawer_reinforcements: wideReinf,
+      rod_length_mm: rodLengthMm,
+      visible_sides: visibleSides,
+      confirmat_points: confirmatPoints,
+      cam_points: camPoints,
+      handles: handles,
+      drawers: drawers,
+      hinges: hinges,
+      lifts: lifts,
+      ldsp_m2: modLdspM2,
+      hdf_m2: modHdfM2,
+      edge_2mm_m: modEdge2mmM,
+      edge_04mm_m: modEdge04mmM,
+      facade_m2: modFacadeM2,
+      mirror_m2: modMirrorM2,
+      cost_low_raw: r2(nonHw + hwL),
+      cost_high_raw: r2(nonHw + hwH)
+    });
+  }
+
+  const ledM = r2(Math.max(0.0, Number(spec.led_m || 0.0)));
+  const ledDrivers = ledM > 0 ? Math.ceil(ledM / 5.0) : 0;
+  const ledStripCost = ledM * Number(exLedPm.price);
+  const ledDrvCost = ledDrivers * Number(exLedDrv.price);
+  const ledCost = r2(ledStripCost) + r2(ledDrvCost);
+
+  const tipOnCount = Math.max(specTipOn, sumModTipOn);
+  const tipOnLow = tipOnCount * Number(hwLow.tip_on_mech || 0.0);
+  const tipOnHigh = tipOnCount * Number(hwHigh.tip_on_mech || 0.0);
+
+  const milledCost = milledHandles ? (totals.facade_m2 * Number(exMilled.price)) : 0.0;
+
+  const layoutVal = String(spec.layout || "straight").trim();
+  const cbRaw = spec.corner_blends_count;
+  let cornerBlends = 0;
+  if (isSet(cbRaw)) cornerBlends = Math.max(0, pyInt(cbRaw));
+  else if (hasKitchenModules && layoutVal === "l_shape") cornerBlends = 1;
+  else if (hasKitchenModules && layoutVal === "u_shape") cornerBlends = 2;
+  const cornerBlendsCost = cornerBlends * Number(exCornerBlend.price);
+
+  const plinthM = r3(plinthMAcc);
+  const plinthClips = plinthClipsAcc;
+  const plinthSealM = plinthM;
+  const plinthCost = plinthM * Number(exPlinth.price);
+  const plinthClipsCost = plinthClips * Number(exPlinthClip.price);
+  const plinthSealCost = plinthSealM * Number(exPlinthSeal.price);
+
+  const backsplashM2 = r2(Math.max(0.0, Number(spec.backsplash_m2 || 0.0)));
+  const backsplashCost = backsplashM2 * Number(exBacksplash.price);
+  const wallPlinthM = r2(Math.max(0.0, Number(spec.wall_plinth_m || 0.0)));
+  const wallPlinthCost = wallPlinthM * Number(exWallPlinth.price);
+
+  const golaLRaw = spec.gola_l_m;
+  const golaCRaw = spec.gola_c_m;
+  const golaLM = isSet(golaLRaw) ? r2(Math.max(0.0, Number(golaLRaw))) : (golaProfile ? r2(autoGolaLM) : 0.0);
+  const golaCM = isSet(golaCRaw) ? r2(Math.max(0.0, Number(golaCRaw))) : (golaProfile ? r2(autoGolaCM) : 0.0);
+  const golaLCost = golaLM * Number(exGolaL.price);
+  const golaCCost = golaCM * Number(exGolaC.price);
+  const golaCost = r2(golaLCost) + r2(golaCCost);
+
+  const ctLenM = Math.max(0.0, Number(spec.countertop_length_mm || 0) / 1000.0);
+  const co = spec.cutouts || {};
+  const sinkCnt = Math.max(0, pyInt(co.sink || 0));
+  const hobCnt = Math.max(0, pyInt(co.hob || 0));
+  const euroCnt = Math.max(0, pyInt(co.euro_joints || 0));
+  const countertopCost = ctLenM * Number(ct.price_pm)
+    + sinkCnt * Number(ct.cutout_sink)
+    + hobCnt * Number(ct.cutout_hob)
+    + euroCnt * Number(ct.euro_joint);
+
+  const sheetsNeeded = totals.ldsp_m2 > 0 ? Math.ceil((totals.ldsp_m2 * wasteFactor) / sheetArea) : 0;
+  const bom = [];
+  function addBom(bomCode, category, name, unit, qtyVal, sumLow, sumHigh) {
+    bom.push({
+      bom_code: bomCode,
+      category: category,
+      name: name,
+      unit: unit,
+      qty: qtyVal,
+      sum_low: r2(sumLow),
+      sum_high: r2(sumHigh)
+    });
+  }
+
+  if (totals.ldsp_m2 > 0) {
+    addBom(corpusBom, "corpus", `${corpus.name} (материал с раскроем ~${sheetsNeeded} л.)`, "м2", r2(totals.ldsp_m2), totals.ldsp_mat_cost, totals.ldsp_mat_cost);
+    addBom("OP-CUT-LDSP", "operation", `Распил ЛДСП (${corpus.name})`, "м2", r2(totals.ldsp_m2), totals.cut_cost, totals.cut_cost);
+  }
+  if (totals.hdf_m2 > 0) {
+    addBom(exHdf.bom_code, "hdf", exHdf.name, exHdf.unit, r2(totals.hdf_m2), totals.hdf_cost, totals.hdf_cost);
+  }
+  if (totals.edge_2mm_m > 0) {
+    addBom(`${corpusBom}-EDGE-2MM`, "edge_2mm", `Кромка ПВХ 2 мм видимая (${corpus.name})`, "п.м.", r1(totals.edge_2mm_m), totals.edge_2mm_cost, totals.edge_2mm_cost);
+  }
+  if (totals.edge_04mm_m > 0) {
+    addBom(`${corpusBom}-EDGE-04MM`, "edge_04mm", `Кромка ПВХ 0.4/1 мм скрытая (${corpus.name})`, "п.м.", r1(totals.edge_04mm_m), totals.edge_04mm_cost, totals.edge_04mm_cost);
+  }
+  if (totals.confirmat_points > 0) {
+    addBom(fastenerConf.bom_code || "FST-CONF", "fastener", fastenerConf.name, "точек", totals.confirmat_points, totals.confirmat_pts_cost, totals.confirmat_pts_cost);
+  }
+  if (totals.cam_points > 0) {
+    addBom(fastenerCam.bom_code || "FST-CAM-IT", "fastener", fastenerCam.name, "точек", totals.cam_points, totals.cam_pts_cost, totals.cam_pts_cost);
+  }
+  if (totals.custom_fastener_points > 0) {
+    addBom(fastener.bom_code || `FST-${fastenerKey.toUpperCase()}`, "fastener", fastener.name, "точек", totals.custom_fastener_points, totals.custom_fastener_pts_cost, totals.custom_fastener_pts_cost);
+  }
+  if (totals.drilled_modules_count > 0 && totals.drilling_cost > 0) {
+    addBom("OP-DRILL", "operation", `Присадка / ЧПУ-сверление (${fastener.name})`, "мод", totals.drilled_modules_count, totals.drilling_cost, totals.drilling_cost);
+  }
+  if (totals.facade_m2_primary > 0) {
+    addBom(primaryFacade.bom_code || `FAC-${primaryFacadeKey.toUpperCase()}`, "facade", primaryFacade.name, "м2", r2(totals.facade_m2_primary), totals.facade_cost_primary, totals.facade_cost_primary);
+  }
+  if (accentFacade && totals.facade_m2_accent > 0) {
+    addBom(accentFacade.bom_code || `FAC-${accentFacadeKey.toUpperCase()}`, "facade_accent", accentFacade.name, "м2", r2(totals.facade_m2_accent), totals.facade_cost_accent, totals.facade_cost_accent);
+  }
+
+  for (const gCode of Array.from(glassBomAcc.keys()).sort()) {
+    const gAcc = glassBomAcc.get(gCode);
+    addBom(gCode, "glass", gAcc.name, "м2", r2(gAcc.m2), gAcc.cost, gAcc.cost);
+  }
+  if (totals.alu_profile_m > 0) {
+    addBom("GLS-ALU-PROF", "glass_profile", "Алюминиевый профиль витрин", "п.м.", r1(totals.alu_profile_m), aluProfileCostTotal, aluProfileCostTotal);
+  }
+
+  if (totals.mirror_m2 > 0) {
+    addBom(exMirror.bom_code || "OPT-MIR-M2", "mirror", exMirror.name, "м2", r2(totals.mirror_m2), totals.mirror_cost, totals.mirror_cost);
+  }
+  if (ledM > 0) {
+    addBom(exLedPm.bom_code || "OPT-LED-PM", "led", exLedPm.name, "п.м.", ledM, ledStripCost, ledStripCost);
+    addBom(exLedDrv.bom_code || "OPT-LED-DRV", "led", exLedDrv.name, "шт", ledDrivers, ledDrvCost, ledDrvCost);
+  }
+  if (milledHandles && totals.facade_m2 > 0) {
+    addBom(exMilled.bom_code || "OPT-MILL-HND", "handles", exMilled.name, "м2", r2(totals.facade_m2), milledCost, milledCost);
+  }
+  if (golaLM > 0) {
+    addBom(exGolaL.bom_code || "OPT-GOLA-L", "handles", exGolaL.name, exGolaL.unit, golaLM, golaLCost, golaLCost);
+  }
+  if (golaCM > 0) {
+    addBom(exGolaC.bom_code || "OPT-GOLA-C", "handles", exGolaC.name, exGolaC.unit, golaCM, golaCCost, golaCCost);
+  }
+
+  if (totals.hinges > 0) {
+    addBom("HW-HINGE", "hardware", `Петли с доводчиком (${hwLow.short_name} / ${hwHigh.short_name})`, "шт", totals.hinges, totals.hinge_low_cost, totals.hinge_high_cost);
+  }
+  const sortedRunners = Array.from(runnerBomAcc.values()).sort((a, b) => (a.rlen - b.rlen) || (a.loadKg - b.loadKg));
+  for (const racc of sortedRunners) {
+    addBom(
+      `HW-RUN-${racc.rlen}-${racc.loadKg}KG`,
+      "hardware",
+      `Направляющие / ящик L=${racc.rlen} мм, нагрузка ${racc.loadKg} кг (${hwLow.short_name} / ${hwHigh.short_name})`,
+      "компл",
+      racc.qty,
+      racc.low,
+      racc.high
+    );
+  }
+  for (const avModel of Array.from(aventosBomAcc.keys()).sort()) {
+    const avAcc = aventosBomAcc.get(avModel);
+    addBom(
+      `HW-${avModel}`,
+      "hardware",
+      `Подъёмный механизм ${avModel} (${hwLow.short_name} / ${hwHigh.short_name})`,
+      "шт",
+      avAcc.qty,
+      avAcc.low,
+      avAcc.high
+    );
+  }
+  if (fallbackLiftsCnt > 0) {
+    addBom("HW-LIFT", "hardware", `Подъёмные механизмы (${hwLow.short_name} / ${hwHigh.short_name})`, "шт", fallbackLiftsCnt, fallbackLiftsLow, fallbackLiftsHigh);
+  }
+  if (totals.dry_racks > 0) {
+    addBom("HW-DRY", "hardware", `Сушки для посуды (${hwLow.short_name} / ${hwHigh.short_name})`, "шт", totals.dry_racks, totals.dry_low_cost, totals.dry_high_cost);
+  }
+  if (tipOnCount > 0) {
+    addBom("HW-TIPON", "hardware", `Механизмы Tip-On (${hwLow.short_name} / ${hwHigh.short_name})`, "шт", tipOnCount, tipOnLow, tipOnHigh);
+  }
+
+  if (totals.straighteners > 0) addBom(exStr.bom_code, "hardware_elastic", exStr.name, exStr.unit, totals.straighteners, totals.straightener_cost, totals.straightener_cost);
+  if (totals.shelf_supports > 0) addBom(exShlfSup.bom_code, "hardware_elastic", exShlfSup.name, exShlfSup.unit, totals.shelf_supports, totals.shelf_support_cost, totals.shelf_support_cost);
+  if (totals.legs > 0) addBom(exLeg.bom_code, "hardware_elastic", exLeg.name, exLeg.unit, totals.legs, totals.legs_cost, totals.legs_cost);
+  if (totals.wall_hangers > 0) addBom(exWallHanger.bom_code, "hardware_elastic", exWallHanger.name, exWallHanger.unit, totals.wall_hangers, totals.wall_hanger_cost, totals.wall_hanger_cost);
+  if (totals.mounting_rail_m > 0) addBom(exMountRail.bom_code, "hardware_elastic", exMountRail.name, exMountRail.unit, r3(totals.mounting_rail_m), totals.mounting_rail_cost, totals.mounting_rail_cost);
+  if (totals.rods_m > 0) addBom(exRodPm.bom_code, "hardware_elastic", exRodPm.name, exRodPm.unit, r2(totals.rods_m), totals.rod_cost, totals.rod_cost);
+  if (totals.rod_flanges > 0) addBom(exRodFlg.bom_code, "hardware_elastic", exRodFlg.name, exRodFlg.unit, totals.rod_flanges, totals.rod_flange_cost, totals.rod_flange_cost);
+  if (totals.wide_drawer_reinforcements > 0) addBom(exDrwReinf.bom_code, "hardware_elastic", exDrwReinf.name, exDrwReinf.unit, totals.wide_drawer_reinforcements, totals.wide_reinf_cost, totals.wide_reinf_cost);
+  if (totals.handles > 0) addBom(exHandle.bom_code, "handles", exHandle.name, exHandle.unit, totals.handles, totals.handles_cost, totals.handles_cost);
+  if (cornerBlends > 0) addBom(exCornerBlend.bom_code, "periphery", exCornerBlend.name, exCornerBlend.unit, cornerBlends, cornerBlendsCost, cornerBlendsCost);
+  if (plinthM > 0) addBom(exPlinth.bom_code, "periphery", exPlinth.name, exPlinth.unit, plinthM, plinthCost, plinthCost);
+  if (plinthClips > 0) addBom(exPlinthClip.bom_code, "periphery", exPlinthClip.name, exPlinthClip.unit, plinthClips, plinthClipsCost, plinthClipsCost);
+  if (plinthSealM > 0) addBom(exPlinthSeal.bom_code, "periphery", exPlinthSeal.name, exPlinthSeal.unit, plinthSealM, plinthSealCost, plinthSealCost);
+  if (backsplashM2 > 0) addBom(exBacksplash.bom_code, "periphery", exBacksplash.name, exBacksplash.unit, backsplashM2, backsplashCost, backsplashCost);
+  if (wallPlinthM > 0) addBom(exWallPlinth.bom_code, "periphery", exWallPlinth.name, exWallPlinth.unit, wallPlinthM, wallPlinthCost, wallPlinthCost);
+
+  if (ctLenM > 0) {
+    addBom(ct.bom_code || `CT-${ctKey.toUpperCase()}`, "countertop", ct.name, "п.м.", r2(ctLenM), countertopCost, countertopCost);
+  } else if (countertopCost > 0) {
+    const opsCnt = sinkCnt + hobCnt + euroCnt;
+    addBom(
+      `${ct.bom_code || `CT-${ctKey.toUpperCase()}`}-OPS`,
+      "countertop",
+      `Вырезы и стыки столешницы (${ct.name})`,
+      "опер",
+      opsCnt,
+      countertopCost,
+      countertopCost
+    );
+  }
+
+  const bomNoCtLow = r2(bom.filter(r => r.category !== "countertop").reduce((s, r) => s + r.sum_low, 0));
+  const bomNoCtHigh = r2(bom.filter(r => r.category !== "countertop").reduce((s, r) => s + r.sum_high, 0));
+  const bomCtCost = r2(bom.filter(r => r.category === "countertop").reduce((s, r) => s + r.sum_low, 0));
+  const bomHwLow = r2(bom.filter(r => r.category === "hardware").reduce((s, r) => s + r.sum_low, 0));
+  const bomHwHigh = r2(bom.filter(r => r.category === "hardware").reduce((s, r) => s + r.sum_high, 0));
+  const totalCostLow = r2(bomNoCtLow + bomCtCost);
+  const totalCostHigh = r2(bomNoCtHigh + bomCtCost);
+
+  const marginTurnkey = 1.0 + Number(meta.margin_turnkey_pct) / 100.0;
+  const marginCut = 1.0 + Number(meta.margin_cut_drill_pct) / 100.0;
+  const delivPct = Number(meta.delivery_mount_pct) / 100.0;
+  const delivMin = Number(meta.delivery_mount_min);
+  const engFee = Number(meta.design_engineering_fee);
+
+  function mkPkg(noCtCost, totalRawCost, hwCost, hwInfo) {
+    const cutSubtotal = noCtCost * marginCut + engFee;
+    const prodTurnkey = totalRawCost * marginTurnkey + engFee;
+    const deliveryMount = Math.max(delivMin, prodTurnkey * delivPct);
+    const turnkeyTotal = prodTurnkey + deliveryMount;
+    const acc = Number(meta.accuracy_target_pct) / 100.0;
+    return {
+      bom_code: hwInfo.bom_code || "",
+      hardware_name: hwInfo.name,
+      hardware_short: hwInfo.short_name,
+      hardware_why: hwInfo.why,
+      cost_raw: r2(totalRawCost),
+      hardware_cost_raw: round10(hwCost),
+      turnkey_total: round10(turnkeyTotal),
+      turnkey_min: round10(turnkeyTotal * (1.0 - acc)),
+      turnkey_max: round10(turnkeyTotal * (1.0 + acc)),
+      delivery_mount: round10(deliveryMount),
+      cut_and_drill_total: round10(cutSubtotal)
+    };
+  }
+
+  const pkgLow = mkPkg(bomNoCtLow, totalCostLow, bomHwLow, hwLow);
+  const pkgHigh = mkPkg(bomNoCtHigh, totalCostHigh, bomHwHigh, hwHigh);
+
+  const sumRoomsLow = roomOrder.reduce((s, r) => s + roomsAcc.get(r).cost_low_raw, 0);
+  const sumRoomsHigh = roomOrder.reduce((s, r) => s + roomsAcc.get(r).cost_high_raw, 0);
+  const roomSubtotals = roomOrder.map(rname => {
+    const ra = roomsAcc.get(rname);
+    const shareL = sumRoomsLow > 0 ? (ra.cost_low_raw / sumRoomsLow) : 0.0;
+    const shareH = sumRoomsHigh > 0 ? (ra.cost_high_raw / sumRoomsHigh) : 0.0;
+    return {
+      room: rname,
+      modules_count: ra.modules_count,
+      ldsp_m2: r2(ra.ldsp_m2),
+      facade_m2: r2(ra.facade_m2),
+      mirror_m2: r2(ra.mirror_m2),
+      drawers: ra.drawers,
+      hinges: ra.hinges,
+      cost_low_raw: r2(ra.cost_low_raw),
+      cost_high_raw: r2(ra.cost_high_raw),
+      turnkey_low: round10(pkgLow.turnkey_total * shareL),
+      turnkey_high: round10(pkgHigh.turnkey_total * shareH)
+    };
+  });
+
+  const deltaAmount = pkgHigh.turnkey_total - pkgLow.turnkey_total;
+  const deltaPct = pkgLow.turnkey_total > 0 ? r1((deltaAmount / pkgLow.turnkey_total) * 100.0) : 0.0;
+
+  const runnerCountsObj = {};
+  for (const k of Array.from(runnerCountsByLength.keys()).sort((a, b) => a - b)) {
+    runnerCountsObj[String(k)] = runnerCountsByLength.get(k);
+  }
+
+  return {
+    currency: meta.currency,
+    currency_symbol: meta.currency_symbol,
+    accuracy_target_pct: Number(meta.accuracy_target_pct),
+    project_title: spec.project_title || "Мебель по модульной спецификации",
+    layout: spec.layout || "straight",
+    wall_lengths_mm: spec.wall_lengths_mm || [],
+    materials: {
+      corpus: { code: corpusKey, ...corpus },
+      fastener: { code: fastenerKey, ...fastener },
+      primary_facade: { code: primaryFacadeKey, ...primaryFacade },
+      accent_facade: accentFacade ? { code: accentFacadeKey, ...accentFacade } : null,
+      countertop: {
+        code: ctKey,
+        length_m: r2(ctLenM),
+        cutouts: { sink: sinkCnt, hob: hobCnt, euro_joints: euroCnt },
+        cost_raw: round10(bomCtCost),
+        ...ct
+      }
+    },
+    options: {
+      led_m: ledM,
+      led_drivers: ledDrivers,
+      led_cost_raw: round10(ledCost),
+      tip_on_count: tipOnCount,
+      tip_on_low_raw: round10(tipOnLow),
+      tip_on_high_raw: round10(tipOnHigh),
+      milled_handles: milledHandles,
+      milled_handles_cost_raw: round10(milledCost),
+      gola_profile: golaProfile,
+      gola_l_m: golaLM,
+      gola_c_m: golaCM,
+      gola_cost_raw: round10(golaCost),
+      corner_blends_count: cornerBlends,
+      backsplash_m2: backsplashM2,
+      wall_plinth_m: wallPlinthM,
+      handles_count: totals.handles,
+      mirror_m2: r2(totals.mirror_m2),
+      mirror_cost_raw: round10(totals.mirror_cost)
+    },
+    metrics: {
+      modules_count: totals.modules_count,
+      ldsp_m2: r2(totals.ldsp_m2),
+      ldsp_sheets: sheetsNeeded,
+      hdf_m2: r2(totals.hdf_m2),
+      edge_m: r1(totals.edge_m),
+      edge_2mm_m: r1(totals.edge_2mm_m),
+      edge_04mm_m: r1(totals.edge_04mm_m),
+      facade_m2: r2(totals.facade_m2),
+      glass_m2: r2(totals.glass_m2),
+      alu_profile_m: r1(totals.alu_profile_m),
+      mirror_m2: r2(totals.mirror_m2),
+      led_m: ledM,
+      led_drivers: ledDrivers,
+      tip_on_count: tipOnCount,
+      fastener_points: totals.fastener_points,
+      confirmat_points: totals.confirmat_points,
+      cam_points: totals.cam_points,
+      doors: totals.doors,
+      partitions: totals.partitions,
+      shelves: totals.shelves,
+      hinges: totals.hinges,
+      handles: totals.handles,
+      drawers: totals.drawers,
+      lifts: totals.lifts,
+      straighteners: totals.straighteners,
+      shelf_supports: totals.shelf_supports,
+      legs: totals.legs,
+      wall_hangers: totals.wall_hangers,
+      mounting_rail_m: r3(totals.mounting_rail_m),
+      gola_l_m: golaLM,
+      gola_c_m: golaCM,
+      plinth_m: plinthM,
+      plinth_clips: plinthClips,
+      plinth_seal_m: plinthSealM,
+      corner_blends: cornerBlends,
+      backsplash_m2: backsplashM2,
+      wall_plinth_m: wallPlinthM,
+      rods_m: r2(totals.rods_m),
+      rod_flanges: totals.rod_flanges,
+      wide_drawer_reinforcements: totals.wide_drawer_reinforcements,
+      runner_counts_by_length: runnerCountsObj
+    },
+    packages: {
+      low: pkgLow,
+      high: pkgHigh,
+      hardware_delta: round10(deltaAmount),
+      hardware_delta_pct: deltaPct
+    },
+    room_subtotals: roomSubtotals,
+    cutlist: cutlist,
+    bom: bom,
+    lines: lines,
+    questions_to_clarify: spec.questions_to_clarify || [],
+    notes: spec.notes || ""
+  };
+}
+
+function formatTgCard(est) {
+  const cur = est.currency_symbol;
+  const m = est.metrics;
+  const mats = est.materials;
+  const opts = est.options || {};
+  const pL = est.packages.low;
+  const pH = est.packages.high;
+  const walls = (est.wall_lengths_mm && est.wall_lengths_mm.length)
+    ? est.wall_lengths_mm.map(w => `${w} мм`).join(" + ")
+    : "по модулям";
+
+  const edgeDetail = `кромка ${m.edge_m} п.м. (2 мм: ${m.edge_2mm_m || 0} п.м. / 0.4 мм: ${m.edge_04mm_m || 0} п.м.)`;
+  const lines = [
+    `ЧЕРНОВИК КП | ${COMPANY.name}`,
+    `Проект: ${est.project_title} (${walls})`,
+    ``,
+    `МАТЕРИАЛЫ И КОНСТРУКТИВ:`,
+    `- Корпус: ${mats.corpus.name} [${mats.corpus.class_label}] — ${m.ldsp_m2} м2 (~${m.ldsp_sheets} л.), ${edgeDetail}`
+  ];
+  if ((m.hdf_m2 || 0) > 0) lines.push(`- Задние стенки / дно ящиков (ХДФ 3 мм): ${m.hdf_m2} м2`);
+  lines.push(`- Крепеж: ${mats.fastener.name} (${m.fastener_points} точек)`);
+  lines.push(`- Основной фасад: ${mats.primary_facade.name} — ${m.facade_m2} м2`);
+  if (mats.accent_facade) lines.push(`- Акцентный фасад: ${mats.accent_facade.name}`);
+  if (m.glass_m2 > 0) lines.push(`- Витрины: алюминиевый профиль ${m.alu_profile_m} п.м., стекло ${m.glass_m2} м2`);
+  if ((m.mirror_m2 || 0) > 0) lines.push(`- Встроенные зеркала: ${m.mirror_m2} м2`);
+  if ((opts.led_m || 0) > 0) lines.push(`- Врезная LED-подсветка: ${opts.led_m} п.м. (блоков питания: ${opts.led_drivers} шт.)`);
+  if ((opts.tip_on_count || 0) > 0) lines.push(`- Открывание от нажатия (Tip-On): ${opts.tip_on_count} шт.`);
+  if (opts.milled_handles) lines.push(`- Ручки: фрезерованные / интегрированные в МДФ`);
+  if ((opts.gola_l_m || 0) > 0 || (opts.gola_c_m || 0) > 0) lines.push(`- Профиль GOLA: L=${opts.gola_l_m || 0} п.м., C=${opts.gola_c_m || 0} п.м.`);
+  if ((m.handles || 0) > 0) lines.push(`- Лицевые ручки: ${m.handles} шт.`);
+  if (mats.countertop.length_m > 0) {
+    const co = mats.countertop.cutouts || {};
+    lines.push(`- Столешница: ${mats.countertop.name} — ${mats.countertop.length_m} п.м. (вырезы: мойка ${co.sink || 0}, варочная ${co.hob || 0}, еврозапил ${co.euro_joints || 0})`);
+  }
+  lines.push(`- Модули: ${m.modules_count} шт. | Створки: ${m.doors || 0} | Ящики: ${m.drawers} шт. | Петли: ${m.hinges} шт. | Подъемники: ${m.lifts} шт.`);
+
+  const elasticParts = [];
+  if ((m.straighteners || 0) > 0) elasticParts.push(`выпрямители фасадов: ${m.straighteners} шт.`);
+  if ((m.legs || 0) > 0) elasticParts.push(`опоры: ${m.legs} шт.`);
+  if ((m.wall_hangers || 0) > 0) elasticParts.push(`навесы: ${m.wall_hangers} шт. (шина ${m.mounting_rail_m || 0} п.м.)`);
+  if ((m.rods_m || 0) > 0) elasticParts.push(`штанги: ${m.rods_m} п.м. (${m.rod_flanges || 0} фланцев)`);
+  if ((m.wide_drawer_reinforcements || 0) > 0) elasticParts.push(`усиления широких ящиков: ${m.wide_drawer_reinforcements} шт.`);
+  if (elasticParts.length) lines.push(`- Эластичная фурнитура: ${elasticParts.join(", ")}`);
+
+  const rooms = est.room_subtotals || [];
+  if (rooms.length > 1 || (rooms.length === 1 && rooms[0].room !== "Основное помещение")) {
+    lines.push(``);
+    lines.push(`ПО КОМНАТАМ (под ключ: GTV / Blum):`);
+    rooms.forEach(r => lines.push(`- ${r.room} (${r.modules_count} мод.): ${fmtNum(r.turnkey_low)} / ${fmtNum(r.turnkey_high)} ${cur}`));
+  }
+  lines.push(``);
+  lines.push(`СМЕТА В 2 ФУРНИТУРАХ (допуск +/-${Math.trunc(est.accuracy_target_pct)}% при неизменном ТЗ):`);
+  lines.push(`1) ${pL.hardware_short}:`);
+  lines.push(`   - Под ключ с монтажом: ${fmtNum(pL.turnkey_total)} ${cur} (вилка ${fmtNum(pL.turnkey_min)} - ${fmtNum(pL.turnkey_max)} ${cur})`);
+  if (COMPANY.show_cut_and_drill_mode) lines.push(`   - Комплект деталей (распил + кромка + присадка): ${fmtNum(pL.cut_and_drill_total)} ${cur}`);
+  lines.push(`2) ${pH.hardware_short}:`);
+  lines.push(`   - Под ключ с монтажом: ${fmtNum(pH.turnkey_total)} ${cur} (вилка ${fmtNum(pH.turnkey_min)} - ${fmtNum(pH.turnkey_max)} ${cur})`);
+  if (COMPANY.show_cut_and_drill_mode) lines.push(`   - Комплект деталей (распил + кромка + присадка): ${fmtNum(pH.cut_and_drill_total)} ${cur}`);
+  lines.push(`Разница по фурнитуре: +${fmtNum(est.packages.hardware_delta)} ${cur} (+${est.packages.hardware_delta_pct}%)`);
+  if (est.questions_to_clarify && est.questions_to_clarify.length) {
+    lines.push(``);
+    lines.push(`УТОЧНИТЬ У ЗАКАЗЧИКА ДО ФИНАЛЬНОГО ДОГОВОРА:`);
+    est.questions_to_clarify.forEach(q => lines.push(`- ${q}`));
+  }
+  return lines.join("\n");
+}
+
+
+function renderControls() {
+  // Corpus
+  const cWrap = document.getElementById("corpus-chips");
+  cWrap.innerHTML = "";
+  Object.entries(PB.corpus).forEach(([k, v]) => {
+    const b = document.createElement("button");
+    b.className = "chip" + (state.corpus === k ? " active" : "");
+    b.textContent = v.name.replace("ЛДСП ", "") + " · " + v.class_label.split(" ")[1];
+    b.onclick = () => { state.corpus = k; renderAll(); };
+    cWrap.appendChild(b);
+  });
+  document.getElementById("corpus-why").textContent = PB.corpus[state.corpus].why;
+
+  // Fasteners
+  const fWrap = document.getElementById("fastener-chips");
+  fWrap.innerHTML = "";
+  Object.entries(PB.fasteners).forEach(([k, v]) => {
+    const b = document.createElement("button");
+    b.className = "chip" + (state.fastener === k ? " active" : "");
+    b.textContent = k === "confirmat" ? "Конфирмант (стандарт)" : "Итальянская скрытая стяжка + ЧПУ";
+    b.onclick = () => { state.fastener = k; renderAll(); };
+    fWrap.appendChild(b);
+  });
+
+  // Facades
+  const facWrap = document.getElementById("facade-list");
+  facWrap.innerHTML = "";
+  Object.entries(PB.facades).forEach(([k, v]) => {
+    const enabled = COMPANY.enabled_facades ? COMPANY.enabled_facades.includes(k) : v.enabled_default;
+    if (!enabled) return;
+    const row = document.createElement("button");
+    row.className = "option-row" + (state.facade === k ? " active" : "");
+    const spName = document.createElement("span");
+    spName.style.textAlign = "left";
+    spName.style.fontSize = "12.5px";
+    spName.style.fontWeight = state.facade === k ? "600" : "500";
+    spName.textContent = v.name;
+    const spTier = document.createElement("span");
+    spTier.className = "option-meta";
+    spTier.textContent = v.tier;
+    row.appendChild(spName);
+    row.appendChild(spTier);
+    row.onclick = () => { state.facade = k; renderAll(); };
+    facWrap.appendChild(row);
+  });
+  document.getElementById("facade-why").textContent = PB.facades[state.facade].why;
+
+  // Countertops
+  const ctWrap = document.getElementById("ct-chips");
+  ctWrap.innerHTML = "";
+  Object.entries(PB.countertops).forEach(([k, v]) => {
+    if (k === "none") return;
+    const b = document.createElement("button");
+    b.className = "chip" + (state.countertop === k ? " active" : "");
+    b.textContent = v.name.split(" (")[0];
+    b.onclick = () => { state.countertop = k; renderAll(); };
+    ctWrap.appendChild(b);
+  });
+  document.getElementById("ct-why").textContent = PB.countertops[state.countertop].why;
+
+  document.getElementById("wrap-delivery-mode").classList.toggle("hidden", !COMPANY.show_cut_and_drill_mode);
+  document.getElementById("live-badge").textContent = COMPANY.live_api_base !== null ? "Live Vision API подключён" : "Демо-режим (пресеты)";
+}
+
+const BOM_CAT_LABELS = {
+  corpus: "Корпус",
+  hdf: "ХДФ 3 мм",
+  edge_2mm: "Кромка 2 мм",
+  edge_04mm: "Кромка 0.4",
+  fastener: "Крепёж",
+  operation: "Операция",
+  facade: "Фасад",
+  facade_accent: "Фасад акц.",
+  glass: "Стекло",
+  glass_profile: "Профиль",
+  mirror: "Зеркало",
+  led: "LED",
+  handles: "Ручки/GOLA",
+  hardware: "Фурнитура",
+  hardware_elastic: "Эласт. фурн.",
+  periphery: "Периферия",
+  countertop: "Столешница"
+};
+
+function addCell(tr, text, className = "") {
+  const td = document.createElement("td");
+  if (className) td.className = className;
+  td.textContent = String(text == null ? "" : text);
+  tr.appendChild(td);
+  return td;
+}
+
+function renderManagerTables(est) {
+  const cur = est.currency_symbol || "";
+  const lines = est.lines || [];
+  const bom = est.bom || [];
+  const pL = est.packages.low;
+  const pH = est.packages.high;
+
+  const metaEl = document.getElementById("mgr-elastic-meta");
+  if (metaEl) metaEl.textContent = `${lines.length} поз. • ${est.metrics.modules_count} мод.`;
+
+  const eBody = document.getElementById("mgr-elastic-body");
+  if (eBody) {
+    eBody.textContent = "";
+    lines.forEach(l => {
+      const tr = document.createElement("tr");
+      const qtyTag = l.qty > 1 ? ` ×${l.qty}` : "";
+      const doorsDrawers = `${l.doors || 0} / ${l.drawers || 0}`;
+      const weightTxt = l.door_weight_kg > 0 ? `${l.door_weight_kg}` : "—";
+      let hwTxt = "—";
+      if (l.aventos_model) {
+        hwTxt = `${l.aventos_model} (LF ${l.aventos_lf})`;
+        if (l.hinges > 0) hwTxt += ` + ${l.hinges} пет.`;
+      } else if (l.hinges > 0) {
+        hwTxt = `${l.hinges} пет.${l.double_top_hinge ? " (+верх)" : ""}`;
+      }
+      const shelfTxt = l.shelves > 0 ? `${l.shelves} (${l.shelf_clear_gap_mm} мм)` : "—";
+      const runTxt = l.runner_length_mm > 0 ? `L=${l.runner_length_mm} (${l.drawer_load_class_kg} кг)` : "—";
+      const strTxt = l.straighteners > 0 ? String(l.straighteners) : "—";
+      const edgeTxt = `${l.edge_2mm_m} / ${l.edge_04mm_m}`;
+      const hdfTxt = l.hdf_m2 > 0 ? String(l.hdf_m2) : "—";
+
+      addCell(tr, l.code, "num");
+      const tdMod = document.createElement("td");
+      tdMod.className = "wrap-cell";
+      tdMod.textContent = `${l.label || ""}${qtyTag}`;
+      const dimDiv = document.createElement("div");
+      dimDiv.className = "option-meta num";
+      dimDiv.textContent = `${l.size_mm || ""} мм`;
+      tdMod.appendChild(dimDiv);
+      tr.appendChild(tdMod);
+      addCell(tr, doorsDrawers, "num");
+      addCell(tr, weightTxt, "num");
+      addCell(tr, hwTxt);
+      addCell(tr, shelfTxt, "num");
+      addCell(tr, runTxt, "num");
+      addCell(tr, strTxt, "num");
+      addCell(tr, edgeTxt, "num");
+      addCell(tr, hdfTxt, "num");
+      eBody.appendChild(tr);
+    });
+  }
+
+  const bomMeta = document.getElementById("mgr-bom-meta");
+  if (bomMeta) bomMeta.textContent = `${bom.length} позиций`;
+  const lowHdr = document.getElementById("mgr-bom-low-hdr");
+  const highHdr = document.getElementById("mgr-bom-high-hdr");
+  if (lowHdr) lowHdr.textContent = `${pL.hardware_short}, ${cur}`;
+  if (highHdr) highHdr.textContent = `${pH.hardware_short}, ${cur}`;
+
+  const bBody = document.getElementById("mgr-bom-body");
+  if (bBody) {
+    bBody.textContent = "";
+    bom.forEach(r => {
+      const tr = document.createElement("tr");
+      const catLbl = hasOwn(BOM_CAT_LABELS, r.category) ? BOM_CAT_LABELS[r.category] : r.category;
+      addCell(tr, r.bom_code, "num");
+      addCell(tr, catLbl);
+      addCell(tr, r.name, "wrap-cell");
+      addCell(tr, r.unit);
+      addCell(tr, r.qty, "num");
+      addCell(tr, fmtMoney(r.sum_low), "num");
+      addCell(tr, fmtMoney(r.sum_high), "num");
+      bBody.appendChild(tr);
+    });
+  }
+
+  const bFoot = document.getElementById("mgr-bom-total");
+  if (bFoot) {
+    bFoot.textContent = "";
+    const tr = document.createElement("tr");
+    const tdLbl = document.createElement("td");
+    tdLbl.colSpan = 5;
+    tdLbl.textContent = "Итого себестоимость (BOM)";
+    tr.appendChild(tdLbl);
+    addCell(tr, `${fmtMoney(pL.cost_raw)} ${cur}`, "num");
+    addCell(tr, `${fmtMoney(pH.cost_raw)} ${cur}`, "num");
+    bFoot.appendChild(tr);
+  }
+}
+
+function renderEstimate(est, customManagerCard = null) {
+  state.lastEstimate = est;
+  const cur = est.currency_symbol;
+  const pL = est.packages.low;
+  const pH = est.packages.high;
+  const isTk = state.delivery === "turnkey";
+
+  document.getElementById("res-mode-label").textContent = isTk ? "Под ключ с монтажом" : "Распил + кромка + присадка";
+  document.getElementById("hw-low-name").textContent = pL.hardware_short;
+  document.getElementById("hw-high-name").textContent = pH.hardware_short;
+  document.getElementById("hw-low-price").textContent = fmtNum(isTk ? pL.turnkey_total : pL.cut_and_drill_total) + " " + cur;
+  document.getElementById("hw-high-price").textContent = fmtNum(isTk ? pH.turnkey_total : pH.cut_and_drill_total) + " " + cur;
+  document.getElementById("hw-low-range").textContent = isTk ? `Вилка ±5%: ${fmtNum(pL.turnkey_min)} – ${fmtNum(pL.turnkey_max)}` : "Без монтажа и столешницы";
+  document.getElementById("hw-high-range").textContent = isTk ? `Вилка ±5%: ${fmtNum(pH.turnkey_min)} – ${fmtNum(pH.turnkey_max)}` : "Без монтажа и столешницы";
+  document.getElementById("hw-low-why").textContent = pL.hardware_why;
+  document.getElementById("hw-high-why").textContent = pH.hardware_why;
+
+  document.getElementById("m-modules").textContent = est.metrics.modules_count + " шт.";
+  document.getElementById("m-sheets").textContent = est.metrics.ldsp_sheets + " л. (" + est.metrics.ldsp_m2 + " м²)";
+  document.getElementById("m-edge").textContent = est.metrics.edge_m + " м / " + est.metrics.facade_m2 + " м²";
+
+  renderManagerTables(est);
+
+  const cardText = customManagerCard || formatTgCard(est);
+  state.lastManagerCard = cardText;
+  document.getElementById("tg-card-text").textContent = cardText;
+}
+
+function renderParsedSpec(spec, metaLabel) {
+  state.activeProjectSpec = spec;
+  document.getElementById("parsed-detail-card").classList.remove("hidden");
+  document.getElementById("parsed-title").textContent = spec.project_title || "Спецификация проекта";
+  document.getElementById("parsed-meta").textContent = metaLabel;
+  const tbody = document.getElementById("parsed-modules-body");
+  tbody.textContent = "";
+  (spec.modules || []).forEach(m => {
+    const tr = document.createElement("tr");
+    const tdCode = document.createElement("td");
+    tdCode.className = "num";
+    tdCode.textContent = String(m.code == null ? "" : m.code);
+    const tdLabel = document.createElement("td");
+    tdLabel.textContent = `${m.label == null ? "" : m.label}${m.qty > 1 ? " ×" + m.qty : ""}`;
+    const tdSize = document.createElement("td");
+    tdSize.className = "num";
+    tdSize.textContent = `${m.width_mm}×${m.height_mm}×${m.depth_mm}`;
+    const tdDrw = document.createElement("td");
+    tdDrw.className = "num";
+    tdDrw.textContent = m.drawers ? String(m.drawers) : "—";
+    tr.appendChild(tdCode);
+    tr.appendChild(tdLabel);
+    tr.appendChild(tdSize);
+    tr.appendChild(tdDrw);
+    tbody.appendChild(tr);
+  });
+  const qList = document.getElementById("parsed-questions");
+  qList.textContent = "";
+  (spec.questions_to_clarify || []).forEach(q => {
+    const li = document.createElement("li");
+    li.textContent = String(q == null ? "" : q);
+    qList.appendChild(li);
+  });
+}
+
+function renderAll() {
+  document.getElementById("lbl-w1").textContent = state.w1 + " мм";
+  document.getElementById("lbl-w2").textContent = state.w2 + " мм";
+  document.getElementById("lbl-drawers").textContent = state.drawers + " шт.";
+  document.getElementById("wrap-w2").classList.toggle("hidden", state.layout === "straight");
+  document.getElementById("wrap-glass").classList.toggle("hidden", !state.vitrine);
+  const sumWalls = state.layout === "straight" ? state.w1
+    : state.layout === "l_shape" ? (state.w1 + state.w2)
+    : (state.w1 + state.w2 + Math.max(1200, state.w2 - 400));
+  document.getElementById("wall-summary").textContent = (sumWalls / 1000).toFixed(1) + " м";
+
+  renderControls();
+  const spec = (state.mode === "project" && state.activeProjectSpec) ? state.activeProjectSpec : buildSpecFromModular();
+  const est = calcEstimateJS(spec);
+  renderEstimate(est);
+}
+
+function switchScreen(num) {
+  state.screen = num;
+  document.querySelectorAll(".role-tab").forEach(b => b.classList.toggle("active", Number(b.dataset.screen) === num));
+  document.querySelectorAll(".screen").forEach((s, idx) => s.classList.toggle("active", idx + 1 === num));
+}
+
+function switchMode(mode) {
+  state.mode = mode;
+  document.getElementById("btn-mode-modular").classList.toggle("active", mode === "modular");
+  document.getElementById("btn-mode-project").classList.toggle("active", mode === "project");
+  document.getElementById("panel-modular").classList.toggle("hidden", mode !== "modular");
+  document.getElementById("panel-project").classList.toggle("hidden", mode !== "project");
+  if (mode === "project" && !state.activeProjectSpec) {
+    renderParsedSpec(PRESETS.design_pdf, "Эталонный PDF-пример");
+  }
+  renderAll();
+}
+
+// Events
+document.querySelectorAll(".role-tab").forEach(b => b.onclick = () => switchScreen(Number(b.dataset.screen)));
+document.getElementById("btn-mode-modular").onclick = () => switchMode("modular");
+document.getElementById("btn-mode-project").onclick = () => switchMode("project");
+document.querySelectorAll("#layout-chips .chip").forEach(b => b.onclick = () => {
+  state.layout = b.dataset.layout;
+  document.querySelectorAll("#layout-chips .chip").forEach(x => x.classList.toggle("active", x === b));
+  renderAll();
+});
+document.querySelectorAll("#upper-chips .chip").forEach(b => b.onclick = () => {
+  state.upperH = Number(b.dataset.upper);
+  document.querySelectorAll("#upper-chips .chip").forEach(x => x.classList.toggle("active", x === b));
+  renderAll();
+});
+document.querySelectorAll("#glass-chips .chip").forEach(b => b.onclick = () => {
+  state.glass = b.dataset.glass;
+  document.querySelectorAll("#glass-chips .chip").forEach(x => x.classList.toggle("active", x === b));
+  renderAll();
+});
+document.querySelectorAll("#delivery-chips .chip").forEach(b => b.onclick = () => {
+  state.delivery = b.dataset.delivery;
+  document.querySelectorAll("#delivery-chips .chip").forEach(x => x.classList.toggle("active", x === b));
+  renderAll();
+});
+document.getElementById("in-w1").oninput = e => { state.w1 = Number(e.target.value); renderAll(); };
+document.getElementById("in-w2").oninput = e => { state.w2 = Number(e.target.value); renderAll(); };
+document.getElementById("in-drawers").oninput = e => { state.drawers = Number(e.target.value); renderAll(); };
+document.getElementById("chk-entresol").onchange = e => { state.entresol = e.target.checked; renderAll(); };
+document.getElementById("chk-vitrine").onchange = e => { state.vitrine = e.target.checked; renderAll(); };
+document.getElementById("chk-fridge").onchange = e => { state.fridge = e.target.checked; renderAll(); };
+document.getElementById("chk-pmm").onchange = e => { state.pmm = e.target.checked; renderAll(); };
+
+document.getElementById("btn-preset-pdf").onclick = () => {
+  const st = document.getElementById("parse-status");
+  st.className = "status-banner";
+  st.textContent = "Загружен пример 1: развёртка 2 листа, 11 позиций модулей (эмаль 2-стор + шпон + витрины).";
+  renderParsedSpec(PRESETS.design_pdf, "PDF • 11 позиций");
+  renderAll();
+};
+document.getElementById("btn-preset-sketch").onclick = () => {
+  const st = document.getElementById("parse-status");
+  st.className = "status-banner";
+  st.textContent = "Загружен пример 2: рукописный эскиз 3000 мм, 8 позиций модулей (HPL на МДФ).";
+  renderParsedSpec(PRESETS.hand_sketch, "Эскиз • 8 позиций");
+  renderAll();
+};
+
+document.getElementById("file-upload").onchange = async (e) => {
+  const file = e.target.files && e.target.files[0];
+  if (!file) return;
+  const st = document.getElementById("parse-status");
+  if (COMPANY.live_api_base === null) {
+    st.className = "status-banner warn";
+    st.textContent = `Файл «${file.name}» выбран. В статическом демо показан эталонный разбор; живой vision-разбор PDF/фото запускается на сервере пилота.`;
+    renderParsedSpec(file.name.toLowerCase().endsWith(".pdf") ? PRESETS.design_pdf : PRESETS.hand_sketch, "Статический пресет");
+    renderAll();
+    return;
+  }
+  st.className = "status-banner";
+  st.textContent = `Разбираем «${file.name}» через vision-парсер и пересчитываем по Excel-прайсу...`;
+  try {
+    const b64 = await new Promise((resolve, reject) => {
+      const r = new FileReader();
+      r.onload = () => resolve(String(r.result));
+      r.onerror = reject;
+      r.readAsDataURL(file);
+    });
+    const resp = await fetch(`${COMPANY.live_api_base}/api/parse`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ filename: file.name, content_base64: b64 })
+    });
+    const data = await resp.json();
+    if (!resp.ok || !data.ok) throw new Error(data.error || "Ошибка сервера");
+    st.className = "status-banner";
+    st.textContent = `Готово: распознано ${data.spec.modules.length} позиций модулей (модель: ${data.backend}, страниц: ${data.pages_rendered}).`;
+    renderParsedSpec(data.spec, `${data.backend} • ${data.spec.confidence}`);
+    renderEstimate(data.estimate, data.manager_card);
+  } catch (err) {
+    st.className = "status-banner warn";
+    st.textContent = "Ошибка разбора: " + err.message;
+  }
+};
+
+document.getElementById("btn-to-manager").onclick = () => switchScreen(2);
+document.getElementById("btn-copy-tg").onclick = async () => {
+  try {
+    await navigator.clipboard.writeText(state.lastManagerCard);
+    document.getElementById("copy-note").textContent = "Черновик КП скопирован в буфер обмена.";
+  } catch {
+    document.getElementById("copy-note").textContent = "Выделите текст выше и скопируйте вручную.";
+  }
+};
+
+// URL query ?screen=1..3 & ?mode=project
+const params = new URLSearchParams(window.location.search);
+if (params.get("mode") === "project") switchMode("project");
+const sc = Number(params.get("screen"));
+if (sc >= 1 && sc <= 3) switchScreen(sc);
+renderAll();
+</script>
+</body>
+</html>
