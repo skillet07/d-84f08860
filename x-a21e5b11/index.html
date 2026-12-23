@@ -162,11 +162,21 @@
       font: inherit; font-size: 13px; font-weight: 600; padding: 10px 12px;
       border-radius: 10px; cursor: pointer;
     }
-    .dropzone {
-      border: 2px dashed var(--accent); background: var(--accent-soft);
-      border-radius: 12px; padding: 16px 12px; text-align: center; cursor: pointer;
-    }
-    .dropzone strong { display: block; font-size: 13.5px; margin-bottom: 4px; }
+    .project-choice,.file-example,.sample{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+    .project-choice h2,.project-choice p{margin:0;line-height:1.4}
+    .project-choice h2{font-size:18px;letter-spacing:-.02em}
+    .project-choice p,.sample small{font-size:13px;color:#565659}
+    .project-choice button{font:inherit;font-size:14px;line-height:1.45;cursor:pointer;background:white;color:#212124;border:1px solid #d5d5d5;border-radius:10px;padding:12px 14px}
+    .project-choice button:focus-visible{outline:3px solid #222;outline-offset:2px}
+    .project-choice .sample{gap:3px;position:relative;text-align:left}
+    .sample strong{padding-right:25px;font-size:15px}
+    .project-choice .sample[aria-pressed=true]{border-color:#bf1521;background:#fff7f7;box-shadow:inset 0 0 0 1px #bf1521}
+    .sample[aria-pressed=true]::after{content:"";position:absolute;top:17px;right:17px;width:11px;height:6px;border:solid #be131e;border-width:0 0 2px 2px;transform:rotate(-45deg)}
+    .file-example{border-top:1px solid #eee;margin-top:4px;padding-top:14px;gap:8px}
+    .project-choice .dropzone{display:flex;align-items:center;justify-content:center;gap:9px;font-weight:600;background:#f6f6f6}
+    .dropzone svg{flex:none}
+    #parse-status:empty{display:none}
+    #parse-status{font-size:13px;font-weight:600;line-height:1.45}
     .status-banner {
       padding: 9px 11px; border-radius: 10px; font-size: 12px; margin-top: 10px;
       background: var(--ok-bg); color: var(--ok); border: 1px solid #bbf7d0;
@@ -325,24 +335,18 @@
 
     <!-- MODE B: DESIGN PROJECT PDF / HAND SKETCH -->
     <div id="panel-project" class="stack-list hidden">
-      <div class="card">
-        <div class="card-title">
-          <span>Расчет по готовому проекту</span>
-          <span class="option-meta" id="live-badge"></span>
-        </div>
-        <label class="dropzone" for="file-upload">
-          <strong>Выбрать файл для показа примера</strong>
-          <span class="option-meta">Ваш файл останется на устройстве. Покажем готовый пример для этого формата.</span>
-          <input id="file-upload" type="file" accept=".pdf,image/*" class="hidden">
-        </label>
-        <div id="parse-status" class="status-banner hidden"></div>
-        <div class="hint">Или нажмите готовый пример, чтобы сразу увидеть разбор по модулям:</div>
-        <div class="stack-list" style="margin-top:8px;">
-          <button class="secondary-btn" id="btn-preset-pdf">Пример 1: PDF дизайн-проект (угловая 3,4 x 1,8 м, эмаль + шпон + витрины)</button>
-          <button class="secondary-btn" id="btn-preset-sketch">Пример 2: Фото эскиза от руки (прямая 3,0 м, HPL на МДФ)</button>
+      <div class="card project-choice">
+        <h2>Расчет по готовому проекту</h2>
+        <p>Выберите пример, чтобы увидеть состав кухни и стоимость в двух комплектациях.</p>
+        <button type="button" class="sample" id="btn-preset-pdf" aria-pressed="true"><strong>Дизайн-проект в PDF</strong><span>Угловая кухня · 3,4 × 1,8 м</span><small>Эмаль, шпон и витрины</small></button>
+        <button type="button" class="sample" id="btn-preset-sketch" aria-pressed="false"><strong>Эскиз от руки</strong><span>Прямая кухня · 3 м</span><small>Фасады из МДФ с покрытием HPL</small></button>
+        <div class="file-example">
+          <button type="button" class="dropzone" aria-describedby="file-note"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 15v5h16v-5M12 16V3m-6 6 6-6 6 6"/></svg>Выбрать PDF или фото</button>
+          <input id="file-upload" type="file" accept=".pdf,image/*" hidden>
+          <p id="file-note">Файл останется на устройстве. Демо определит только формат и покажет готовый пример.</p>
+          <div id="parse-status" role="status"></div>
         </div>
       </div>
-
       <div class="card hidden" id="parsed-detail-card">
         <div class="card-title"><span id="parsed-title">Разобранная спецификация</span><span class="option-meta" id="parsed-meta"></span></div>
         <div class="table-scroll">
@@ -3580,7 +3584,7 @@ function switchMode(mode) {
   document.getElementById("panel-modular").classList.toggle("hidden", mode !== "modular");
   document.getElementById("panel-project").classList.toggle("hidden", mode !== "project");
   if (mode === "project" && !state.activeProjectSpec) {
-    renderParsedSpec(PRESETS.design_pdf, "Эталонный PDF-пример");
+    renderParsedSpec(PRESETS.design_pdf, "Пример · PDF");
   }
   renderAll();
 }
@@ -3617,23 +3621,23 @@ document.getElementById("chk-vitrine").onchange = e => { state.vitrine = e.targe
 document.getElementById("chk-fridge").onchange = e => { state.fridge = e.target.checked; renderAll(); };
 document.getElementById("chk-pmm").onchange = e => { state.pmm = e.target.checked; renderAll(); };
 
-document.getElementById("btn-preset-pdf").onclick = () => {
-  const st = document.getElementById("parse-status");
-  st.className = "status-banner";
-  st.textContent = "Показан готовый пример 1: развёртка 2 листа, 11 позиций модулей (эмаль 2-стор + шпон + витрины).";
-  renderParsedSpec(PRESETS.design_pdf, "PDF • 11 позиций");
+function selectExample(pdf,fromFile=false){
+  document.getElementById("btn-preset-pdf").setAttribute("aria-pressed",String(pdf));
+  document.getElementById("btn-preset-sketch").setAttribute("aria-pressed",String(!pdf));
+  document.getElementById("parse-status").textContent=fromFile?(pdf?"Показан пример для PDF.":"Показан пример для фото."):"";
+  renderParsedSpec(pdf?PRESETS.design_pdf:PRESETS.hand_sketch,pdf?"Пример · PDF":"Пример · Эскиз");
   renderAll();
+}
+document.getElementById("btn-preset-pdf").onclick=()=>selectExample(true);
+document.getElementById("btn-preset-sketch").onclick=()=>selectExample(false);
+const fileInput=document.getElementById("file-upload");
+document.querySelector(".dropzone").onclick=()=>fileInput.click();
+fileInput.onchange=()=>{
+ const file=fileInput.files[0];
+ if(!file)return;
+ selectExample(file.type==="application/pdf"||/\.pdf$/i.test(file.name),true);
+ fileInput.value="";
 };
-document.getElementById("btn-preset-sketch").onclick = () => {
-  const st = document.getElementById("parse-status");
-  st.className = "status-banner";
-  st.textContent = "Показан готовый пример 2: рукописный эскиз 3000 мм, 8 позиций модулей (HPL на МДФ).";
-  renderParsedSpec(PRESETS.hand_sketch, "Эскиз • 8 позиций");
-  renderAll();
-};
-
-document.getElementById("file-upload").onchange=e=>{if(e.target.files.length){document.getElementById(e.target.files[0].type==="application/pdf"?"btn-preset-pdf":"btn-preset-sketch").click()}};
-
 document.getElementById("btn-to-manager").onclick = () => switchScreen(2);
 document.getElementById("btn-copy-tg").onclick = async () => {
   try {
