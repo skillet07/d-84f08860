@@ -1,0 +1,85 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>Трансконсалт Сервис · Подбор запчастей</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:620px;background:#eff1f3;color:#212529;font:16px/1.42 Arial,sans-serif}header,main{background:white;padding:18px}header{background:#20252a;color:white;font-size:19px;font-weight:bold}em{background:#c02222;color:white;padding:5px 9px;margin-right:8px}small,footer{display:block;color:#54606b;font-size:13px}footer{padding:10px 16px}nav,.row{display:flex;gap:6px}nav{background:#fff;border-bottom:1px solid #ddd}button,input,textarea,select{font:inherit;color:inherit;padding:11px 8px;border:1px solid #ccd1d6;border-radius:7px;background:white;width:100%;min-width:0}button{cursor:pointer;font-size:14px;font-weight:bold}nav button{border:0;border-radius:0;padding:14px 0}nav .on{color:#b21c1c;box-shadow:inset 0 -3px}.row .on{border-color:#c02222;background:#fff3f2;color:#a81818}h1{font-size:25px;margin:0 0 12px;letter-spacing:-.7px}label,h3{display:block;margin:15px 0 5px;font-weight:bold;font-size:14px}small{margin:6px 0}.primary{background:#bd2121;border:0;color:white;margin-top:12px;padding:15px;font-size:16px}.primary:disabled{background:#666}strong{font-size:19px;display:block;margin-top:5px}article,pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;background:#f2f4f6;padding:14px;border-radius:6px;margin:12px 0}a{color:#ae1d1d}hr{border:0;border-top:1px solid #ddd;margin:17px 0}.warn{color:#9e3710}textarea{height:110px}button small{font-weight:400}.item{margin:10px 0;border-bottom:1px solid #ddd;padding-bottom:8px}
+</style>
+<footer>Демо-концепт. Не официальный сайт компании.<br>Открытые данные 1tc.by на 23.12.2026</footer>
+<header><em>TC</em> Трансконсалт Сервис</header>
+<nav><button>Клиент</button><button>Менеджер</button><button>Владелец</button></nav>
+<main><section><h1>Подбор запчастей</h1>
+<div class="row"><button id="vehicle">По VIN</button><button id="list">По списку</button></div>
+<div id="car">
+<label for="vin">VIN · пример для проверки формата</label>
+<input id="vin" value="TEST0000000000001" autocomplete="off"><small id="hint"></small>
+<label for="part">Что подобрать?</label><select id="part"><option>Ford · внешний воздушный фильтр</option><option>JAC N75 · масляный фильтр</option><option>JAC N75 · топливный фильтр</option><option>Nestro · гидравлическое масло</option></select>
+<h3 id="caption"></h3><div class="row" id="choices"></div>
+<small id="note"></small>
+</div>
+<div id="batch" hidden><label for="lines">Артикул и количество от 1 до 99</label><textarea id="lines">T338038 2
+FF5706 1
+11000654 1</textarea>
+<small>Вставьте два столбца из Excel или загрузите TXT / CSV.</small><input type="file" id="file" accept=".txt,.csv"><div id="items"></div></div>
+<label for="city">Где забрать?</label><select id="city"><option>Минск</option><option>Брест</option></select>
+<hr><small>По каталогу 1tc.by · только найденные позиции</small><strong id="sum"></strong>
+<small>Менеджер уточнит совместимость, цену и наличие. VIN в демо не расшифровывается.</small>
+<button class="primary" id="go">Посмотреть заявку менеджера →</button></section>
+<section hidden><h1>Заявка на подбор</h1><small>Предпросмотр карточки для Битрикс24</small><pre id="ticket"></pre><button id="copy">Скопировать карточку</button><button class="primary" onclick="show(0)">Изменить заявку</button></section>
+<section hidden><h1>Сводка за день</h1><small>Пример по текущей заявке в демо</small><article id="report"></article><h3>До ответа покупателю</h3><p id="todo"></p><button onclick="show(1)">Открыть заявку</button><hr><h3>Так может работать у вас</h3>Подбор на сайте с передачей заявки в Битрикс24. Внедрение за 2–4 недели, дальше сопровождение.<p>Роман Благов<br><a onclick="track('contact_tg')" href="https://t.me/blagov369">Telegram</a> · <a onclick="track('contact_tel')" href="tel:+375298611029">+375 29 861-10-29</a></p></section></main>
+<footer>Введенные в форму контакты никуда не отправляются.</footer>
+<script>
+const $=id=>document.getElementById(id), params=new URLSearchParams(location.search)
+function track(e){if(location.protocol==='https:'&&!params.has('screen'))new Image().src='https://alfred.tailcfc6c9.ts.net/d/p.gif?d=tc-parts-38&e='+encodeURIComponent(e)+'&_='+Date.now()}
+const db=new Map([
+['T338038',['Ford · внешний воздушный фильтр',16667]],
+['HP2725',['FIL FILTER · внешний воздушный фильтр Ford',10451]],
+['LF17535AM001',['JAC · масляный фильтр ISF 3.8',4079]],
+['FF5706',['JAC · фильтр тонкой очистки топлива ISF 3.8',10548]],
+['11000654',['Nestro HD 46 · канистра 20 л',28052]],
+['11000699',['Nestro HD 46 · бочка 200 л',275520]]])
+const groups=[['T338038','HP2725'],['LF17535AM001'],['FF5706'],['11000654','11000699']]
+const money=n=>(n/100).toFixed(2).replace('.',',')+' BYN'
+let batch=false,choice=0
+function draw(){
+ const k=$('part').selectedIndex, ids=groups[k], vin=$('vin').value.trim().toUpperCase(),good=/^[A-HJ-NPR-Z0-9]{17}$/.test(vin)
+ $('hint').textContent=good?'17 символов · формат верный':'Введите 17 латинских букв и цифр без I, O и Q'
+ $('hint').className=good?'':'warn'
+ $('car').hidden=batch;$('batch').hidden=!batch
+ $('vehicle').className=batch?'':'on';$('list').className=batch?'on':''
+ $('caption').textContent=['Варианты для сверки','Двигатель ISF 3.8','Двигатель ISF 3.8','Фасовка HD 46'][k]
+ $('choices').replaceChildren(...ids.map((id,i)=>{
+ let b=document.createElement('button')
+ b.innerHTML=(k===0?['Оригинал Ford','FIL FILTER'][i]:db.get(id)[0])+'<small>'+id+'</small><b>'+money(db.get(id)[1])+'</b>'
+ b.className=choice===i?'on':''
+ b.onclick=()=>{choice=i;draw()};return b}))
+ $('note').textContent=k===0?'FIL FILTER — возможный аналог. Замену нужно подтвердить по каталогу.':k===3?'Сверить допуск и объем с требованиями техники.':'Сверить код двигателя и модификацию по VIN.'
+ let raw=batch?$('lines').value.trim():ids[choice]+' 1', total=0,missing=0,found=0
+ let rows=raw.split(/\r?\n/).filter(x=>x.trim()).map(line=>{
+ const m=line.trim().toUpperCase().match(/^([A-Z0-9]+)[\s,;]+([1-9]\d?)$/)
+ if(!m||!db.has(m[1])){missing++;return line+' · уточнить артикул или количество'}
+ const [name,price]=db.get(m[1]), n=Number(m[2]); total+=price*n;found++
+ return name+'\n'+m[1]+' × '+n+' · '+money(price*n)
+ })
+ $('items').replaceChildren(...rows.map(t=>{let d=document.createElement('article');d.textContent=t;return d}))
+ $('sum').dataset.value=total
+ $('sum').textContent=(found?money(total):'Расчет после уточнения')+(missing?' · уточнить строк: '+missing:'')
+ $('go').disabled=!raw||(!batch&&!good)
+ const task=batch?'Запросить VIN для каждой машины, сверить артикулы и допуски.':(!good||vin.startsWith('TEST')?'Запросить VIN машины. ':'Сверить VIN в каталоге. ')+$('note').textContent
+ $('todo').textContent=task+(missing?' Уточнить строки без цены.':'')+' Подтвердить цену и остаток.'
+ $('ticket').textContent=[$('city').value+' · '+(batch?'Список':('VIN '+vin)),...rows,'Предварительно: '+$('sum').textContent,$('todo').textContent].join('\n\n')
+ $('report').textContent=raw?['1 заявка · '+$('city').value,'Найдено строк: '+found,'Без расчета: '+missing,'По каталогу: '+money(total),'Статус: ждет проверки'].join('\n'):'Заявок пока нет'
+ $('copy').textContent='Скопировать карточку'
+}
+function show(i){
+ document.querySelectorAll('section').forEach((el,j)=>el.hidden=i!==j)
+ document.querySelectorAll('nav button').forEach((el,j)=>{el.className=i===j?'on':'';el.onclick=()=>show(j)})
+ if(i)track(i===1?'tab_staff':'tab_owner')
+ window.scrollTo(0,0)
+}
+$('vehicle').onclick=()=>{batch=false;draw()}
+$('list').onclick=()=>{batch=true;draw()}
+$('part').onchange=()=>{choice=0;draw()}
+for(let id of ['vin','lines','city'])$(id).oninput=draw
+$('file').onchange=async e=>{let f=e.target.files[0];if(f){$('lines').value=await f.text();draw()}}
+$('go').onclick=()=>{track('calc_submit');show(1)}
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('ticket').textContent);$('copy').textContent='Скопировано'}catch{$('copy').textContent='Выделите текст карточки выше'}}
+track('open');draw();show(Number(params.get('screen'))||0)
+</script></html>
