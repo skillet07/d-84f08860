@@ -398,7 +398,7 @@
 <div class="pair" id="pair"></div>
 <button class="primary-btn" id="pdf">Скачать смету в PDF</button>
 <button class="secondary-btn" id="btn-copy-tg">Скопировать итог</button><small id="copy-note" role="status"></small>
-<div class="handoff"><b>Что увидит владелец?</b><p>Каким клиентам пора позвонить и сколько смет привели к замеру.</p><button id="owner">К сводке владельца →</button></div>
+<div class="handoff"><b>Что увидит владелец?</b><p>Сколько времени займет обработка заявок и кому пора позвонить.</p><button id="owner">Оценить экономию времени →</button></div>
 <h3>Состав заказа</h3><div class="rows" id="materials"></div>
 <div class="attention"><b>Уточнить до заказа</b><ul id="checks"></ul></div>
 <h3>Модули и размеры</h3><div class="rows modules" id="modList"></div>
@@ -455,7 +455,126 @@
 
     </div>
 </section>
-<section class="screen" id="screen-3">
+<section class="screen" id="screen-3"><!--demo-effect--><section id="effect">
+<style>
+#effect{grid-column:1/-1;scroll-margin-top:72px;background:white;color:#1b1b1d;border:1px solid #ddd;border-radius:14px;padding:clamp(14px,2vw,24px);font:14px/1.45 system-ui,sans-serif;min-width:0;--ef:var(--accent,#ad1421)}
+#effect *{box-sizing:border-box}
+#effect h2{margin:0 0 6px;font-size:clamp(20px,3vw,26px);line-height:1.2;letter-spacing:-.03em;color:inherit}
+#effect p{margin:6px 0 12px;color:#535358;font-size:13px}
+#effect .ef-grid{display:grid;gap:18px;align-items:start}
+#effect .ef-base{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;align-items:end}
+#effect label,#effect .ef-head{font-size:12px;line-height:1.35;color:#47474c;font-weight:600;display:block}
+#effect input{display:block;width:100%;min-width:0;padding:8px 3px;text-align:center;border-radius:7px;border:1px solid #bbb;background:white;color:#19191c;font:600 16px/1.4 system-ui;margin-top:5px;min-height:44px;appearance:textfield}
+#effect input:invalid{border:2px solid #bb1823}
+#effect input::-webkit-inner-spin-button{appearance:none}
+#effect input:focus-visible,#effect button:focus-visible{outline:2px solid #1770b0;outline-offset:2px}
+#effect .ef-row{display:grid;grid-template-columns:minmax(0,1fr) 22% 22%;gap:8px;align-items:center;padding:6px 0;border-top:1px solid #eee;overflow-wrap:anywhere;font-size:13px}
+#effect .ef-head{margin-top:12px;font-size:12px}
+#effect .ef-row input{margin:0}
+#effect .ef-head span:not(:first-child){text-align:center}
+#effect .ef-results{background:#202024;color:white;border-radius:12px;padding:16px;min-width:0;overflow-wrap:anywhere}
+#effect .ef-results p{color:#e1e1e4;margin:8px 0 0}
+#effect .ef-results strong{font-size:clamp(20px,3vw,26px);display:block;letter-spacing:-.02em;line-height:1.2;margin:3px 0 10px}
+#effect #ef-share{display:block;width:100%;border:0;border-radius:9px;min-height:46px;background:var(--ef);color:#fff;font-weight:650;font-size:14px;padding:12px;cursor:pointer}
+#effect #ef-share:disabled{background:#636368;cursor:default}
+#effect #ef-reset{border:0;border-bottom:1px solid #aaa;padding:8px 0;color:#424247;background:none;font-size:13px;cursor:pointer}
+#effect #ef-status{font-weight:600;margin-top:6px}
+@media(min-width:850px){#effect .ef-grid{grid-template-columns:1.1fr 1fr;gap:30px}}
+</style>
+<h2>Сколько времени можно высвободить?</h2>
+<p id="ef-intro">Пример за месяц. Подставьте свои цифры и оцените, сколько минут останется на проверку и правки.</p>
+<div class="ef-grid">
+<div>
+<div class="ef-base"></div>
+<div class="ef-row ef-head"><span>Минут на заявку</span><span>Сейчас</span><span>После</span></div>
+<div id="ef-rows"></div>
+<button type="button" id="ef-reset">Вернуть пример</button>
+</div>
+<div>
+<div class="ef-results" aria-live="polite">
+<span id="ef-label">Время за месяц</span><strong id="ef-time"></strong>
+<span id="ef-gross"></span>
+<p>Оценка за вычетом расходов в месяц</p><strong id="ef-net"></strong>
+<p>Это стоимость рабочего времени. Денежная экономия появится, если сократятся оплачиваемые часы или другие расходы. Разовое внедрение не учтено.</p>
+</div>
+<p id="ef-info">По кнопке Роман Благов получит значения всех полей и название демо для обсуждения на созвоне. Без файла и контактов.</p>
+<button type="button" id="ef-share" aria-describedby="ef-info">Поделиться расчетом с Романом</button>
+<div role="status" id="ef-status"></div>
+</div></div>
+<script>
+(()=>{
+const config={"slug": "verso-mogilev", "currency": "BYN", "volume": 40, "rate": 30, "cost": 0, "rows": [["Уточнить заявку", 10, 5], ["Подготовить смету", 30, 15], ["Заполнить карточку", 5, 2]]};
+const box=document.getElementById('effect'),get=id=>box.querySelector('#ef-'+id)
+const fields=[],initial=[]
+const {currency,rows}=config
+const demo=location.origin!=='https://skillet07.github.io'||new URLSearchParams(location.search).has('screen')
+const status=get('status'),share=get('share')
+let busy=false,sent=false
+const attempts=new Map()
+function field(parent,id,title,value,max){
+ const i=document.createElement('input')
+ Object.assign(i,{id:'ef-'+id,type:'number',inputMode:'numeric',min:0,max,step:1,required:true,value})
+ i.setAttribute('aria-label',title);parent.append(i);fields.push(i);initial.push(value)
+}
+;[['volume','Заявок в месяц',100000],['rate',currency+' за час работы',100000],['cost','Расходы в месяц, '+currency,10000000]].forEach(([id,label,max])=>{
+ const l=document.createElement('label');l.textContent=label;box.querySelector('.ef-base').append(l);field(l,id,label,config[id],max)
+})
+rows.forEach(([name,a,b],idx)=>{
+ const row=document.createElement('div');row.className='ef-row'
+ const label=document.createElement('span');label.textContent=name;row.append(label)
+ field(row,idx+'a',name+', сейчас, минут',a,1440);field(row,idx+'b',name+', после, минут',b,1440)
+ get('rows').append(row)
+})
+const cents=n=>Math.sign(n)*Math.floor((Math.abs(n)*100+30)/60)
+const money=n=>(cents(n)/100).toLocaleString('ru-RU',{minimumFractionDigits:2,maximumFractionDigits:2})+' '+currency
+function snapshot(){
+ if(fields.some(i=>!i.value.trim()||!Number.isInteger(i.valueAsNumber)||i.valueAsNumber<0||i.valueAsNumber>Number(i.max)))return null
+ const [volume,rate,cost,...t]=fields.map(i=>i.valueAsNumber)
+ return {slug:config.slug,currency,volume,rate,cost,rows:rows.map(([name],k)=>[name,t[2*k],t[2*k+1]])}
+}
+function refresh(){
+ const d=snapshot()
+ share.disabled=busy||!d||demo||sent
+ get('reset').disabled=busy
+ status.textContent=demo?'Режим просмотра. Отправка отключена.':''
+ get('intro').textContent=fields.every((i,j)=>i.valueAsNumber===initial[j])?'Пример за месяц. Замените цифры своими. Включите проверку в «После», а стоимость решения в расходы.':'Ваш сценарий. Включите в «После» проверку и правки, в расходы — стоимость решения за месяц.'
+ const time=get('time'),net=get('net')
+ if(!d){
+  time.textContent='Проверьте выделенные поля';net.textContent='—';get('gross').textContent='';get('label').textContent='Нужны целые неотрицательные числа'
+  delete time.dataset.minutes;delete net.dataset.cents;return
+ }
+ const min=d.volume*d.rows.reduce((s,[,a,b])=>s+a-b,0)
+ const gross=min*d.rate,after=gross-60*d.cost
+ get('label').textContent=min<0?'Дополнительное время в месяц':min===0?'Время не изменится':'Освободится в месяц'
+ time.textContent=Math.floor(Math.abs(min)/60).toLocaleString('ru-RU')+' ч '+Math.abs(min)%60+' мин'
+ time.dataset.minutes=min
+ get('gross').textContent='Стоимость времени '+money(gross)+' · расходы '+money(d.cost*60)
+ net.dataset.cents=cents(after);net.textContent=money(after)
+}
+function change(){sent=false;refresh()}
+box.addEventListener('input',change)
+get('reset').onclick=()=>{fields.forEach((f,i)=>f.value=initial[i]);change()}
+share.onclick=async()=>{
+ if(demo||busy||sent||!snapshot())return
+ const data=snapshot()
+ const key=JSON.stringify(data)
+ if(!attempts.has(key))attempts.set(key,crypto.randomUUID().replaceAll('-',''))
+ const request={...data,id:attempts.get(key)}
+ busy=true;fields.forEach(f=>f.readOnly=true);refresh();status.textContent='Сохраняем расчет…'
+ try{
+  const response=await fetch('https://alfred.tailcfc6c9.ts.net/d/effect',{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',headers:{'Content-Type':'text/plain'},body:JSON.stringify(request),signal:AbortSignal.timeout(12000)})
+  if(!response.ok||(await response.json()).id!==request.id)throw Error()
+  sent=true
+ }catch{}finally{
+  busy=false;fields.forEach(f=>f.readOnly=false);refresh()
+  status.textContent=sent?'Сохранено для Романа. Номер расчета '+request.id.slice(0,8)+'.':'Не удалось подтвердить сохранение. Попробуйте еще раз.'
+ }
+}
+refresh()
+})()
+</script>
+</section>
+<!--/demo-effect-->
 <div class="paper">
 <div class="over">Пример за неделю · Включая эту кухню</div><h2>От заявки до договора</h2>
 <div id="pipeline"></div>
@@ -3733,7 +3852,7 @@ const sc = Number(params.get("screen"));
 if(sc>=0 && sc<3) switchScreen(sc+1);
 renderAll();
 </script>
-<footer style="text-align:center;padding:12px;font-size:13px">Данные остаются на устройстве. Заявка никуда не отправляется.</footer>
+<footer style="text-align:center;padding:12px;font-size:13px">Файлы и заявка остаются на устройстве. Расчет времени можно отдельно передать Роману.</footer>
 <script>
 function ping(ev){if(location.protocol==='https:'&&!params.has('screen'))new Image().src='https://alfred.tailcfc6c9.ts.net/d/p.gif?d=verso-mogilev&e='+encodeURIComponent(ev)+'&_='+Date.now()}
 ping('open')
