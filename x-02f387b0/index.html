@@ -152,8 +152,8 @@ input[type=number]{appearance:textfield}input::-webkit-inner-spin-button,input::
 </style>
 <h2>Сколько времени можно высвободить?</h2>
 <p id="ef-intro">Пример за месяц. Подставьте свои цифры и оцените, сколько минут останется на проверку и правки.</p>
-<div class="ef-auto"><p id="ef-info">Цифры расчёта остаются в вашем браузере.</p>
-<label><input id="ef-private" type="checkbox" checked disabled>Автосохранение отключено</label>
+<div class="ef-auto"><p id="ef-info">Роман Благов автоматически получит все значения расчета и историю изменений.</p>
+<label><input id="ef-private" type="checkbox">Отключить сохранение в этой вкладке</label>
 <div role="status" id="ef-status"></div></div>
 <div class="ef-grid">
 <div>
@@ -176,7 +176,7 @@ const config={"slug": "crafto", "currency": "BYN", "volume": 40, "rate": 30, "co
 const box=document.getElementById('effect'),get=id=>box.querySelector('#ef-'+id)
 const fields=[],initial=[]
 const {currency,rows}=config
-
+const demo=location.origin!=='https://skillet07.github.io'||new URLSearchParams(location.search).has('screen')
 function field(parent,id,title,value,max){
  const i=document.createElement('input')
  Object.assign(i,{id:'ef-'+id,type:'number',inputMode:'numeric',min:0,max,step:1,required:true,value})
@@ -214,8 +214,89 @@ function refresh(){
  get('gross').textContent='Стоимость времени '+money(gross)+' · расходы '+money(d.cost*60)
  net.dataset.cents=cents(after);net.textContent=money(after)
 }
-box.addEventListener('input',refresh)
-get('reset').onclick=()=>{fields.forEach((f,i)=>f.value=initial[i]);refresh()}
+const key='demo-private:'+config.slug
+let local=demo
+try {local=local||sessionStorage.getItem(key)==='yes'}catch{}
+const toggle=get('private'),info=get('info'),status=get('status')
+const updated=new Set(),pending=new Set()
+const visit=demo?'':crypto.randomUUID().replaceAll('-','').slice(0,24)
+let timer,seq=0,last=null,epoch=0,revision=0,dirty=false
+function notice(){
+ toggle.checked=toggle.disabled=local
+ info.textContent=demo?'Режим просмотра. Отправка отключена.':local?'Новые значения остаются на устройстве. Уже отправленные расчеты сохранятся.':'Для обсуждения на созвоне Роман Благов автоматически получит историю изменений и все цифры расчета после паузы или перехода к другому полю.'
+}
+toggle.onchange=()=>{
+ if(!toggle.checked||local)return
+ local=true
+ try{sessionStorage.setItem(key,'yes')}catch{}
+ clearTimeout(timer)
+ for(const controller of pending)controller.abort()
+ status.textContent=''
+ notice()
+}
+async function save(item,generation){
+ const data=item.data
+ for(let attempt=0;attempt<2&&!local&&epoch===generation;attempt++){
+  const controller=new AbortController()
+  pending.add(controller)
+  const timeout=setTimeout(()=>controller.abort(),9000)
+  try{
+   const r=await fetch('https://alfred.tailcfc6c9.ts.net/d/effect',{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',headers:{'Content-Type':'text/plain'},body:JSON.stringify(data),keepalive:true,signal:controller.signal})
+   if(r.ok&&(await r.json()).id===data.id){
+    item.state='saved'
+    if(last===item&&item.rev===revision&&!local)status.textContent='Сохранено для Романа'
+    return
+   }
+   if(r.status>=400&&r.status<500)break
+  }catch{}finally{clearTimeout(timeout);pending.delete(controller)}
+  if(attempt===0&&!local)await new Promise(resolve=>setTimeout(resolve,700))
+ }
+ item.state='failed'
+ if(last===item&&item.rev===revision&&!local)status.textContent='Сохранение не подтверждено'
+}
+function commit(){
+ clearTimeout(timer)
+ if(local||!dirty)return
+ const d=snapshot()
+ if(!d)return
+ const edited=[...updated].sort((a,b)=>a-b)
+ const content=JSON.stringify([d,edited])
+ dirty=false
+ if(last?.content!==content){
+  const data={...d,edited,visit,seq:++seq,id:crypto.randomUUID().replaceAll('-','')}
+  last={data,content,state:'new'}
+ }
+ last.rev=revision
+ if(last.state==='saved'){status.textContent='Сохранено для Романа';return}
+ status.textContent='Сохраняем расчет…'
+ if(last.state==='pending')return
+ last.state='pending'
+ save(last,epoch)
+}
+box.addEventListener('input',event=>{
+ const index=fields.indexOf(event.target)
+ if(index<0)return
+ refresh()
+ if(local||!event.isTrusted)return
+ clearTimeout(timer)
+ revision++
+ status.textContent=''
+ dirty=false
+ if(!event.target.validity.valid)return
+ updated.add(index)
+ dirty=true
+ timer=setTimeout(commit,1300)
+})
+box.addEventListener('focusout',event=>{
+ if(fields.includes(event.target)&&fields.includes(event.relatedTarget))commit()
+})
+window.addEventListener('pagehide',commit)
+document.addEventListener('visibilitychange',()=>{if(document.hidden)commit()})
+get('reset').onclick=()=>{
+ clearTimeout(timer);epoch++;revision++;dirty=false;last=null;updated.clear();status.textContent=''
+ fields.forEach((f,i)=>f.value=initial[i]);refresh()
+}
+notice()
 refresh()
 })()
 </script>
