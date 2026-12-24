@@ -141,10 +141,10 @@ input[type=number]{appearance:textfield}input::-webkit-inner-spin-button,input::
 #effect .ef-results{background:#202024;color:white;border-radius:12px;padding:16px;min-width:0;overflow-wrap:anywhere}
 #effect .ef-results p{color:#e1e1e4;margin:8px 0 0}
 #effect .ef-results strong{font-size:clamp(20px,3vw,26px);display:block;letter-spacing:-.02em;line-height:1.2;margin:3px 0 10px}
-#effect .ef-auto{margin:10px 0 15px;padding:10px 12px;background:#f5f5f5;border-radius:8px}
-#effect #ef-info{margin:0;color:#363639;line-height:1.45}
-#effect .ef-auto label{display:flex;align-items:center;gap:8px;padding:8px 0 1px;color:#222;cursor:pointer;font-size:13px}
-#effect #ef-private{width:18px;height:18px;min-height:0;flex:none;margin:0;padding:0;appearance:auto;accent-color:#333}
+#effect #ef-info{position:sticky;bottom:0;z-index:2;background:#fff;margin:8px 0 0;padding:7px 0;line-height:1.45;color:rgba(30,26,22,.68);font-size:13px;text-align:center}
+#effect #ef-private{display:inline;cursor:pointer;background:none;color:#783c11;border:0;text-decoration:underline;text-underline-offset:3px;padding:0 3px;min-height:0;font:inherit;font-weight:600}
+#effect #ef-private:disabled{color:inherit;text-decoration:none;cursor:default}
+#effect input{scroll-margin-block:85px}
 #effect #ef-status:empty{display:none}
 #effect #ef-reset{border:0;border-bottom:1px solid #aaa;padding:8px 0;color:#424247;background:none;font-size:13px;cursor:pointer}
 #effect #ef-status{font-weight:600;margin-top:6px}
@@ -152,9 +152,6 @@ input[type=number]{appearance:textfield}input::-webkit-inner-spin-button,input::
 </style>
 <h2>Сколько времени можно высвободить?</h2>
 <p id="ef-intro">Пример за месяц. Подставьте свои цифры и оцените, сколько минут останется на проверку и правки.</p>
-<div class="ef-auto"><p id="ef-info">Роман Благов автоматически получит все значения расчета и историю изменений.</p>
-<label><input id="ef-private" type="checkbox">Отключить сохранение в этой вкладке</label>
-<div role="status" id="ef-status"></div></div>
 <div class="ef-grid">
 <div>
 <div class="ef-base"></div>
@@ -170,6 +167,8 @@ input[type=number]{appearance:textfield}input::-webkit-inner-spin-button,input::
 <p>Это стоимость рабочего времени. Денежная экономия появится, если сократятся оплачиваемые часы или другие расходы. Разовое внедрение не учтено.</p>
 </div>
 </div></div>
+<p id="ef-info"><span id="ef-notice"></span> <button type="button" id="ef-private">Отключить</button></p>
+<div role="status" id="ef-status"></div>
 <script>
 (()=>{
 const config={"slug": "crafto", "currency": "BYN", "volume": 40, "rate": 30, "cost": 100, "rows": [["Уточнить размеры и декор", 10, 3], ["Рассчитать и проверить конструкцию", 18, 9], ["Оформить предложение", 7, 2]]};
@@ -217,16 +216,16 @@ function refresh(){
 const key='demo-private:'+config.slug
 let local=demo
 try {local=local||sessionStorage.getItem(key)==='yes'}catch{}
-const toggle=get('private'),info=get('info'),status=get('status')
+const toggle=get('private'),info=get('notice'),status=get('status')
 const updated=new Set(),pending=new Set()
 const visit=demo?'':crypto.randomUUID().replaceAll('-','').slice(0,24)
 let timer,seq=0,last=null,epoch=0,revision=0,dirty=false
 function notice(){
- toggle.checked=toggle.disabled=local
- info.textContent=demo?'Режим просмотра. Отправка отключена.':local?'Новые значения остаются на устройстве. Уже отправленные расчеты сохранятся.':'Для обсуждения на созвоне Роман Благов автоматически получит историю изменений и все цифры расчета после паузы или перехода к другому полю.'
+ toggle.disabled=local;toggle.textContent=local?'Отключено':'Отключить'
+ info.textContent=local?'Передача данных расчёта':'Данные расчёта передаются Роману Благову.'
 }
-toggle.onchange=()=>{
- if(!toggle.checked||local)return
+toggle.onclick=()=>{
+ if(local)return
  local=true
  try{sessionStorage.setItem(key,'yes')}catch{}
  clearTimeout(timer)
@@ -244,7 +243,7 @@ async function save(item,generation){
    const r=await fetch('https://alfred.tailcfc6c9.ts.net/d/effect',{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',headers:{'Content-Type':'text/plain'},body:JSON.stringify(data),keepalive:true,signal:controller.signal})
    if(r.ok&&(await r.json()).id===data.id){
     item.state='saved'
-    if(last===item&&item.rev===revision&&!local)status.textContent='Сохранено для Романа'
+    if(last===item&&item.rev===revision&&!local)status.textContent=''
     return
    }
    if(r.status>=400&&r.status<500)break
@@ -267,8 +266,8 @@ function commit(){
   last={data,content,state:'new'}
  }
  last.rev=revision
- if(last.state==='saved'){status.textContent='Сохранено для Романа';return}
- status.textContent='Сохраняем расчет…'
+ if(last.state==='saved'){status.textContent='';return}
+ status.textContent=''
  if(last.state==='pending')return
  last.state='pending'
  save(last,epoch)
