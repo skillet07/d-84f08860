@@ -78,11 +78,31 @@ return {standard,catalog:model.price,low:total('low_cents'),high:total('high_cen
 }
 </script>
 <style>
-*{box-sizing:border-box}body{margin:0;color:#181615;font:15px/1.4 Arial,sans-serif;--accent:#884213}aside,footer{text-align:center;background:#f6f5f3;color:#554d45;padding:7px;font-size:12px}main{max-width:1160px;margin:auto;padding:0 16px 36px}header,.line{display:flex;align-items:center;justify-content:space-between;gap:8px}header{margin:15px 0 20px;flex-wrap:wrap}strong.brand{font:1000 23px system-ui;letter-spacing:1px}nav,.row{display:flex;gap:7px}nav{background:#f3f2ef;padding:4px;border-radius:12px}button,.pick{cursor:pointer;font:bold 14px Arial;background:white;border:1px solid #d5cec5;padding:11px 8px;min-height:44px;border-radius:8px;color:inherit}button:hover,.pick:hover{border-color:black}nav button{background:none;border:none;padding:9px 16px}button[aria-pressed=true],.go{background:#141312;color:white;border-color:#141312}.go{width:100%;margin-top:14px;font-size:16px;padding:15px}.row>*{flex:1;min-width:0}h1,h2,h3,p{margin:0}h1,h2{font:800 clamp(24px,3vw,36px)/1.1 system-ui;letter-spacing:-.035em;text-wrap:balance}h3{font-size:15px;margin:17px 0 7px}small,.hint,details{font-size:13px;color:#62584f}.hint,details,p{margin-top:9px}.layout{display:grid;grid-template-columns:1.16fr 1fr;gap:32px;align-items:start}.scene,.paper{padding:24px;border-radius:22px;background:#d69c64}.scene{position:sticky;top:15px;background:linear-gradient(115deg,#ebbc8b,#d49960)}.paper{background:#f7f4ef;margin-top:16px}#art{aspect-ratio:400/258;max-height:380px}.scene svg{display:block;width:100%;margin:8px auto}.scene .line{border-top:1px solid #4f321e52;padding-top:13px}.scene b{font-size:clamp(23px,3vw,36px);letter-spacing:-.03em}.scene small{color:#362415}.tag{font-weight:bold;font-size:12px;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px}.dims input{width:100%;font:bold 19px Arial;padding:10px 6px;border:1px solid #aaa39d;border-radius:7px;margin-top:4px}.dims input:invalid{border-color:#ad2c13}.dims label{font-size:13px}.choices button{padding:8px 3px;font-size:13px}.dot{display:inline-block;width:19px;height:19px;border-radius:50%;vertical-align:middle;border:1px solid #888;margin-right:5px}.choices button[aria-pressed=true],.packs button[aria-pressed=true]{color:#141312;background:#fff3e4;box-shadow:inset 0 0 0 1px black}.packs button{text-align:left;padding:12px 9px}.packs b{display:block;font-size:17px;margin:7px 0}.packs small{font-weight:400}.warn{color:#923710;margin-top:8px;font-size:14px}.item{padding:12px 0;border-bottom:1px solid #d8cfc5}.item b{white-space:nowrap}a{color:inherit}summary{cursor:pointer}button:disabled{opacity:.5}#file{max-width:100%;margin:12px 0}#note{overflow-wrap:anywhere}#drawing{max-width:100%;max-height:160px}#staff h2{margin-bottom:10px}#staff .scene{position:static}#owner .paper{line-height:1.6}
+*{box-sizing:border-box}body{margin:0;color:#181615;font:15px/1.4 Arial,sans-serif;--accent:#884213}aside,footer{text-align:center;background:#f6f5f3;color:#554d45;padding:7px;font-size:12px}main{max-width:1160px;margin:auto;padding:0 16px 36px}header,.line{display:flex;align-items:center;justify-content:space-between;gap:8px}header{margin:15px 0 20px;flex-wrap:wrap}strong.brand{font:1000 23px system-ui;letter-spacing:1px}nav,.row{display:flex;gap:7px}nav{background:#f3f2ef;padding:4px;border-radius:12px}button,.pick{cursor:pointer;font:bold 14px Arial;background:white;border:1px solid #d5cec5;padding:11px 8px;min-height:44px;border-radius:8px;color:inherit}button:hover,.pick:hover{border-color:black}nav button{background:none;border:none;padding:9px 16px}button[aria-pressed=true],.go{background:#141312;color:white;border-color:#141312}.go{width:100%;margin-top:14px;font-size:16px;padding:15px}.row>*{flex:1;min-width:0}h1,h2,h3,p{margin:0}h1,h2{font:800 clamp(24px,3vw,36px)/1.1 system-ui;letter-spacing:-.035em;text-wrap:balance}h3{font-size:15px;margin:17px 0 7px}small,.hint,#sketch{font-size:13px;color:#62584f}.hint,#sketch,p{margin-top:9px}.layout{display:grid;grid-template-columns:1.16fr 1fr;gap:32px;align-items:start}.scene,.paper{padding:24px;border-radius:22px;background:#d69c64}.scene{position:sticky;top:15px;background:linear-gradient(115deg,#ebbc8b,#d49960)}.paper{background:#f7f4ef;margin-top:16px}#art{aspect-ratio:400/258;max-height:380px}.scene svg{display:block;width:100%;margin:8px auto}.scene .line{border-top:1px solid #4f321e52;padding-top:13px}.scene b{font-size:clamp(23px,3vw,36px);letter-spacing:-.03em}.scene small{color:#362415}.tag{font-weight:bold;font-size:12px;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px}.dims input{width:100%;font:bold 19px Arial;padding:10px 6px;border:1px solid #aaa39d;border-radius:7px;margin-top:4px}.dims input:invalid{border-color:#ad2c13}.dims label{font-size:13px}.choices button{padding:8px 3px;font-size:13px}.dot{display:inline-block;width:19px;height:19px;border-radius:50%;vertical-align:middle;border:1px solid #888;margin-right:5px}.choices button[aria-pressed=true],.packs button[aria-pressed=true]{color:#141312;background:#fff3e4;box-shadow:inset 0 0 0 1px black}.packs button{text-align:left;padding:12px 9px}.packs b{display:block;font-size:17px;margin:7px 0}.packs small{font-weight:400}.warn{color:#923710;margin-top:8px;font-size:14px}.item{padding:12px 0;border-bottom:1px solid #d8cfc5}.item b{white-space:nowrap}a{color:inherit}button:disabled{opacity:.5}#file{max-width:100%;margin:12px 0}#note{overflow-wrap:anywhere}#drawing{max-width:100%;max-height:160px}#staff h2{margin-bottom:10px}#staff .scene{position:static}#owner .paper{line-height:1.6}
 @media(max-width:800px){main{max-width:580px;padding:0 12px 22px}.layout{display:block}header{gap:7px;margin:8px 0 11px}nav{width:100%;gap:0}nav button{flex:1;padding:5px;min-height:37px}.scene,.paper{padding:15px;border-radius:16px}.scene{position:static;margin-bottom:12px}#art,.scene svg{max-height:222px;margin:0 auto}.scene .line{padding-top:7px}h3{margin-top:12px}.packs b{font-size:15px}.tag{font-size:11px}.choices .dot{display:block;margin:0 auto 5px}.choices button{font-size:12px}.line{font-size:14px}.scene .line{font-size:13px}.paper .line{flex-wrap:wrap}aside{font-size:11px}}
 #total{white-space:nowrap}#chosen{display:inline-block}
-@media(min-width:801px){#client h3{margin:9px 0 5px}#client .go{margin-top:8px}#client .hint{margin-top:5px}#client .packs button{padding:9px}#client .packs b{margin:4px 0}#client details{margin-top:6px}header{margin:10px 0 14px}#client h3 button{min-height:34px;padding:7px 10px}}
+@media(min-width:801px){#client h3{margin:9px 0 5px}#client .go{margin-top:8px}#client .hint{margin-top:5px}#client .packs button{padding:9px}#client .packs b{margin:4px 0}#client #sketch{margin-top:6px}header{margin:10px 0 14px}#client h3 button{min-height:34px;padding:7px 10px}}
 @media(max-width:420px){#chosen{max-width:139px}#total{font-size:21px}}
+#sketch{margin-top:9px}#actions{margin-top:8px}#actions .go{margin:0;flex:1.55;padding:12px 3px;font-size:14px}#attach,#sample,#preview{padding:7px 3px;font-size:13px}#drawing{margin-top:8px}
+input[type=number]{appearance:textfield}input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{appearance:none}
+#staff .layout>div{min-width:0}#staff .scene{padding:18px}#staff .scene p{margin:5px 0}#staff .scene h2{font-size:25px}#staff .scene b{font-size:28px}
+#stages{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:5px}#stages button{flex:auto;font-size:13px;padding:8px}
+#queue{position:relative;max-height:225px;overflow:auto;border-block:1px solid #d5cec5}
+#queue button{display:flex;width:100%;align-items:center;justify-content:space-between;text-align:left;border:0;border-bottom:1px solid #e6dfd8;border-radius:0;padding:12px 9px}
+#queue small{display:block;font-weight:400;margin-top:4px}#queue b{font-size:12px}#queue button[aria-pressed=true]{background:#fae3cb;color:#261606;box-shadow:inset 4px 0 #9c511b}
+#queue button:hover,.drillList button:hover{background:#fff3e4}
+.score{background:linear-gradient(115deg,#ebbc8b,#d49960);padding:22px;border-radius:18px}
+.numbers,.graphs,.drillList{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.numbers>div+div{border-left:1px solid #42240950;padding-left:16px}
+.numbers b{display:block;font:800 clamp(32px,5vw,56px)/1.2 system-ui;letter-spacing:-.04em}
+.graphs{grid-template-columns:1fr 1fr;gap:36px}.graphs h3,#drill h3{font-size:18px}
+.bar{display:grid;grid-template-columns:120px 1fr 30px;align-items:center;text-align:left;width:100%;border:0;border-bottom:1px solid #ebe6df}
+.bar b{text-align:right}.bar i,.bar em{height:9px;border-radius:6px;background:#eee9e4;display:block}.bar em{background:#a45621}.bar[aria-pressed=true] i{background:#51483e}.bar[aria-pressed=true] em{background:#efb67e}
+.days{display:flex;align-items:end;gap:5px;background:#f8f5f1;border-radius:14px;padding:18px 8px;height:220px}
+.days div{flex:1;text-align:center;font-size:12px}.days i{display:block;background:#d69c64;margin:5px auto;width:70%;border-radius:5px 5px 0 0}.days div:last-child i{background:#181615}
+#drill{margin:20px 0 28px}.drillList{margin-top:8px}.drillList button{text-align:left;font-weight:400;line-height:1.6}
+@media(max-width:800px){.graphs,.drillList{grid-template-columns:1fr;gap:0}.score{padding:15px}.numbers{gap:4px;font-size:13px}.numbers>div+div{padding-left:9px}.days{height:160px;padding:8px 4px}.days div{font-size:11px}.drillList{gap:6px}#staff .scene{margin:0}#staff h2{margin-top:15px}#staff .scene h2{margin:0}#queue{max-height:192px}#stages{display:grid;grid-template-columns:repeat(6,1fr)}#stages button{padding:4px;grid-column:span 2}#stages button:nth-child(n+4){grid-column:span 3}#stages button:nth-child(3){font-size:12px}#staff .line small{font-size:12px}}
+@media(min-width:801px){#client .hint{margin-top:3px}#client h3{margin-top:6px}#client .packs b{margin:3px 0}}
 </style>
 <aside>Демо-концепт. Не официальный сайт компании. Данные из открытых источников на 24.12.2026</aside>
 <main><header><strong class="brand">CRAFTO</strong><small>Мебель по Вашим размерам</small><nav><button onclick="showRole(0)">Клиент</button><button onclick="showRole(1)">Менеджер</button><button onclick="showRole(2)">Владелец</button></nav></header>
@@ -95,12 +115,13 @@ return {standard,catalog:model.price,low:total('low_cents'),high:total('high_cen
 <h3 id="profile"></h3><div class="row choices" id="metals"></div>
 <h3 id="packTitle"></h3><div class="row packs" id="packs"></div>
 <div class="hint">Цену, сборку и декор подтвердит менеджер. Доставка отдельно.</div>
-<details id="sketch"><summary class="pick">Есть свой эскиз или проект?</summary><p>Фото или PDF останется в браузере. Перенесите размеры вручную или посмотрите, как заполняется пример.</p><input type="file" id="file" accept="image/png,image/jpeg,image/webp,application/pdf"><div><img id="drawing" hidden alt="Ваш эскиз"></div><button onclick="sample()">Разобрать пример · стол 1600 × 800 × 750</button><div id="note"></div></details><button class="go" id="submit" onclick="submitOrder()">Передать менеджеру →</button>
-<small>Только показ заявки в демо</small>
+<div id="sketch"><div class="row"><button id="attach" onclick="$('file').click()">Приложить эскиз</button><button id="sample" onclick="sample()">Пример по эскизу</button></div><input hidden type="file" id="file" accept="image/png,image/jpeg,image/webp,application/pdf"><img id="drawing" hidden alt="Ваш эскиз"><div id="note"></div><small>Фото или PDF остаётся здесь. Размеры введите вручную.</small></div>
+<div class="row" id="actions"><button id="preview" onclick="preview()">Предпросмотр</button><button class="go" id="submit" onclick="submitOrder()">Передать менеджеру</button></div>
+<small>Передача только внутри демо</small>
 
 </div></div></div>
 <div id="staff" hidden></div>
-<div id="owner" hidden><!--demo-effect--><section id="effect">
+<div id="owner" hidden><div id="analytics"></div><!--demo-effect--><section id="effect">
 <style>
 #effect{grid-column:1/-1;scroll-margin-top:72px;background:white;color:#1b1b1d;border:1px solid #ddd;border-radius:14px;padding:clamp(14px,2vw,24px);font:14px/1.45 system-ui,sans-serif;min-width:0;--ef:var(--accent,#ad1421)}
 #effect *{box-sizing:border-box}
@@ -200,17 +221,19 @@ refresh()
 </script>
 </section>
 <!--/demo-effect-->
-<div class="paper"><div class="tag">Пример за месяц · 40 заявок</div><h2>От расчёта до заказа</h2><p>40 обращений → 28 предложений → 12 заказов</p><p>Из 16 предложений без заказа по четырём нет ответа дольше двух дней. Менеджеру стоит уточнить, подошли ли размеры и цена.</p><p>Пример контроля маржи. При цене 500 BYN и себестоимости 380 BYN остаётся 120 BYN, или 24%. Если себестоимость вырастет до 410 BYN, маржа снизится до 18%.</p></div>
+<div class="paper"><p>Пример контроля маржи. При цене 500 BYN и себестоимости 380 BYN остаётся 120 BYN, или 24%. Если себестоимость вырастет до 410 BYN, маржа снизится до 18%.</p></div>
 <div class="paper"><h2>Так может работать у вас</h2><p>Внедрение – 2–4 недели, дальше сопровождение.</p><p>Роман Благов · <a onclick="track('contact_tg')" href="https://t.me/blagov369">Telegram</a> · <a onclick="track('contact_tel')" href="tel:+375298611029">+375 29 861-10-29</a></p></div></div>
 </main><footer>Введённые в форму контакты никуда не отправляются. Заявка и файлы остаются в браузере.</footer>
 <script>
 const $=id=>document.getElementById(id),screenId=new URLSearchParams(location.search).get('screen')
 function track(ev){if(location.origin==='https://skillet07.github.io'&&screenId===null)new Image().src='https://alfred.tailcfc6c9.ts.net/d/p.gif?d=crafto&e='+encodeURIComponent(ev)+'&_='+Date.now()}
 function mark(id,v){[...$(id).children].forEach((el,i)=>el.setAttribute('aria-pressed',v===i))}
-let s,order,attachment='',url=''
+let s,attachment='',url=''
 function showRole(n){
 ;['client','staff','owner'].forEach((id,i)=>{$(id).hidden=i!==n;document.querySelectorAll('nav button')[i].setAttribute('aria-pressed',i===n)})
+if(n===0)draft=false
 if(n===1)manager()
+if(n===2)dashboard()
 if(n)track(n===1?'tab_staff':'tab_owner')
 scrollTo(0,0)
 }
@@ -242,7 +265,7 @@ $('basis').textContent=q?.standard?'Цена каталога':q?'Ориенти
 $('total').textContent=displayPrice(q)
 $('chosen').textContent=q?.standard?(s.pack?'Сборку уточнит менеджер':'За изделие'):q?'Пример · условные ставки':''
 $('packTitle').textContent=q?.standard?'Сборка':'Нестандартный заказ · условные ставки'
-$('submit').disabled=!q
+$('preview').disabled=$('submit').disabled=!q
 $('art').innerHTML=q?draw(s):'<p>Уточните размеры для эскиза</p>'
 $('packs').innerHTML=packs.map((p,i)=>`<button ${q?'':'disabled'} onclick="s.pack=${i};render()">${p}<b>${q?.standard?(i?'По запросу':displayPrice(q)):range(quote({...s,pack:i}))}</b><small>${i?'Мастер соберёт на месте':'Готовые детали и крепёж'}</small></button>`).join('')
 mark('packs',s.pack)
@@ -307,20 +330,57 @@ if(file&&/^image\/(png|jpeg|webp)$/.test(file.type)){$('drawing').src=url=URL.cr
 $('note').textContent=attachment?'Приложен файл '+attachment:''
 }
 function sample(){choose(0);s.dims=[1600,800,750];s.color=1;attachment='Пример · Тор 01, графит';$('note').textContent='Пример из эскиза · Тор 01, 1600 × 800 × 750 мм, графит, чёрный металл. Проверьте поля выше.';document.querySelectorAll('#dims input').forEach((el,i)=>el.value=s.dims[i]);render();scrollTo(0,0)}
-function submitOrder(){if(!quote(s))return;order={...structuredClone(s),attachment};track('calc_submit');showRole(1)}
+const stages=['Новая','В работе','КП отправлено','Заказ','Отказ']
+const days=Array.from({length:7},(_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);return d.toLocaleDateString('ru-RU',{day:'2-digit',month:'2-digit'})})
+const tickets=[[6,0],[6,1],[5,0],[4,2],[4,1],[4,3],[3,4],[2,3],[2,2],[1,1],[1,3],[0,3]].map(([day,status],i)=>{
+ const t=reset(i%2)
+ if(i)t.dims[0]+=i*10
+ return {...t,day,status,no:12-i,example:true}
+})
+let active=tickets[0],draft=false,filter=0
+const label=t=>'№ '+t.no+' · '+days[t.day]+' · '+(t.example?'Пример':'Из конструктора')
+function preview(){if(quote(s)){draft=true;showRole(1)}}
+function submitOrder(){
+ if($('client').hidden||!quote(s))return
+ active={...structuredClone(s),attachment,no:tickets.length+1,day:6,status:0}
+ tickets.unshift(active);draft=false;filter=0;track('calc_submit');showRole(1)
+}
+function openTicket(no){
+ active=tickets.find(t=>t.no===no);draft=false;showRole(1)
+}
+function setStage(i){
+ if(draft||active.status===i||!stages[i])return
+ active.status=i;filter=i;manager()
+}
+function dashboard(){
+ const groups=stages.map((_,i)=>tickets.filter(t=>t.status===i)),daily=days.map((_,i)=>tickets.filter(t=>t.day===i).length),n=tickets.length
+ $('analytics').innerHTML=`<div class="score">
+ <div class="tag">Последние 7 дней · ${days[0]} – ${days[6]}</div>
+ <div class="numbers"><div><b id="leadCount">${n}</b>Обращения</div><div><b>${groups[3].length}</b>Заказы</div><div><b id="conversion">${Math.round(groups[3].length*100/n)}%</b>Конверсия</div></div></div>
+ <p class="hint">12 примеров и заявки из конструктора. Изменения видны до перезагрузки страницы.</p>
+ <div class="graphs"><div><h3>Заявки по статусам</h3>
+ ${groups.map((g,i)=>`<button class="bar" data-filter="${i}" aria-pressed="${filter===i}" onclick="filter=${i};dashboard();$('drill').scrollIntoView({block:'nearest'})"><span>${stages[i]}</span><i><em style="width:${100*g.length/n}%"></em></i><b class="count">${g.length}</b></button>`).join('')}</div>
+ <div><h3>Обращения по дням</h3><div class="days">${daily.map((v,i)=>`<div data-day="${i}"><b>${v}</b><i style="height:${v*100/Math.max(...daily)}px"></i>${days[i]}</div>`).join('')}</div></div></div>
+ <div id="drill"><h3>${stages[filter]} · ${groups[filter].length}</h3><small>Выберите заявку, чтобы открыть её у менеджера.</small>
+ <div class="drillList">${groups[filter].map(t=>`<button data-drill="${t.no}" onclick="openTicket(${t.no})">${label(t)}<br><b>${models[t.id].name} · ${t.dims.join(' × ')}</b></button>`).join('')||'<p>Заявок с этим статусом пока нет.</p>'}</div></div>`
+}
 function manager(){
-if(!order&&!quote(s)){$('staff').innerHTML='<p>Заполните размеры на вкладке клиента.</p>';return}
-const t=order||{...s,attachment},m=models[t.id],q=quote(t)
+ if(draft&&!quote(s))draft=false
+ const t=draft?{...s,attachment}:active,m=models[t.id],q=quote(t)
+ const queue=`<h3 class="line">Заявки · ${tickets.length}<small>До перезагрузки страницы</small></h3><div id="queue">${tickets.map(x=>`<button data-ticket="${x.no}" aria-pressed="${!draft&&t===x}" onclick="openTicket(${x.no})"><span>№ ${x.no} · ${models[x.id].name}<small>${days[x.day]} · ${x.example?'Пример':'Из конструктора'}</small></span><b>${stages[x.status]}</b></button>`).join('')}</div>`
+ const controls=draft?`<p id="previewNote">Предпросмотр. Заявка не передана и в статистику не входит.</p><button onclick="showRole(0)">Вернуться к расчёту</button>`:`<h3>Статус заявки</h3><div id="stages">${stages.map((v,i)=>`<button data-status="${i}" aria-pressed="${t.status===i}" onclick="setStage(${i})">${v}</button>`).join('')}</div><small>Смена статуса ничего не отправляет.</small>`
 const estimate=q.standard?{standard:true,catalog:q.catalog,assembly:t.pack?'Уточнить':'Без сборки',bom:q.bom.map(({bom_code,name,unit,qty})=>({bom_code,name,unit,qty})),section:q.section,gaps:q.gaps}:{...q,basis:'Пример по условным ставкам'}
-const spec={model:m.name,dimensions_mm:t.dims,board:boards[t.color][0],metal:frames[t.metal][0],package:packs[t.pack],file:t.attachment||'',check:warning(t),currency:'BYN',demo:true,estimate}
-$('staff').innerHTML=`<div class="layout"><div><div class="scene"><div class="tag">${order?'Последняя заявка · демо':'Пример заявки'} · до звонка</div><h2>${m.name}</h2><p>${t.dims.join(' × ')} мм · ${spec.board} · ${spec.metal.toLowerCase()} каркас</p><p>${q.standard?"Цена каталога за изделие":spec.package+" · пример по условным ставкам"}</p><b>${displayPrice(q)}</b><p id="fileName" style="overflow-wrap:anywhere"></p></div>
-<div class="paper"><strong>Проверить до подтверждения</strong><p>${spec.check} Уточнить декор, адрес и стоимость доставки.</p></div></div>
+const spec={ticket:draft?null:t.no,status:draft?null:stages[t.status],model:m.name,dimensions_mm:t.dims,board:boards[t.color][0],metal:frames[t.metal][0],package:packs[t.pack],file:t.attachment||'',check:warning(t),currency:'BYN',demo:true,estimate}
+$('staff').innerHTML=`<div class="layout"><div><div class="scene"><div class="tag">${draft?'Предпросмотр':label(t)}</div><h2>${m.name}</h2><p>${t.dims.join(' × ')} мм · ${spec.board} · ${spec.metal.toLowerCase()} каркас</p><p>${q.standard?"Цена каталога за изделие":spec.package+" · пример по условным ставкам"}</p><b>${displayPrice(q)}</b><p id="fileName" style="overflow-wrap:anywhere"></p></div>
+${controls}${queue}<div class="paper"><strong>Проверить до подтверждения</strong><p>${spec.check} Уточнить декор, адрес и стоимость доставки.</p></div></div>
 <div><h2>Спецификация</h2><small>${q.standard?"Каталожное изделие · состав для проверки":"Черновик · условные ставки, BYN"}</small>
 <p>${t.id?'6 полок · открытые просветы '+q.gaps.map(([v,n])=>n+' × '+v+' мм').join(', '):'1 столешница'} · 4 стойки</p>
-${q.section?`<div class="paper"><strong>Секция с дверцей Push-to-open</strong><p>${q.section.width} × ${q.section.depth} × ${q.section.height} мм</p><p>${q.section.assumption}</p><details><summary class="pick">Детали ЛДСП · 18 мм</summary>${q.section.parts.map(p=>`<div class="line item"><span>${p.name} · ${p.qty} шт.</span><b>${p.width} × ${p.depth} мм</b></div>`).join('')}<p>Кромка по периметру каждой детали.</p></details></div>`:''}
+${q.section?`<div class="paper"><strong>Секция с дверцей Push-to-open</strong><p>${q.section.width} × ${q.section.depth} × ${q.section.height} мм</p><p>${q.section.assumption}</p><h3>Детали ЛДСП · 18 мм</h3>${q.section.parts.map(p=>`<div class="line item"><span>${p.name} · ${p.qty} шт.</span><b>${p.width} × ${p.depth} мм</b></div>`).join('')}<p>Кромка по периметру каждой детали.</p></div>`:''}
 ${q.bom.map(b=>`<div class="line item"><span>${b.name}<br><small>${b.qty} ${b.unit}</small></span><b>${q.standard?"":b.sum_low.toFixed(2)+"–"+b.sum_high.toFixed(2)}</b></div>`).join('')}
 <p>${q.standard?(t.pack?"Со сборкой · уточнить доплату":"Без сборки"):`Со сборкой ${range(quote({...t,pack:1}))}, без сборки ${range(quote({...t,pack:0}))}. Итоги округлены до рубля.`}</p>
-<button class="go" id="export">Скачать спецификацию · JSON</button><button class="go" onclick="showRole(2)">Оценить время менеджера →</button></div></div>`
+<button class="go" id="export">Скачать спецификацию · JSON</button><button class="go" onclick="showRole(2)">Аналитика и расчёт времени</button></div></div>`
+const current=$('queue').querySelector('[aria-pressed=true]')
+if(current)$('queue').scrollTop=current.offsetTop
 $('fileName').textContent=spec.file?'Эскиз · '+spec.file:''
 $('export').onclick=()=>{const a=document.createElement('a');a.download='crafto.json';a.href=URL.createObjectURL(new Blob([JSON.stringify(spec,null,2)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 }
