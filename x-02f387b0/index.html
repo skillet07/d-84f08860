@@ -106,7 +106,38 @@ input[type=number]{appearance:textfield}input::-webkit-inner-spin-button,input::
 </style>
 <aside>Демо-концепт. Не официальный сайт компании. Данные из открытых источников на 24.12.2026</aside>
 <main><header><strong class="brand">CRAFTO</strong><small>Мебель по Вашим размерам</small><nav><button onclick="showRole(0)">Клиент</button><button onclick="showRole(1)">Менеджер</button><button onclick="showRole(2)">Владелец</button></nav></header>
-<div id="client"><div class="layout"><div class="scene"><div class="tag">Эскиз · размеры в мм</div><h1 id="title"></h1><div id="art"></div><div class="line"><div><span id="basis"></span><br><small id="chosen"></small></div><b id="total" aria-live="polite"></b></div></div>
+<div id="client">
+<style>
+#moviebox{display:flex;align-items:center;gap:18px;background:#0a1a29;color:white;border-radius:16px;padding:14px 20px;margin-bottom:18px}
+#watch{display:flex;align-items:center;text-align:left;background:none;color:white;border:0;padding:0;gap:16px;flex:auto;font:700 19px/1.26 system-ui}
+#watch small{display:block;color:#a6eede;margin-top:5px;font:600 13px system-ui}
+#watch img{width:63px;height:104px;object-fit:cover;border-radius:7px}
+#watch i{font:20px/46px Arial;border-radius:50%;min-width:46px;color:#0a1a29;background:#58f5d2;text-align:center;padding-left:3px}
+#trycalc{background:transparent;color:white;border-color:#96afc1;padding:10px 15px}
+#movie{padding:0;border:none;border-radius:15px;max-width:96vw;max-height:98dvh;background:#06101c;color:white;text-align:center}
+#movie::backdrop{background:#050a12e8}
+#movie video{margin:auto;display:block;width:min(95vw,41vh,42dvh);max-height:74dvh;background:black}
+#movie p{font-size:13px;max-width:380px;margin:6px auto;padding:0 10px;color:#dce7ec}
+#movie button{background:#58f5d2;color:#041926;border:0;margin:3px 4px 10px;padding:8px 13px}
+#movie #closefilm{background:transparent;color:white}
+@media(max-width:650px){#moviebox{padding:12px;display:block}#watch{width:100%;font-size:16px;gap:10px}#watch img{width:48px;height:84px}#watch i{font-size:16px;line-height:38px;min-width:38px}#trycalc{margin-top:10px;width:100%}}
+@media(max-height:520px){#movie video{max-height:63dvh}#movie p{max-width:640px}}
+</style>
+<div id="moviebox"><button id="watch" type="button"><img src="cover.jpg" alt=""><span>Как размер стола меняет цену<small>Смотреть видео · 31 сек.</small></span><i aria-hidden="true">▶</i></button><button type="button" id="trycalc">Попробовать самому</button></div>
+<dialog id="movie" aria-label="Расчёт стола Тор 01"><video id="film" playsinline controls preload="none" poster="cover.jpg" src="crafto-demo.mp4"></video><p>В видео показан базовый расчёт без сборки. В демо верхняя граница на 15% выше базовой. Цены условные.</p><button id="closefilm" type="button">Закрыть</button><button id="goCalc" type="button">К расчёту</button></dialog>
+<script>
+(()=>{
+const get=id=>document.getElementById(id), modal=get('movie'),v=get('film')
+function jump(){if(modal.open)modal.close();get('client').querySelector('.scene').scrollIntoView({block:'start'});get('types').querySelector('button').focus({preventScroll:true})}
+get('watch').onclick=()=>{modal.showModal();v.play().catch(()=>{})}
+get('trycalc').onclick=get('goCalc').onclick=jump
+get('closefilm').onclick=()=>modal.close()
+modal.onclose=()=>v.pause()
+v.addEventListener('playing',()=>track('video_start'),{once:true})
+v.addEventListener('ended',()=>track('video_end'),{once:true})
+})()
+</script>
+<div class="layout"><div class="scene"><div class="tag">Эскиз · размеры в мм</div><h1 id="title"></h1><div id="art"></div><div class="line"><div><span id="basis"></span><br><small id="chosen"></small></div><b id="total" aria-live="polite"></b></div></div>
 <div><div class="row" id="types"><button onclick="choose(0)">Стол Тор 01</button><button onclick="choose(1)">Стеллаж Бонд</button></div>
 <div id="catalog" class="hint"></div><div id="doorInfo" class="hint" hidden></div>
 <h3 class="line">Ваши размеры, мм <button onclick="choose(s.id)">Сбросить</button></h3>
