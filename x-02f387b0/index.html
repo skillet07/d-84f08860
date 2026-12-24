@@ -1,0 +1,366 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Crafto · Мебель по Вашим размерам</title>
+<script id="pricing">
+function roundInt(v) { return Math.floor(v + 0.5); }
+function round10(v) { return Math.floor(v / 10 + 0.5) * 10; }
+function r3(v) { return Math.floor(v * 1000 + 0.5) / 1000; }
+function r2(v) { return Math.floor(v * 100 + 0.5) / 100; }
+function distributeBays(totalInnerMm, bays) {
+  const base = Math.floor(totalInnerMm / bays);
+  const rem = totalInnerMm % bays;
+  const out = [];
+  for (let i = 0; i < bays; i++) {
+    out.push(Math.max(50, base + (i < rem ? 1 : 0)));
+  }
+  return out;
+}
+
+function groupCounts(values) {
+  const m = new Map();
+  for (const v of values) {
+    m.set(v, (m.get(v) || 0) + 1);
+  }
+  return Array.from(m.entries());
+}
+
+const models=[
+ {name:'Тор 01',price:350,size:[1380,700,750],min:[900,450,650],max:[2000,950,900],profile:30,count:1,rate:24,install:50},
+ {name:'Бонд Мини Лофт 11',price:550,size:[600,320,1900],min:[400,250,1000],max:[1000,550,2300],profile:20,count:6,rate:13,install:80}]
+const boards=[['Золотистый дуб','#c58a49',90],['Графит','#515151',95],['Белый','#fffaf0',86]],frames=[['Чёрный','#242323',0],['Белый','#fcf8ee',28]]
+function reset(id){return {id,dims:[...models[id].size],color:id,metal:0,pack:0}}
+function quote({id,dims,color,metal,pack}){
+const model=models[id]
+if(!model||dims.length!==3||!dims.every((v,i)=>Number.isInteger(v)&&v>=model.min[i]&&v<=model.max[i]))return null
+const [w,d,h]=dims,n=model.count,area=w*d*n,edge=2*(w+d)*n,length=edge+4*h
+  const bom = [];
+  function addBom(bomCode, category, name, unit, qtyVal, sumLow, sumHigh) {
+    bom.push({
+      bom_code: bomCode,
+      category: category,
+      name: name,
+      unit: unit,
+      qty: qtyVal,
+      sum_low: sumLow/100, sum_high: sumHigh/100,
+      low_cents:sumLow, high_cents:sumHigh
+    });
+  }
+function line(code,name,unit,q,rate,scale=1){
+ const cents=percent=>Math.floor((2*q*rate*percent+scale)/(2*scale))
+ addBom(code,'custom',name,unit,q/scale,cents(100),cents(115))
+}
+line('LDSP','ЛДСП 18 мм · '+boards[color][0],'м²',area,boards[color][2],1000000)
+line('EDGE','Кромка','м',edge,4,1000)
+line('METAL',`Профиль ${model.profile}×${model.profile} · ${frames[metal][0]}`,'м',length,model.rate,1000)
+line('SHOP','Раскрой, сварка и окраска','компл.',1,(id?110:75)+frames[metal][2])
+if(pack)addBom('INSTALL','service','Сборка на месте','усл.',1,100*model.install,100*model.install)
+const total=k=>Math.floor((bom.reduce((s,x)=>s+x[k],0)+50)/100)
+const standard=dims.every((v,i)=>v===model.size[i])&&color===id&&metal===0
+return {standard,catalog:model.price,low:total('low_cents'),high:total('high_cents'),bom,gaps:id?groupCounts(distributeBays(h-18*n,n-1)):[]}
+}
+</script>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#181615;font:15px/1.4 Arial,sans-serif;--accent:#884213}aside,footer{text-align:center;background:#f6f5f3;color:#554d45;padding:7px;font-size:12px}main{max-width:1160px;margin:auto;padding:0 16px 36px}header,.line{display:flex;align-items:center;justify-content:space-between;gap:8px}header{margin:15px 0 20px;flex-wrap:wrap}strong.brand{font:1000 23px system-ui;letter-spacing:1px}nav,.row{display:flex;gap:7px}nav{background:#f3f2ef;padding:4px;border-radius:12px}button,.pick{cursor:pointer;font:bold 14px Arial;background:white;border:1px solid #d5cec5;padding:11px 8px;min-height:44px;border-radius:8px;color:inherit}button:hover,.pick:hover{border-color:black}nav button{background:none;border:none;padding:9px 16px}button[aria-pressed=true],.go{background:#141312;color:white;border-color:#141312}.go{width:100%;margin-top:14px;font-size:16px;padding:15px}.row>*{flex:1;min-width:0}h1,h2,h3,p{margin:0}h1,h2{font:800 clamp(24px,3vw,36px)/1.1 system-ui;letter-spacing:-.035em;text-wrap:balance}h3{font-size:15px;margin:17px 0 7px}small,.hint,details{font-size:13px;color:#62584f}.hint,details,p{margin-top:9px}.layout{display:grid;grid-template-columns:1.16fr 1fr;gap:32px;align-items:start}.scene,.paper{padding:24px;border-radius:22px;background:#d69c64}.scene{position:sticky;top:15px;background:linear-gradient(115deg,#ebbc8b,#d49960)}.paper{background:#f7f4ef;margin-top:16px}#art{aspect-ratio:400/258;max-height:380px}.scene svg{display:block;width:100%;margin:8px auto}.scene .line{border-top:1px solid #4f321e52;padding-top:13px}.scene b{font-size:clamp(23px,3vw,36px);letter-spacing:-.03em}.scene small{color:#362415}.tag{font-weight:bold;font-size:12px;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px}.dims input{width:100%;font:bold 19px Arial;padding:10px 6px;border:1px solid #aaa39d;border-radius:7px;margin-top:4px}.dims input:invalid{border-color:#ad2c13}.dims label{font-size:13px}.choices button{padding:8px 3px;font-size:13px}.dot{display:inline-block;width:19px;height:19px;border-radius:50%;vertical-align:middle;border:1px solid #888;margin-right:5px}.choices button[aria-pressed=true],.packs button[aria-pressed=true]{color:#141312;background:#fff3e4;box-shadow:inset 0 0 0 1px black}.packs button{text-align:left;padding:12px 9px}.packs b{display:block;font-size:17px;margin:7px 0}.packs small{font-weight:400}.warn{color:#923710;margin-top:8px;font-size:14px}.item{padding:12px 0;border-bottom:1px solid #d8cfc5}.item b{white-space:nowrap}a{color:inherit}summary{cursor:pointer}button:disabled{opacity:.5}#file{max-width:100%;margin:12px 0}#note{overflow-wrap:anywhere}#drawing{max-width:100%;max-height:160px}#staff h2{margin-bottom:10px}#staff .scene{position:static}#owner .paper{line-height:1.6}
+@media(max-width:800px){main{max-width:580px;padding:0 12px 22px}.layout{display:block}header{gap:7px;margin:8px 0 11px}nav{width:100%;gap:0}nav button{flex:1;padding:5px;min-height:37px}.scene,.paper{padding:15px;border-radius:16px}.scene{position:static;margin-bottom:12px}#art,.scene svg{max-height:222px;margin:0 auto}.scene .line{padding-top:7px}h3{margin-top:12px}.packs b{font-size:15px}.tag{font-size:11px}.choices .dot{display:block;margin:0 auto 5px}.choices button{font-size:12px}.line{font-size:14px}.scene .line{font-size:13px}.paper .line{flex-wrap:wrap}aside{font-size:11px}}
+#total{white-space:nowrap}#chosen{display:inline-block}
+@media(min-width:801px){#client h3{margin:9px 0 5px}#client .go{margin-top:8px}#client .hint{margin-top:5px}#client .packs button{padding:9px}#client .packs b{margin:4px 0}#client details{margin-top:6px}header{margin:10px 0 14px}#client h3 button{min-height:34px;padding:7px 10px}}
+@media(max-width:420px){#chosen{max-width:139px}#total{font-size:21px}}
+</style>
+<aside>Демо-концепт. Не официальный сайт компании. Данные из открытых источников на 24.12.2026</aside>
+<main><header><strong class="brand">CRAFTO</strong><small>Мебель по Вашим размерам</small><nav><button onclick="showRole(0)">Клиент</button><button onclick="showRole(1)">Менеджер</button><button onclick="showRole(2)">Владелец</button></nav></header>
+<div id="client"><div class="layout"><div class="scene"><div class="tag">Эскиз · размеры в мм</div><h1 id="title"></h1><div id="art"></div><div class="line"><div><span id="basis"></span><br><small id="chosen"></small></div><b id="total" aria-live="polite"></b></div></div>
+<div><div class="row" id="types"><button onclick="choose(0)">Стол Тор 01</button><button onclick="choose(1)">Стеллаж Бонд</button></div>
+<div id="catalog" class="hint"></div>
+<h3 class="line">Ваши размеры, мм <button onclick="choose(s.id)">Сбросить</button></h3>
+<div id="dims" class="row dims"></div><div id="issue" class="warn" role="status"></div>
+<h3>ЛДСП · 18 мм</h3><div class="row choices" id="colors"></div>
+<h3 id="profile"></h3><div class="row choices" id="metals"></div>
+<h3 id="packTitle"></h3><div class="row packs" id="packs"></div>
+<div class="hint">Цену, сборку и декор подтвердит менеджер. Доставка отдельно.</div>
+<details id="sketch"><summary class="pick">Есть свой эскиз или проект?</summary><p>Фото или PDF останется в браузере. Перенесите размеры вручную или посмотрите, как заполняется пример.</p><input type="file" id="file" accept="image/png,image/jpeg,image/webp,application/pdf"><div><img id="drawing" hidden alt="Ваш эскиз"></div><button onclick="sample()">Разобрать пример · стол 1600 × 800 × 750</button><div id="note"></div></details><button class="go" id="submit" onclick="submitOrder()">Передать менеджеру →</button>
+<small>Только показ заявки в демо</small>
+
+</div></div></div>
+<div id="staff" hidden></div>
+<div id="owner" hidden><!--demo-effect--><section id="effect">
+<style>
+#effect{grid-column:1/-1;scroll-margin-top:72px;background:white;color:#1b1b1d;border:1px solid #ddd;border-radius:14px;padding:clamp(14px,2vw,24px);font:14px/1.45 system-ui,sans-serif;min-width:0;--ef:var(--accent,#ad1421)}
+#effect *{box-sizing:border-box}
+#effect h2{margin:0 0 6px;font-size:clamp(20px,3vw,26px);line-height:1.2;letter-spacing:-.03em;color:inherit}
+#effect p{margin:6px 0 12px;color:#535358;font-size:13px}
+#effect .ef-grid{display:grid;gap:18px;align-items:start}
+#effect .ef-base{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;align-items:end}
+#effect label,#effect .ef-head{font-size:12px;line-height:1.35;color:#47474c;font-weight:600;display:block}
+#effect input{display:block;width:100%;min-width:0;padding:8px 3px;text-align:center;border-radius:7px;border:1px solid #bbb;background:white;color:#19191c;font:600 16px/1.4 system-ui;margin-top:5px;min-height:44px;appearance:textfield}
+#effect input:invalid{border:2px solid #bb1823}
+#effect input::-webkit-inner-spin-button{appearance:none}
+#effect input:focus-visible,#effect button:focus-visible{outline:2px solid #1770b0;outline-offset:2px}
+#effect .ef-row{display:grid;grid-template-columns:minmax(0,1fr) 22% 22%;gap:8px;align-items:center;padding:6px 0;border-top:1px solid #eee;overflow-wrap:anywhere;font-size:13px}
+#effect .ef-head{margin-top:12px;font-size:12px}
+#effect .ef-row input{margin:0}
+#effect .ef-head span:not(:first-child){text-align:center}
+#effect .ef-results{background:#202024;color:white;border-radius:12px;padding:16px;min-width:0;overflow-wrap:anywhere}
+#effect .ef-results p{color:#e1e1e4;margin:8px 0 0}
+#effect .ef-results strong{font-size:clamp(20px,3vw,26px);display:block;letter-spacing:-.02em;line-height:1.2;margin:3px 0 10px}
+#effect .ef-auto{margin:10px 0 15px;padding:10px 12px;background:#f5f5f5;border-radius:8px}
+#effect #ef-info{margin:0;color:#363639;line-height:1.45}
+#effect .ef-auto label{display:flex;align-items:center;gap:8px;padding:8px 0 1px;color:#222;cursor:pointer;font-size:13px}
+#effect #ef-private{width:18px;height:18px;min-height:0;flex:none;margin:0;padding:0;appearance:auto;accent-color:#333}
+#effect #ef-status:empty{display:none}
+#effect #ef-reset{border:0;border-bottom:1px solid #aaa;padding:8px 0;color:#424247;background:none;font-size:13px;cursor:pointer}
+#effect #ef-status{font-weight:600;margin-top:6px}
+@media(min-width:850px){#effect .ef-grid{grid-template-columns:1.1fr 1fr;gap:30px}}
+</style>
+<h2>Сколько времени можно высвободить?</h2>
+<p id="ef-intro">Пример за месяц. Подставьте свои цифры и оцените, сколько минут останется на проверку и правки.</p>
+<div class="ef-auto"><p id="ef-info">Роман Благов автоматически получит все значения расчета и историю изменений.</p>
+<label><input id="ef-private" type="checkbox">Отключить сохранение в этой вкладке</label>
+<div role="status" id="ef-status"></div></div>
+<div class="ef-grid">
+<div>
+<div class="ef-base"></div>
+<div class="ef-row ef-head"><span>Минут на заявку</span><span>Сейчас</span><span>После</span></div>
+<div id="ef-rows"></div>
+<button type="button" id="ef-reset">Вернуть пример</button>
+</div>
+<div>
+<div class="ef-results" aria-live="polite">
+<span id="ef-label">Время за месяц</span><strong id="ef-time"></strong>
+<span id="ef-gross"></span>
+<p>Оценка за вычетом расходов в месяц</p><strong id="ef-net"></strong>
+<p>Это стоимость рабочего времени. Денежная экономия появится, если сократятся оплачиваемые часы или другие расходы. Разовое внедрение не учтено.</p>
+</div>
+</div></div>
+<script>
+(()=>{
+const config={"slug": "crafto", "currency": "BYN", "volume": 40, "rate": 30, "cost": 100, "rows": [["Уточнить размеры и декор", 10, 3], ["Рассчитать и проверить конструкцию", 18, 9], ["Оформить предложение", 7, 2]]};
+const box=document.getElementById('effect'),get=id=>box.querySelector('#ef-'+id)
+const fields=[],initial=[]
+const {currency,rows}=config
+const demo=location.origin!=='https://skillet07.github.io'||new URLSearchParams(location.search).has('screen')
+function field(parent,id,title,value,max){
+ const i=document.createElement('input')
+ Object.assign(i,{id:'ef-'+id,type:'number',inputMode:'numeric',min:0,max,step:1,required:true,value})
+ i.setAttribute('aria-describedby','ef-info');i.setAttribute('aria-label',title);parent.append(i);fields.push(i);initial.push(value)
+}
+;[['volume','Заявок в месяц',100000],['rate',currency+' за час работы',100000],['cost','Расходы в месяц, '+currency,10000000]].forEach(([id,label,max])=>{
+ const l=document.createElement('label');l.textContent=label;box.querySelector('.ef-base').append(l);field(l,id,label,config[id],max)
+})
+rows.forEach(([name,a,b],idx)=>{
+ const row=document.createElement('div');row.className='ef-row'
+ const label=document.createElement('span');label.textContent=name;row.append(label)
+ field(row,idx+'a',name+', сейчас, минут',a,1440);field(row,idx+'b',name+', после, минут',b,1440)
+ get('rows').append(row)
+})
+const cents=n=>Math.sign(n)*Math.floor((Math.abs(n)*100+30)/60)
+const money=n=>(cents(n)/100).toLocaleString('ru-RU',{minimumFractionDigits:2,maximumFractionDigits:2})+' '+currency
+function snapshot(){
+ if(fields.some(i=>!i.value.trim()||!Number.isInteger(i.valueAsNumber)||i.valueAsNumber<0||i.valueAsNumber>Number(i.max)))return null
+ const [volume,rate,cost,...t]=fields.map(i=>i.valueAsNumber)
+ return {slug:config.slug,currency,volume,rate,cost,rows:rows.map(([name],k)=>[name,t[2*k],t[2*k+1]])}
+}
+function refresh(){
+ const d=snapshot()
+ get('intro').textContent=fields.every((i,j)=>i.valueAsNumber===initial[j])?'Пример за месяц. Замените цифры своими. Включите проверку в «После», а стоимость решения в расходы.':'Ваш сценарий. Включите в «После» проверку и правки, в расходы — стоимость решения за месяц.'
+ const time=get('time'),net=get('net')
+ if(!d){
+  time.textContent='Проверьте выделенные поля';net.textContent='—';get('gross').textContent='';get('label').textContent='Нужны целые неотрицательные числа'
+  delete time.dataset.minutes;delete net.dataset.cents;return
+ }
+ const min=d.volume*d.rows.reduce((s,[,a,b])=>s+a-b,0)
+ const gross=min*d.rate,after=gross-60*d.cost
+ get('label').textContent=min<0?'Дополнительное время в месяц':min===0?'Время не изменится':'Освободится в месяц'
+ time.textContent=Math.floor(Math.abs(min)/60).toLocaleString('ru-RU')+' ч '+Math.abs(min)%60+' мин'
+ time.dataset.minutes=min
+ get('gross').textContent='Стоимость времени '+money(gross)+' · расходы '+money(d.cost*60)
+ net.dataset.cents=cents(after);net.textContent=money(after)
+}
+const key='demo-private:'+config.slug
+let local=demo
+try {local=local||sessionStorage.getItem(key)==='yes'}catch{}
+const toggle=get('private'),info=get('info'),status=get('status')
+const updated=new Set(),pending=new Set()
+const visit=demo?'':crypto.randomUUID().replaceAll('-','').slice(0,24)
+let timer,seq=0,last=null,epoch=0,revision=0,dirty=false
+function notice(){
+ toggle.checked=toggle.disabled=local
+ info.textContent=demo?'Режим просмотра. Отправка отключена.':local?'Новые значения остаются на устройстве. Уже отправленные расчеты сохранятся.':'Для обсуждения на созвоне Роман Благов автоматически получит историю изменений и все цифры расчета после паузы или перехода к другому полю.'
+}
+toggle.onchange=()=>{
+ if(!toggle.checked||local)return
+ local=true
+ try{sessionStorage.setItem(key,'yes')}catch{}
+ clearTimeout(timer)
+ for(const controller of pending)controller.abort()
+ status.textContent=''
+ notice()
+}
+async function save(item,generation){
+ const data=item.data
+ for(let attempt=0;attempt<2&&!local&&epoch===generation;attempt++){
+  const controller=new AbortController()
+  pending.add(controller)
+  const timeout=setTimeout(()=>controller.abort(),9000)
+  try{
+   const r=await fetch('https://alfred.tailcfc6c9.ts.net/d/effect',{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',headers:{'Content-Type':'text/plain'},body:JSON.stringify(data),keepalive:true,signal:controller.signal})
+   if(r.ok&&(await r.json()).id===data.id){
+    item.state='saved'
+    if(last===item&&item.rev===revision&&!local)status.textContent='Сохранено для Романа'
+    return
+   }
+   if(r.status>=400&&r.status<500)break
+  }catch{}finally{clearTimeout(timeout);pending.delete(controller)}
+  if(attempt===0&&!local)await new Promise(resolve=>setTimeout(resolve,700))
+ }
+ item.state='failed'
+ if(last===item&&item.rev===revision&&!local)status.textContent='Сохранение не подтверждено'
+}
+function commit(){
+ clearTimeout(timer)
+ if(local||!dirty)return
+ const d=snapshot()
+ if(!d)return
+ const edited=[...updated].sort((a,b)=>a-b)
+ const content=JSON.stringify([d,edited])
+ dirty=false
+ if(last?.content!==content){
+  const data={...d,edited,visit,seq:++seq,id:crypto.randomUUID().replaceAll('-','')}
+  last={data,content,state:'new'}
+ }
+ last.rev=revision
+ if(last.state==='saved'){status.textContent='Сохранено для Романа';return}
+ status.textContent='Сохраняем расчет…'
+ if(last.state==='pending')return
+ last.state='pending'
+ save(last,epoch)
+}
+box.addEventListener('input',event=>{
+ const index=fields.indexOf(event.target)
+ if(index<0)return
+ refresh()
+ if(local||!event.isTrusted)return
+ clearTimeout(timer)
+ revision++
+ status.textContent=''
+ dirty=false
+ if(!event.target.validity.valid)return
+ updated.add(index)
+ dirty=true
+ timer=setTimeout(commit,1300)
+})
+box.addEventListener('focusout',event=>{
+ if(fields.includes(event.target)&&fields.includes(event.relatedTarget))commit()
+})
+window.addEventListener('pagehide',commit)
+document.addEventListener('visibilitychange',()=>{if(document.hidden)commit()})
+get('reset').onclick=()=>{
+ clearTimeout(timer);epoch++;revision++;dirty=false;last=null;updated.clear();status.textContent=''
+ fields.forEach((f,i)=>f.value=initial[i]);refresh()
+}
+notice()
+refresh()
+})()
+</script>
+</section>
+<!--/demo-effect-->
+<div class="paper"><div class="tag">Пример за месяц · 40 заявок</div><h2>От расчёта до заказа</h2><p>40 обращений → 28 предложений → 12 заказов</p><p>Из 16 предложений без заказа по четырём нет ответа дольше двух дней. Менеджеру стоит уточнить, подошли ли размеры и цена.</p><p>Пример контроля маржи. При цене 500 BYN и себестоимости 380 BYN остаётся 120 BYN, или 24%. Если себестоимость вырастет до 410 BYN, маржа снизится до 18%.</p></div>
+<div class="paper"><h2>Так может работать у вас</h2><p>Внедрение – 2–4 недели, дальше сопровождение.</p><p>Роман Благов · <a onclick="track('contact_tg')" href="https://t.me/blagov369">Telegram</a> · <a onclick="track('contact_tel')" href="tel:+375298611029">+375 29 861-10-29</a></p></div></div>
+</main><footer>Введённые в форму контакты никуда не отправляются. Заявка и файлы остаются в браузере.</footer>
+<script>
+const $=id=>document.getElementById(id),screenId=new URLSearchParams(location.search).get('screen')
+function track(ev){if(location.origin==='https://skillet07.github.io'&&screenId===null)new Image().src='https://alfred.tailcfc6c9.ts.net/d/p.gif?d=crafto&e='+encodeURIComponent(ev)+'&_='+Date.now()}
+function mark(id,v){[...$(id).children].forEach((el,i)=>el.setAttribute('aria-pressed',v===i))}
+let s,order,attachment='',url=''
+function showRole(n){
+;['client','staff','owner'].forEach((id,i)=>{$(id).hidden=i!==n;document.querySelectorAll('nav button')[i].setAttribute('aria-pressed',i===n)})
+if(n===1)manager()
+if(n)track(n===1?'tab_staff':'tab_owner')
+scrollTo(0,0)
+}
+function choose(id){
+s=reset(id)
+const m=models[id]
+$('title').textContent=(id?'Стеллаж ':'Стол ')+m.name
+$('catalog').innerHTML=`Каталог · <b>${m.price} BYN</b> за ${m.size.join(' × ')} мм<br>${boards[id][0]} · чёрный каркас`
+$('profile').textContent=`Металл · профиль ${m.profile} × ${m.profile} мм`
+$('dims').innerHTML=['Ширина','Глубина','Высота'].map((l,i)=>`<label>${l}<input required type="number" inputmode="numeric" min="${m.min[i]}" max="${m.max[i]}" value="${s.dims[i]}" oninput="s.dims[${i}]=this.valueAsNumber;render()"></label>`).join('')
+attachment='';$('file').value='';$('note').textContent='';$('drawing').hidden=true
+if(url)URL.revokeObjectURL(url)
+render()
+}
+function swatches(id,key,list){
+$(id).innerHTML=list.map(([name,color],i)=>`<button onclick="s.${key}=${i};render()"><span class="dot" style="background:${color}"></span>${name}</button>`).join('')
+}
+swatches('colors','color',boards);swatches('metals','metal',frames)
+function warning(t){return t.id?(t.dims[0]>800?'Проверить прогиб длинных полок и крепление к стене.':'Согласовать нагрузку на полки и крепление к стене.'):(t.dims[0]>1600?'Проверить необходимость дополнительной опоры.':'Согласовать нагрузку и расположение опор.')}
+const range=q=>q?`${q.low}–${q.high} BYN`:'—',packs=['Без сборки','Со сборкой']
+function displayPrice(q){return q?.standard?q.catalog+' BYN':range(q)}
+function render(){
+const q=quote(s),m=models[s.id]
+mark('types',s.id);mark('colors',s.color);mark('metals',s.metal)
+$('issue').textContent=q?(s.dims[0]>(s.id?800:1600)?warning(s):''):`Введите целые мм. Ширина ${m.min[0]}–${m.max[0]}, глубина ${m.min[1]}–${m.max[1]}, высота ${m.min[2]}–${m.max[2]}.`
+$('basis').textContent=q?.standard?'Цена каталога':q?'Ориентир на заказ':'Нужны размеры'
+$('total').textContent=displayPrice(q)
+$('chosen').textContent=q?.standard?(s.pack?'Сборку уточнит менеджер':'За изделие'):q?'Пример · условные ставки':''
+$('packTitle').textContent=q?.standard?'Сборка':'Нестандартный заказ · условные ставки'
+$('submit').disabled=!q
+$('art').innerHTML=q?draw(s):'<p>Уточните размеры для эскиза</p>'
+$('packs').innerHTML=packs.map((p,i)=>`<button ${q?'':'disabled'} onclick="s.pack=${i};render()">${p}<b>${q?.standard?(i?'По запросу':displayPrice(q)):range(quote({...s,pack:i}))}</b><small>${i?'Мастер соберёт на месте':'Готовые детали и крепёж'}</small></button>`).join('')
+mark('packs',s.pack)
+}
+function draw(t){
+const [w,d,h]=t.dims,m=models[t.id],c=boards[t.color][1],f=frames[t.metal][1]
+const k=Math.min(325/(w+.61*d),192/(h+.15*w+.36*d)),W=w*k,D=d*k,H=h*k,X=(400-W-.61*D)/2-5,Y=125-(H+.15*W-.36*D)/2
+const pt=(x,y,z)=>[X+x+.61*y,Y+.15*x-.36*y+z]
+let out=`<svg viewBox="0 0 400 258" role="img" aria-label="Эскиз ${m.name} ${t.dims.join(' на ')} мм"><defs><filter id="blur" x="-80%" y="-100%" width="260%" height="300%"><feGaussianBlur stdDeviation="7"/></filter><linearGradient id="wood" x2=".95" y2=".3"><stop stop-color="${c}"/><stop offset="1" stop-color="${c}"/><stop offset="1" stop-color="#fff"/></linearGradient></defs>`
+function poly(points,fill,opacity=1,attr=''){out+=`<polygon points="${points.join(' ')}" fill="${fill}" opacity="${opacity}" ${attr}/>`}
+function line(a,b,color,width){out+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${color}" stroke-width="${width}"/>`}
+function box(x,y,z,a,b,r,color,board=false){
+const A=pt(x,y,z),B=pt(x+a,y,z),C=pt(x+a,y+b,z),E=pt(x,y+b,z),F=pt(x,y,z+r),G=pt(x+a,y,z+r),I=pt(x+a,y+b,z+r)
+for(const [p,o] of [[[A,B,G,F],.2],[[B,C,I,G],.42],[[A,B,C,E],0]]){
+poly(p,color,1,'stroke="#291807" stroke-opacity=".38" stroke-width=".55"')
+if(o)poly(p,'black',o)
+}
+if(board&&t.color===0)for(let j=1;j<44;j++){
+let v=b*j/44;line(pt(0,v,z),pt(a,v,z),j%3?'#71370548':'#fff0c966',.25+j%5*.14)}
+}
+poly([pt(0,0,H),pt(W,0,H),pt(W,D,H),pt(0,D,H)],'#421f08',.36,'filter="url(#blur)"')
+let p=Math.max(2.6,k*m.profile),r=Math.max(2,k*18)
+for(let x of [0,W-p])box(x,D-p,0,p,p,H,f)
+for(let j=m.count-1;j>=0;j--){
+let z=j*(H-r-p)/5
+box(0,0,z+r,W,p,p,f);box(W-p,0,z+r,p,D,p,f)
+box(0,0,z,W,D,r,c,true)
+}
+for(let x of [0,W-p])box(x,0,r,p,p,H-r,f)
+function dim(a,b,value,offset){
+let dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy)
+out+=`<g transform="translate(${a}) rotate(${Math.atan2(dy,dx)*180/Math.PI})"><path d="M0 -4V4M0 0H${L}m0 -4v8" stroke="#432915" fill="none"/><text x="${L/2}" y="${offset}" text-anchor="middle" font-size="16" font-weight="bold">${value}</text></g>`}
+dim(pt(0,0,H+12),pt(W,0,H+12),w,17)
+dim(pt(W+13,0,H+8),pt(W+13,D,H+8),d,17)
+dim(pt(W+15,D,H),pt(W+15,D,0),h,17)
+return out+'</svg>'
+}
+$('file').onchange=e=>{
+const file=e.target.files[0];attachment=file?.name||'';$('drawing').hidden=true
+if(url)URL.revokeObjectURL(url)
+if(file&&/^image\/(png|jpeg|webp)$/.test(file.type)){$('drawing').src=url=URL.createObjectURL(file);$('drawing').hidden=false}
+$('note').textContent=attachment?'Приложен файл '+attachment:''
+}
+function sample(){choose(0);s.dims=[1600,800,750];s.color=1;attachment='Пример · Тор 01, графит';$('note').textContent='Пример из эскиза · Тор 01, 1600 × 800 × 750 мм, графит, чёрный металл. Проверьте поля выше.';document.querySelectorAll('#dims input').forEach((el,i)=>el.value=s.dims[i]);render();scrollTo(0,0)}
+function submitOrder(){if(!quote(s))return;order={...structuredClone(s),attachment};track('calc_submit');showRole(1)}
+function manager(){
+if(!order&&!quote(s)){$('staff').innerHTML='<p>Заполните размеры на вкладке клиента.</p>';return}
+const t=order||{...s,attachment},m=models[t.id],q=quote(t)
+const estimate=q.standard?{standard:true,catalog:q.catalog,assembly:t.pack?'Уточнить':'Без сборки',bom:q.bom.map(({bom_code,name,unit,qty})=>({bom_code,name,unit,qty})),gaps:q.gaps}:{...q,basis:'Пример по условным ставкам'}
+const spec={model:m.name,dimensions_mm:t.dims,board:boards[t.color][0],metal:frames[t.metal][0],package:packs[t.pack],file:t.attachment||'',check:warning(t),currency:'BYN',demo:true,estimate}
+$('staff').innerHTML=`<div class="layout"><div><div class="scene"><div class="tag">${order?'Последняя заявка · демо':'Пример заявки'} · до звонка</div><h2>${m.name}</h2><p>${t.dims.join(' × ')} мм · ${spec.board} · ${spec.metal.toLowerCase()} каркас</p><p>${q.standard?"Цена каталога за изделие":spec.package+" · пример по условным ставкам"}</p><b>${displayPrice(q)}</b><p id="fileName" style="overflow-wrap:anywhere"></p></div>
+<div class="paper"><strong>Проверить до подтверждения</strong><p>${spec.check} Уточнить декор, адрес и стоимость доставки.</p></div></div>
+<div><h2>Спецификация</h2><small>${q.standard?"Каталожное изделие · состав для проверки":"Черновик · условные ставки, BYN"}</small>
+<p>${t.id?'6 полок · просветы '+q.gaps.map(([v,n])=>n+' × '+v+' мм').join(', '):'1 столешница'} · 4 стойки</p>
+${q.bom.map(b=>`<div class="line item"><span>${b.name}<br><small>${b.qty} ${b.unit}</small></span><b>${q.standard?"":b.sum_low.toFixed(2)+"–"+b.sum_high.toFixed(2)}</b></div>`).join('')}
+<p>${q.standard?(t.pack?"Со сборкой · уточнить доплату":"Без сборки"):`Со сборкой ${range(quote({...t,pack:1}))}, без сборки ${range(quote({...t,pack:0}))}. Итоги округлены до рубля.`}</p>
+<button class="go" id="export">Скачать спецификацию · JSON</button><button class="go" onclick="showRole(2)">Оценить время менеджера →</button></div></div>`
+$('fileName').textContent=spec.file?'Эскиз · '+spec.file:''
+$('export').onclick=()=>{const a=document.createElement('a');a.download='crafto.json';a.href=URL.createObjectURL(new Blob([JSON.stringify(spec,null,2)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+}
+choose(0);track('open');showRole(['1','2'].includes(screenId)?Number(screenId):0)
+</script></html>
