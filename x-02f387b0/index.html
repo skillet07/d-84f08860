@@ -27,10 +27,26 @@ const models=[
  {name:'Бонд Мини Лофт 11',price:550,size:[600,320,1900],min:[400,250,1000],max:[1000,550,2300],profile:20,count:6,rate:13,install:80}]
 const boards=[['Золотистый дуб','#c58a49',90],['Графит','#515151',95],['Белый','#fffaf0',86]],frames=[['Чёрный','#242323',0],['Белый','#fcf8ee',28]]
 function reset(id){return {id,dims:[...models[id].size],color:id,metal:0,pack:0}}
+function cabinet(w,d,h){
+ const width=w-40, depth=d-18, height=Math.floor(h/5)
+ const part=(name,qty,width,depth)=>({name,qty,width,depth})
+ const parts=[
+  part('Открытая полка',4,width,d),
+  part('Крышка',1,width,depth),
+  part('Внутренняя полка',1,width-36,depth-18),
+  part('Дно',1,width,depth),
+  part('Боковина',2,height-36,depth),
+  part('Задняя стенка',1,width-36,height-36),
+  part('Дверца',1,width-4,height-4)]
+ return {width,depth:d,height,parts,assumption:'Пример, мм. Четыре открытые полки, крышка и внутренняя полка. Дно отдельно. Размеры проверить перед изготовлением.'}
+}
 function quote({id,dims,color,metal,pack}){
 const model=models[id]
 if(!model||dims.length!==3||!dims.every((v,i)=>Number.isInteger(v)&&v>=model.min[i]&&v<=model.max[i]))return null
-const [w,d,h]=dims,n=model.count,area=w*d*n,edge=2*(w+d)*n,length=edge+4*h
+const [w,d,h]=dims,n=model.count,length=2*(w+d)*n+4*h
+const section=id?cabinet(w,d,h):null
+const area=id?section.parts.reduce((sum,p)=>sum+p.qty*p.width*p.depth,0):w*d
+const edge=id?section.parts.reduce((sum,p)=>sum+2*p.qty*(p.width+p.depth),0):2*(w+d)
   const bom = [];
   function addBom(bomCode, category, name, unit, qtyVal, sumLow, sumHigh) {
     bom.push({
@@ -51,10 +67,14 @@ line('LDSP','ЛДСП 18 мм · '+boards[color][0],'м²',area,boards[color][2]
 line('EDGE','Кромка','м',edge,4,1000)
 line('METAL',`Профиль ${model.profile}×${model.profile} · ${frames[metal][0]}`,'м',length,model.rate,1000)
 line('SHOP','Раскрой, сварка и окраска','компл.',1,(id?110:75)+frames[metal][2])
+if(id){
+ line('HINGE','Петли для дверцы','шт.',2,8)
+ line('PUSH','Толкатель Push-to-open','шт.',1,12)
+}
 if(pack)addBom('INSTALL','service','Сборка на месте','усл.',1,100*model.install,100*model.install)
 const total=k=>Math.floor((bom.reduce((s,x)=>s+x[k],0)+50)/100)
 const standard=dims.every((v,i)=>v===model.size[i])&&color===id&&metal===0
-return {standard,catalog:model.price,low:total('low_cents'),high:total('high_cents'),bom,gaps:id?groupCounts(distributeBays(h-18*n,n-1)):[]}
+return {standard,catalog:model.price,low:total('low_cents'),high:total('high_cents'),bom,section,gaps:id?groupCounts(distributeBays(h-section.height-160-4*18,4)):[]}
 }
 </script>
 <style>
@@ -68,7 +88,7 @@ return {standard,catalog:model.price,low:total('low_cents'),high:total('high_cen
 <main><header><strong class="brand">CRAFTO</strong><small>Мебель по Вашим размерам</small><nav><button onclick="showRole(0)">Клиент</button><button onclick="showRole(1)">Менеджер</button><button onclick="showRole(2)">Владелец</button></nav></header>
 <div id="client"><div class="layout"><div class="scene"><div class="tag">Эскиз · размеры в мм</div><h1 id="title"></h1><div id="art"></div><div class="line"><div><span id="basis"></span><br><small id="chosen"></small></div><b id="total" aria-live="polite"></b></div></div>
 <div><div class="row" id="types"><button onclick="choose(0)">Стол Тор 01</button><button onclick="choose(1)">Стеллаж Бонд</button></div>
-<div id="catalog" class="hint"></div>
+<div id="catalog" class="hint"></div><div id="doorInfo" class="hint" hidden></div>
 <h3 class="line">Ваши размеры, мм <button onclick="choose(s.id)">Сбросить</button></h3>
 <div id="dims" class="row dims"></div><div id="issue" class="warn" role="status"></div>
 <h3>ЛДСП · 18 мм</h3><div class="row choices" id="colors"></div>
@@ -111,8 +131,8 @@ return {standard,catalog:model.price,low:total('low_cents'),high:total('high_cen
 </style>
 <h2>Сколько времени можно высвободить?</h2>
 <p id="ef-intro">Пример за месяц. Подставьте свои цифры и оцените, сколько минут останется на проверку и правки.</p>
-<div class="ef-auto"><p id="ef-info">Роман Благов автоматически получит все значения расчета и историю изменений.</p>
-<label><input id="ef-private" type="checkbox">Отключить сохранение в этой вкладке</label>
+<div class="ef-auto"><p id="ef-info">Цифры расчёта остаются в вашем браузере.</p>
+<label><input id="ef-private" type="checkbox" checked disabled>Автосохранение отключено</label>
 <div role="status" id="ef-status"></div></div>
 <div class="ef-grid">
 <div>
@@ -135,7 +155,7 @@ const config={"slug": "crafto", "currency": "BYN", "volume": 40, "rate": 30, "co
 const box=document.getElementById('effect'),get=id=>box.querySelector('#ef-'+id)
 const fields=[],initial=[]
 const {currency,rows}=config
-const demo=location.origin!=='https://skillet07.github.io'||new URLSearchParams(location.search).has('screen')
+
 function field(parent,id,title,value,max){
  const i=document.createElement('input')
  Object.assign(i,{id:'ef-'+id,type:'number',inputMode:'numeric',min:0,max,step:1,required:true,value})
@@ -173,89 +193,8 @@ function refresh(){
  get('gross').textContent='Стоимость времени '+money(gross)+' · расходы '+money(d.cost*60)
  net.dataset.cents=cents(after);net.textContent=money(after)
 }
-const key='demo-private:'+config.slug
-let local=demo
-try {local=local||sessionStorage.getItem(key)==='yes'}catch{}
-const toggle=get('private'),info=get('info'),status=get('status')
-const updated=new Set(),pending=new Set()
-const visit=demo?'':crypto.randomUUID().replaceAll('-','').slice(0,24)
-let timer,seq=0,last=null,epoch=0,revision=0,dirty=false
-function notice(){
- toggle.checked=toggle.disabled=local
- info.textContent=demo?'Режим просмотра. Отправка отключена.':local?'Новые значения остаются на устройстве. Уже отправленные расчеты сохранятся.':'Для обсуждения на созвоне Роман Благов автоматически получит историю изменений и все цифры расчета после паузы или перехода к другому полю.'
-}
-toggle.onchange=()=>{
- if(!toggle.checked||local)return
- local=true
- try{sessionStorage.setItem(key,'yes')}catch{}
- clearTimeout(timer)
- for(const controller of pending)controller.abort()
- status.textContent=''
- notice()
-}
-async function save(item,generation){
- const data=item.data
- for(let attempt=0;attempt<2&&!local&&epoch===generation;attempt++){
-  const controller=new AbortController()
-  pending.add(controller)
-  const timeout=setTimeout(()=>controller.abort(),9000)
-  try{
-   const r=await fetch('https://alfred.tailcfc6c9.ts.net/d/effect',{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',headers:{'Content-Type':'text/plain'},body:JSON.stringify(data),keepalive:true,signal:controller.signal})
-   if(r.ok&&(await r.json()).id===data.id){
-    item.state='saved'
-    if(last===item&&item.rev===revision&&!local)status.textContent='Сохранено для Романа'
-    return
-   }
-   if(r.status>=400&&r.status<500)break
-  }catch{}finally{clearTimeout(timeout);pending.delete(controller)}
-  if(attempt===0&&!local)await new Promise(resolve=>setTimeout(resolve,700))
- }
- item.state='failed'
- if(last===item&&item.rev===revision&&!local)status.textContent='Сохранение не подтверждено'
-}
-function commit(){
- clearTimeout(timer)
- if(local||!dirty)return
- const d=snapshot()
- if(!d)return
- const edited=[...updated].sort((a,b)=>a-b)
- const content=JSON.stringify([d,edited])
- dirty=false
- if(last?.content!==content){
-  const data={...d,edited,visit,seq:++seq,id:crypto.randomUUID().replaceAll('-','')}
-  last={data,content,state:'new'}
- }
- last.rev=revision
- if(last.state==='saved'){status.textContent='Сохранено для Романа';return}
- status.textContent='Сохраняем расчет…'
- if(last.state==='pending')return
- last.state='pending'
- save(last,epoch)
-}
-box.addEventListener('input',event=>{
- const index=fields.indexOf(event.target)
- if(index<0)return
- refresh()
- if(local||!event.isTrusted)return
- clearTimeout(timer)
- revision++
- status.textContent=''
- dirty=false
- if(!event.target.validity.valid)return
- updated.add(index)
- dirty=true
- timer=setTimeout(commit,1300)
-})
-box.addEventListener('focusout',event=>{
- if(fields.includes(event.target)&&fields.includes(event.relatedTarget))commit()
-})
-window.addEventListener('pagehide',commit)
-document.addEventListener('visibilitychange',()=>{if(document.hidden)commit()})
-get('reset').onclick=()=>{
- clearTimeout(timer);epoch++;revision++;dirty=false;last=null;updated.clear();status.textContent=''
- fields.forEach((f,i)=>f.value=initial[i]);refresh()
-}
-notice()
+box.addEventListener('input',refresh)
+get('reset').onclick=()=>{fields.forEach((f,i)=>f.value=initial[i]);refresh()}
 refresh()
 })()
 </script>
@@ -295,6 +234,8 @@ const range=q=>q?`${q.low}–${q.high} BYN`:'—',packs=['Без сборки','
 function displayPrice(q){return q?.standard?q.catalog+' BYN':range(q)}
 function render(){
 const q=quote(s),m=models[s.id]
+$('doorInfo').hidden=!s.id
+$('doorInfo').textContent='Внизу дверца Push-to-open и полка внутри. Размеры секции для примера.'
 mark('types',s.id);mark('colors',s.color);mark('metals',s.metal)
 $('issue').textContent=q?(s.dims[0]>(s.id?800:1600)?warning(s):''):`Введите целые мм. Ширина ${m.min[0]}–${m.max[0]}, глубина ${m.min[1]}–${m.max[1]}, высота ${m.min[2]}–${m.max[2]}.`
 $('basis').textContent=q?.standard?'Цена каталога':q?'Ориентир на заказ':'Нужны размеры'
@@ -324,6 +265,25 @@ let v=b*j/44;line(pt(0,v,z),pt(a,v,z),j%3?'#71370548':'#fff0c966',.25+j%5*.14)}
 }
 poly([pt(0,0,H),pt(W,0,H),pt(W,D,H),pt(0,D,H)],'#421f08',.36,'filter="url(#blur)"')
 let p=Math.max(2.6,k*m.profile),r=Math.max(2,k*18)
+if(t.id){
+ const unit=cabinet(w,d,h), z=H-(unit.height+100)*k
+ const rise=(z-60*k)/4, a=unit.width*k
+ for(let x of [0,W-p]){
+  box(x,D-p,0,p,p,H,f)
+  box(x,0,0,p,D,p,f)
+ }
+ for(let j=4;j>=0;j--){
+  let top=60*k+j*rise
+  box(p,0,top,a,D,r,c,true)
+  for(let x of [0,W-p])box(x,0,top+r,p,D,p,f)
+ }
+ out+='<g data-section="door"><title>Нижняя секция · Push-to-open · одна полка внутри</title>'
+ box(p,18*k,z,a,D-18*k,unit.height*k,c)
+ box(p+2*k,0,z+2*k,a-4*k,18*k,(unit.height-4)*k,c)
+ line(pt(p,0,z+r),pt(p+a,0,z+r),'#191716',1)
+ out+='</g>'
+ for(let x of [0,W-p])box(x,0,0,p,p,H,f)
+}else{
 for(let x of [0,W-p])box(x,D-p,0,p,p,H,f)
 for(let j=m.count-1;j>=0;j--){
 let z=j*(H-r-p)/5
@@ -331,6 +291,7 @@ box(0,0,z+r,W,p,p,f);box(W-p,0,z+r,p,D,p,f)
 box(0,0,z,W,D,r,c,true)
 }
 for(let x of [0,W-p])box(x,0,r,p,p,H-r,f)
+}
 function dim(a,b,value,offset){
 let dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy)
 out+=`<g transform="translate(${a}) rotate(${Math.atan2(dy,dx)*180/Math.PI})"><path d="M0 -4V4M0 0H${L}m0 -4v8" stroke="#432915" fill="none"/><text x="${L/2}" y="${offset}" text-anchor="middle" font-size="16" font-weight="bold">${value}</text></g>`}
@@ -350,12 +311,13 @@ function submitOrder(){if(!quote(s))return;order={...structuredClone(s),attachme
 function manager(){
 if(!order&&!quote(s)){$('staff').innerHTML='<p>Заполните размеры на вкладке клиента.</p>';return}
 const t=order||{...s,attachment},m=models[t.id],q=quote(t)
-const estimate=q.standard?{standard:true,catalog:q.catalog,assembly:t.pack?'Уточнить':'Без сборки',bom:q.bom.map(({bom_code,name,unit,qty})=>({bom_code,name,unit,qty})),gaps:q.gaps}:{...q,basis:'Пример по условным ставкам'}
+const estimate=q.standard?{standard:true,catalog:q.catalog,assembly:t.pack?'Уточнить':'Без сборки',bom:q.bom.map(({bom_code,name,unit,qty})=>({bom_code,name,unit,qty})),section:q.section,gaps:q.gaps}:{...q,basis:'Пример по условным ставкам'}
 const spec={model:m.name,dimensions_mm:t.dims,board:boards[t.color][0],metal:frames[t.metal][0],package:packs[t.pack],file:t.attachment||'',check:warning(t),currency:'BYN',demo:true,estimate}
 $('staff').innerHTML=`<div class="layout"><div><div class="scene"><div class="tag">${order?'Последняя заявка · демо':'Пример заявки'} · до звонка</div><h2>${m.name}</h2><p>${t.dims.join(' × ')} мм · ${spec.board} · ${spec.metal.toLowerCase()} каркас</p><p>${q.standard?"Цена каталога за изделие":spec.package+" · пример по условным ставкам"}</p><b>${displayPrice(q)}</b><p id="fileName" style="overflow-wrap:anywhere"></p></div>
 <div class="paper"><strong>Проверить до подтверждения</strong><p>${spec.check} Уточнить декор, адрес и стоимость доставки.</p></div></div>
 <div><h2>Спецификация</h2><small>${q.standard?"Каталожное изделие · состав для проверки":"Черновик · условные ставки, BYN"}</small>
-<p>${t.id?'6 полок · просветы '+q.gaps.map(([v,n])=>n+' × '+v+' мм').join(', '):'1 столешница'} · 4 стойки</p>
+<p>${t.id?'6 полок · открытые просветы '+q.gaps.map(([v,n])=>n+' × '+v+' мм').join(', '):'1 столешница'} · 4 стойки</p>
+${q.section?`<div class="paper"><strong>Секция с дверцей Push-to-open</strong><p>${q.section.width} × ${q.section.depth} × ${q.section.height} мм</p><p>${q.section.assumption}</p><details><summary class="pick">Детали ЛДСП · 18 мм</summary>${q.section.parts.map(p=>`<div class="line item"><span>${p.name} · ${p.qty} шт.</span><b>${p.width} × ${p.depth} мм</b></div>`).join('')}<p>Кромка по периметру каждой детали.</p></details></div>`:''}
 ${q.bom.map(b=>`<div class="line item"><span>${b.name}<br><small>${b.qty} ${b.unit}</small></span><b>${q.standard?"":b.sum_low.toFixed(2)+"–"+b.sum_high.toFixed(2)}</b></div>`).join('')}
 <p>${q.standard?(t.pack?"Со сборкой · уточнить доплату":"Без сборки"):`Со сборкой ${range(quote({...t,pack:1}))}, без сборки ${range(quote({...t,pack:0}))}. Итоги округлены до рубля.`}</p>
 <button class="go" id="export">Скачать спецификацию · JSON</button><button class="go" onclick="showRole(2)">Оценить время менеджера →</button></div></div>`
